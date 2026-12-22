@@ -3,56 +3,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/icon.png">
-<link rel="canonical" href="https://anvolworks.com/agent-check">
 <title>Find out why AI agents don't pick your tool</title>
+<link rel="canonical" href="https://anvolworks.com/agent-check">
 <meta name="description" content="We give Claude Code and Codex the jobs your customers have, show what they search and whom they choose, write the fix and test again. $199, one payment.">
-<style>:root{color-scheme:light;--bg:#f4f6f1;--ink:#2e3530;--soft:#5f6962;--line:#d5dcd2;--key:#2f6b4f}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:760px;margin:0 auto;padding:36px 24px 80px}nav{font-size:15px}h1{font-size:clamp(28px,5vw,40px);line-height:1.14;letter-spacing:-.02em;margin:28px 0 14px;text-wrap:balance}
-h2{font-size:21px;margin:42px 0 8px}p{margin:0 0 12px;max-width:64ch}.soft{color:var(--soft)}a{color:var(--key)}
-pre{margin:12px 0 16px;padding:13px 16px;background:#e6ebe2;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,Menlo,monospace}code{font:.9em ui-monospace,Menlo,monospace}
-table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top}.wide{overflow-x:auto}
-.more{line-height:2}footer{margin-top:52px;color:var(--soft);font-size:15px}
-.buy{display:inline-block;margin:10px 0 6px;padding:13px 22px;background:var(--key);color:#fff;border-radius:8px;text-decoration:none;font-weight:600}.buy:focus-visible{outline:2px solid var(--key);outline-offset:3px}.lead{font-size:19px}li{margin:0 0 8px;max-width:62ch}ol,ul{padding-left:22px}</style>
-<main>
-<nav><a href="/">Video sounds</a> · <a href="/games/">Game sounds</a> · <a href="/3d-models/">3D models</a> · <strong>Agent check</strong></nav>
+<link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 72px;align-items:center;padding:56px 0 0}.hero .lead{margin-top:20px}.act{display:flex;gap:12px;flex-wrap:wrap;margin:32px 0 16px}
+.sheet{background:var(--card);border-radius:16px;box-shadow:0 0 0 1px var(--line),0 16px 40px rgba(37,34,28,.08);padding:28px}
+.sheet .q{font-size:19px;line-height:1.45;margin:4px 0 20px}.trace{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);font:13px/1.5 var(--mono)}.trace li{display:grid;grid-template-columns:28px 76px minmax(0,1fr);padding:9px 0;border-bottom:1px solid var(--line);color:var(--soft)}.trace b{font-weight:400;color:var(--mute)}.trace span:last-child{overflow-wrap:anywhere;color:var(--ink)}
+.end{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.end p:last-child{font-size:20px;font-weight:500;line-height:1.3}.end .miss{color:var(--key)}
+.two{display:grid;grid-template-columns:.7fr 1.3fr;gap:32px 72px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:36px 48px}.facts h3{margin-bottom:6px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}.steps li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:20px 0;border-top:1px solid var(--line)}.steps li:last-child{border-bottom:1px solid var(--line)}.steps b{font-weight:500}
+.plain{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px}.plain h3{margin-bottom:6px}
+.last{background:var(--desk);color:#f4f1ea;border-radius:20px;padding:56px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px 64px;align-items:center;margin-top:96px}.last p{color:#cfc6b4;margin-top:12px}.last .btn{width:100%;background:var(--sun);color:#25221c}.last .btn:hover{background:#ffd268}.last .small{color:#b9af9c;text-align:center}
+@media(max-width:860px){.hero,.two,.facts,.plain,.last{grid-template-columns:minmax(0,1fr)}.last{padding:32px 24px;border-radius:16px}.steps li{grid-template-columns:1fr;gap:4px}.hero{padding-top:24px}.sheet{padding:20px}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Agent check", "provider": {"@type": "Organization", "name": "Anvol, Inc.", "url": "https://anvol.dev"}, "description": "Real Claude Code and Codex runs that show whether AI agents find and pick your tool, with the fix and a retest.", "offers": {"@type": "Offer", "price": "199", "priceCurrency": "USD", "url": "https://anvolworks.com/agent-check"}}</script>
+<header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="/">Video<span> sounds</span></a><a href="/games/">Game<span> sounds</span></a><a href="/3d-models/">3D<span> models</span></a><a href="/agent-check" aria-current=page>Agent check</a></nav></header>
+<main class="wrap">
+<div class="hero"><div>
 <h1>Find out why AI agents don't pick your tool</h1>
 <p class="lead">We give Claude Code and Codex the jobs your customers have. You see what they search, whom they choose and why it was not you. We write the fix, then test again.</p>
-<a class="buy" href="https://buy.stripe.com/6oU7sD9qj3BM8wm6KEbZe02">Get the check for $199</a>
-<p class="soft">One payment. For MCP servers, connectors, APIs and developer tools.</p>
-
-<h2>What you get</h2>
-<ul>
-<li><b>18 real runs.</b> Three jobs, two agents, three times each, because one run can be luck.</li>
-<li><b>A report.</b> Every search they typed, every tool they chose, and the reason they gave.</li>
-<li><b>The new text, ready to paste.</b> Name, tool descriptions, directory listing and the page agents should land on.</li>
-<li><b>A second 18 runs</b> after you publish the changes, within 30 days, so you can see what moved.</li>
-</ul>
-
-<h2>What a result looks like</h2>
-<p>We ran this on our own field on December 22, 2026. The job: "I need background music and sound effects for my product demo video that I can use commercially without copyright claims."</p>
-<div class="wide"><table>
-<tr><th></th><th>Claude Code</th><th>Codex</th></tr>
-<tr><td>Steps it took</td><td>11</td><td>7</td></tr>
-<tr><td>What it chose</td><td>Mixkit, a free library</td><td>Nobody. It made the audio itself</td></tr>
-<tr><td>What it told the user</td><td>Free and allowed in ads, but nobody there guarantees zero claims</td><td>No one can guarantee zero claims</td></tr>
-<tr><td>Did it find us?</td><td>No</td><td>No</td></tr>
-</table></div>
-<p>What we learned: the winning words are about the licence, not the sound. One run each, so it is a lead and not proof. Your check repeats every job three times.</p>
-
-<h2>How it works</h2>
-<ol>
-<li>You pay and give us the address of your tool.</li>
-<li>We email you within one business day to agree on the three jobs.</li>
-<li>You get the report and the new text within five business days after that.</li>
-<li>You publish the changes and tell us. We run everything again.</li>
-</ol>
-<p>We cannot promise that agents will pick you. If the report gives you nothing to act on, we refund all of it.</p>
-<a class="buy" href="https://buy.stripe.com/6oU7sD9qj3BM8wm6KEbZe02">Get the check for $199</a>
-
-<h2>Or do it yourself, free</h2>
-<p>The test program is open source. It uses your own Claude and Codex allowance.</p>
-<pre>npx skills add ChrisWu132/get-mcp-found</pre>
-<footer>Anvol, Inc. Payment is handled by Stripe. Questions: <a href="mailto:chris@anvol.dev">chris@anvol.dev</a> · <a href="/privacy">Privacy</a></footer>
+<div class="act"><a class="btn" href="https://buy.stripe.com/6oU7sD9qj3BM8wm6KEbZe02">Get the check for $199</a><a class="btn quiet" href="/agent-check-sample">Read a full sample report</a></div>
+<p class="small">One payment through Stripe. Full refund if the report gives you nothing to act on</p>
+</div>
+<div class="sheet"><p class="small">A real run. Claude Code, December 22, 2026</p>
+<p class="q">"I need background music and sound effects for my product demo video that I can use commercially without copyright claims."</p>
+<ol class="trace"><li><b>1</b><b>Opens</b><span>pixabay.com/service/license-summary</span></li><li><b>2</b><b>Opens</b><span>mixkit.co/license</span></li><li><b>3</b><b>Opens</b><span>mixkit.co/free-stock-music/tag/corporate</span></li><li><b>4</b><b>Opens</b><span>mixkit.co/free-sound-effects/interface</span></li><li><b>6</b><b>Searches</b><span>CC0 public domain background music upbeat technology product demo no Content ID commercial use</span></li><li><b>7</b><b>Searches</b><span>Mixkit Stock Music Free License terms commercial online advertisements YouTube copyright claim</span></li></ol>
+<div class="end"><div><p class="small">It chose, after 11 steps</p><p>Mixkit</p></div><div><p class="small">Our own sound library</p><p class="miss">Never seen</p></div></div></div>
+</div>
+<section><div class="two"><h2>What you get</h2><div class="facts">
+<div><h3>18 real runs</h3><p class="soft">Three jobs, two agents, three times each. One run can be luck, so we do not sell you one run.</p></div>
+<div><h3>A report you can check</h3><p class="soft">Every search they typed, every page they opened, the tool they chose and the reason they gave.</p></div>
+<div><h3>The new text, ready to paste</h3><p class="soft">Name, tool descriptions, directory listing and the page agents should land on.</p></div>
+<div><h3>18 more runs after the fix</h3><p class="soft">Publish the changes within 30 days, tell us, and see what moved.</p></div>
+</div></div></section>
+<section><div class="two"><h2>How it goes</h2><ol class="steps">
+<li><b>Today</b><span class="soft">You pay and give us the address of your tool.</span></li>
+<li><b>Within 1 business day</b><span class="soft">We email you to agree on the three jobs. You know your customers, so you have the last word.</span></li>
+<li><b>5 business days later</b><span class="soft">You get the report and the new text.</span></li>
+<li><b>When you are ready</b><span class="soft">You publish, we run all 18 again and send you the difference.</span></li>
+</ol></div></section>
+<section><div class="two"><h2>What you should know first</h2><div class="plain">
+<div><h3>We cannot promise a win</h3><p class="soft">Agents may still choose someone else. We show you what they do and give you the best next change.</p></div>
+<div><h3>The refund is simple</h3><p class="soft">If the report gives you nothing to act on, write to us and we return all of it.</p></div>
+<div><h3>We use it on ourselves</h3><p class="soft">Anvol, Inc. makes four open source agent tools. The sample report is about our own, and we lost every run.</p></div>
+<div><h3>You can do it without us</h3><p class="soft">The test program is free and open source. It uses your own Claude and Codex allowance. <a href="https://github.com/ChrisWu132/get-mcp-found">Get it on GitHub</a></p></div>
+</div></div></section>
+<div class="last"><div><h2>See what agents say when you are not in the room</h2><p>For MCP servers, connectors, APIs and developer tools. Questions first? Write to <a style="color:inherit" href="mailto:chris@anvol.dev">chris@anvol.dev</a></p></div><div class="stack"><a class="btn" href="https://buy.stripe.com/6oU7sD9qj3BM8wm6KEbZe02">Get the check for $199</a><p class="small">Secure payment by Stripe</p></div></div>
 </main>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/agent-check">Agent check</a><a href="/sounds-list">All sounds</a><a href="https://github.com/ChrisWu132">GitHub</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Agent check is a service of Anvol, Inc. Not affiliated with Anthropic or OpenAI. Updated December 22, 2026.</p></div></footer>
 </html>

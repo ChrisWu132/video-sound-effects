@@ -1,0 +1,25 @@
+@font-face{font-family:"Instrument Sans";src:url(/fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{color-scheme:light;--bg:#f4f1ea;--card:#fcfaf5;--raise:#eae5da;--ink:#25221c;--soft:#5d564a;--mute:#756d5f;--line:rgba(37,34,28,.12);--key:#a33a2a;--sun:#f2c14e;--desk:#2a2620;--ease:cubic-bezier(.22,1,.36,1);--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+.top{display:flex;align-items:center;gap:28px;height:72px;font-size:15px}.top a{color:var(--soft);text-decoration:none}.top a:hover{color:var(--ink)}.top [aria-current]{color:var(--ink);font-weight:500}
+.top .logo{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:18px;font-weight:600;margin-right:auto}.top .logo svg{width:22px;height:22px}
+h1,h2,h3{font-weight:500;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.2vw,64px);line-height:1.04;letter-spacing:-.03em}
+h2{font-size:clamp(28px,3.2vw,40px);line-height:1.12;letter-spacing:-.02em}
+h3{font-size:20px;line-height:1.3}
+p{margin:0}.lead{font-size:19px;line-height:1.55;color:var(--soft);max-width:34em}.soft{color:var(--soft)}.small{font-size:14px;line-height:1.5;color:var(--mute)}
+a{color:var(--key);text-underline-offset:3px;text-decoration-thickness:1px}
+section{padding:96px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font:500 16px/1 "Instrument Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--key);color:#fff;transition:background-color .15s var(--ease),transform .15s var(--ease)}.btn:hover{background:#8c2f21}.btn:active{transform:scale(.98)}
+.btn.quiet{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.btn.quiet:hover{background:var(--raise)}
+:focus-visible{outline:2px solid var(--key);outline-offset:3px}
+.code{display:flex;align-items:center;gap:12px;background:var(--desk);color:#f0eadd;border-radius:10px;padding:0 6px 0 18px;min-height:52px;font:14px/1.5 var(--mono);min-width:0}
+.code pre{margin:0;padding:14px 0;font:inherit;overflow-x:auto;flex:1;scrollbar-width:none}
+.code button{flex:none;height:40px;padding:0 14px;border:0;border-radius:6px;background:rgba(255,255,255,.1);color:#f0eadd;font:500 14px/1 "Instrument Sans",sans-serif;cursor:pointer;transition:background-color .15s var(--ease)}.code button:hover{background:rgba(255,255,255,.18)}
+.foot{margin-top:112px;border-top:1px solid var(--line);padding:32px 0 56px;color:var(--mute);font-size:14px;line-height:1.6}.foot p{max-width:78ch}.foot nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:16px}.foot nav a{color:var(--soft)}
+@media(max-width:760px){.wrap{padding:0 20px}section{padding-top:72px}.top{gap:24px;height:auto;padding:18px 0;flex-wrap:wrap}.top a span{display:none}.top .logo{width:100%}.lead{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.code,.two>*,.ways>*,.pitch>*{min-width:0}
