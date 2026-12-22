@@ -50,7 +50,7 @@
     "test": "node --test",
     "dev": "wrangler dev",
     "page": "node build-registry.mjs && node build-pages.mjs",
-    "version": "node -e \"const f=require('fs');const s=JSON.parse(f.readFileSync('server.json'));s.version=process.env.npm_package_version;f.writeFileSync('server.json',JSON.stringify(s,null,2)+'\\n')\" && git add server.json"
+    "version": "node -e \"const f=require('fs');for(const p of process.argv.slice(1)){const s=JSON.parse(f.readFileSync(p));s.version=process.env.npm_package_version;f.writeFileSync(p,JSON.stringify(s,null,2)+'\\n')}\" server.json .claude-plugin/plugin.json && git add server.json .claude-plugin/plugin.json"
   },
   "types": "./src/library.d.ts"
 }

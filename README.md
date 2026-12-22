@@ -12,6 +12,12 @@ It finds the cuts, slides, text popping in, typing and clicks, puts a sound on e
 
 [![Every sound sits on the moment it belongs to](docs/page.png)](https://anvolworks.com)
 
+In Claude Code, install it as a plugin and just ask for sound:
+
+```
+/plugin install video-sound-effects --marketplace ChrisWu132/video-sound-effects
+```
+
 | Style | For |
 |---|---|
 | `clean` | Product demos, SaaS launches, tutorials |
