@@ -1,7 +1,7 @@
 {
   "name": "video-sound-effects",
   "displayName": "Video Sound Effects",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Adds sound effects to a silent video in one matching style, timed to its cuts, clicks and typing. All sounds are CC0.",
   "author": {
     "name": "Anvol, Inc.",
