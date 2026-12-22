@@ -108,7 +108,7 @@ export function moments({ cols, rows, light, moved, cuts }) {
     const stays = mean(all, (c) => (Math.abs(before[c] - after[c]) > 4 ? 1 : 0));
     const level = mean(all, (c) => after[c]), texture = Math.sqrt(mean(all, (c) => (after[c] - level) ** 2)); // letters are uneven, a progress bar is flat
     if (stays < 0.5 || texture < 8 || width(whole) < 8 || width(early) > width(whole) * 0.6 || mean(group, (b) => b.restless) > 0.5) continue;
-    // A typed line gets wider letter by letter, from the left or from the middle. A printed line, a highlight or a loading step is wide at once.
+    // A typed line gets wider letter by letter, from the left or from the middle. A printed line or a wide highlight is there at once.
     const widths = [];
     for (let t = start - 1; t <= end + 2 && t < total; t++) { const ink = all.filter((c) => Math.abs(light[t][c] - before[c]) > 4); widths.push(ink.length ? width(range(ink, col)) : 0); }
     const jump = Math.max(...widths.map((w, i) => w - widths[Math.max(0, i - 3)])), full = Math.max(...widths);
@@ -136,16 +136,16 @@ export function moments({ cols, rows, light, moved, cuts }) {
   // The same place changing again and again is a caption, a counter or a blinking light, not something arriving.
   const overlap = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left) + 1) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) + 1);
   const area = (b) => (b.right - b.left + 1) * (b.bottom - b.top + 1);
-  // A program printing: five or more thin lines in one shot, each right under the last and soon after it. A list has air between its lines, or takes its time.
+  // A program printing: five or more thin lines in one shot, packed closer than two rows apart, each soon after the last. A list is set wider or takes its time.
   const runs = [];
   for (const b of list) {
     if (b.bottom - b.top > 3 || isCaret(b)) continue;
-    const run = runs.find((r) => { const o = r.at(-1); return Math.abs(b.left - o.left) <= 2 && b.top > o.top && Math.abs(b.top - o.bottom) <= 1 && b.start - o.end < FPS * 1.8 && !shots.some((c) => c > o.start && c <= b.start); });
+    const run = runs.find((r) => { const o = r.at(-1); return Math.abs(b.left - o.left) <= 2 && b.top > o.top && b.top - o.top <= 3 && b.start - o.end < FPS * 1.8 && !shots.some((c) => c > o.start && c <= b.start); });
     if (run) run.push(b); else runs.push([b]);
   }
-  const printed = new Set(runs.filter((r) => r.length >= 5).flat().map((b) => b.start));
+  const printed = runs.filter((r) => r.length >= 5 && (r.at(-1).top - r[0].top) / (r.length - 1) < 2).flat();
   for (const b of pops) {
-    if (printed.has(b.start) && b.bottom - b.top <= 3) continue;
+    if (printed.some((o) => o.start === b.start && b.top >= o.top - 1 && b.bottom <= o.bottom + 1)) continue;
     const again = list.filter((o) => o.start !== b.start && o.share < 0.3 && overlap(o, b) >= 0.5 * Math.min(area(o), area(b)) && o.all.length >= b.all.length * 0.3 && !shots.some((c) => c > Math.min(o.start, b.start) && c < Math.max(o.start, b.start)));
     if (!b.near && again.length < 2) add("appear", b.start);
   }

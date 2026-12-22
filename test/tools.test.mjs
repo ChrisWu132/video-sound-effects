@@ -73,6 +73,9 @@ test("score: a terminal printing lines gets no pops, a list on a slide gets one 
   const line = (pitch, gap, h) => Array.from({ length: 7 }, (_, i) => [120, 60 + i * pitch, 260 + (i % 3) * 60, h, "white", 1 + i * gap]);
   assert.equal(kinds(await see(8, line(22, 0.8, 16)), "appear"), 0);
   assert.equal(kinds(await see(7, line(80, 0.8, 32)), "appear"), 7);
+  for (const gap of [0.6, 1.5]) assert.equal(kinds(await see(3 + gap * 7, line(40, gap, 20)), "appear"), 7, `a tight list, one line every ${gap} s`);
+  const notice = await see(8, [...line(22, 0.8, 16), [900, 500, 256, 48, "white", 2.6]]);
+  assert.ok(notice.length === 1 && Math.abs(notice[0].at - 2.6) < 0.08, `a notice in the same frame as a printed line: ${JSON.stringify(notice)}`);
   assert.equal(kinds(await see(16, line(24, 2, 16)), "appear"), 7);
   const titles = Array.from({ length: 7 }, (_, i) => [[0, 0, 1280, 720, ["0x113355", "0xeedd88"][i % 2], i * 2, i * 2 + 2], [120, 300, 260, 32, i % 2 ? "black" : "white", i * 2 + 1, i * 2 + 2]]).flat();
   assert.equal(kinds(await see(14, titles), "appear"), 7);
