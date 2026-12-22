@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.png">
 <title>Video sound effects in five matching styles</title>
 <meta name="description" content="Free CC0 sound effects for videos in five matching styles. One command finds the cuts and adds whooshes, pops, dings, risers and booms. Works with AI agents.">
 <style>
@@ -65,6 +66,9 @@ footer{margin-top:60px;color:var(--soft);font-size:15px}a{color:var(--key)}
 <h2>Or let your agent do it</h2>
 <p class="note">Works in Claude Code, Codex, Cursor and anything else that speaks MCP. Nothing to install.</p>
 <pre id="mcp"></pre>
+<h2>Remotion shots with sound built in</h2>
+<p class="note">Typed title, pop list, button press, count up, logo sting, slide in. <a href="/launch.mp4">Watch them in 12 seconds</a>.</p>
+<pre id="shots"></pre>
 <h2>Every sound</h2>
 <p class="note">Click again for another take.</p>
 <div class="set" id="set"></div>
@@ -110,6 +114,7 @@ function show() {
   $("#styles").append(...Object.keys(lib.styles).map((s) => { const b = document.createElement("button"); b.value = s; b.textContent = label(s); b.onclick = () => { style = s; show(); one.pause(); play(); }; return b; }));
   $("#track").append(...CUES.filter(([n]) => n !== "riser").map(([n, at]) => { const s = document.createElement("span"); s.dataset.at = at; s.className = n; s.style.left = at / END * 100 + "%"; s.textContent = label(n); return s; }));
   $("#mcp").textContent = `claude mcp add --transport http video-sound-effects ${location.origin}/mcp`;
+  $("#shots").textContent = `npx shadcn@latest add ${location.origin}/r/shots.json`;
   $("#play").onclick = play; show(); draw(0); $("#type").textContent = TEXT;
 })();
 </script>

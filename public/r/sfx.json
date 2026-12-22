@@ -1,0 +1,20 @@
+{
+ "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+ "type": "registry:component",
+ "dependencies": [
+  "remotion",
+  "@remotion/media",
+  "video-sound-effects"
+ ],
+ "name": "sfx",
+ "title": "Sfx",
+ "description": "A Remotion sound that lands on a moment, in one style for the whole video.",
+ "files": [
+  {
+   "path": "remotion/sfx.tsx",
+   "type": "registry:component",
+   "target": "components/video-sound/sfx.tsx",
+   "content": "import React from \"react\";\nimport { Audio } from \"@remotion/media\";\nimport { useVideoConfig } from \"remotion\";\nimport { plan } from \"video-sound-effects\";\n\nexport type SoundStyle = \"clean\" | \"cinematic\" | \"playful\" | \"retro\" | \"warm\" | \"recorded\";\n/** One style for the whole video. Wrap your composition once; every <Sfx> inside follows it. */\nexport const SoundStyleContext = React.createContext<SoundStyle>(\"clean\");\n\nconst HOST = \"https://video-sound-effects.chriswhp04.workers.dev/sounds/\";\n/**\n * A sound that lands on a moment. `at` is the second, counted from the parent\n * <Sequence>, that should hear the peak: the file starts earlier by itself.\n */\nexport const Sfx: React.FC<{ name: string; at: number; until?: number; volume?: number; take?: 1 | 2; style?: SoundStyle; src?: (file: string) => string }> = ({ name, at, until, volume = 0.8, take = 1, style, src }) => {\n  const { fps } = useVideoConfig();\n  const context = React.useContext(SoundStyleContext);\n  // The plan alternates takes, so asking for the second one means planning twice.\n  const cues = Array.from({ length: take }, () => ({ sound: name, at, until }));\n  const cue = plan(cues, style ?? context, volume).timeline[take - 1];\n  if (!cue) throw new Error(`No sound called \"${name}\". See npx video-sound-effects list`);\n  const frames = Math.max(1, Math.round(((until ?? cue.start + cue.seconds) - cue.start) * fps));\n  return <Audio src={src ? src(cue.file) : HOST + cue.file} from={Math.round(cue.start * fps)} trimBefore={Math.round(cue.skip * fps)} durationInFrames={frames} volume={cue.volume} />;\n};\n"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 ---
 name: video-sound-effects
-description: Add sound effects to a video with one command, in one matching style. Use it whenever someone makes, edits or renders a short video, product demo, launch video, ad, TikTok, Reel or Remotion project and it is silent, feels flat, or needs a whoosh, pop, ding, click, typing, riser, boom, success or logo sound, even if they only say "make it feel better" or "add sound".
+description: Add sound effects to a video with one command, in one matching style. Use it whenever someone makes, edits or renders a short video, product demo, launch video, ad, TikTok, Reel, Remotion or HyperFrames project and it is silent, feels flat, or needs a whoosh, pop, ding, click, typing, riser, boom, success or logo sound, even if they only say "make it feel better" or "add sound".
 ---
 
 # Sound for a video
@@ -23,8 +23,16 @@ You cannot hear the result. Say so, and give the user the file to judge.
 
 4. Less is better. Sound the moments that matter; five or six in ten seconds is plenty. Under a voice keep `--volume` near 0.3.
 
-For Remotion, CapCut or Premiere, copy the files: `npx video-sound-effects add whoosh pop logo --style warm --out public/sfx`. `npx video-sound-effects list` shows everything.
+## When the video is code
 
-Whooshes, risers and other moving sounds peak late. `score` lines the peak up for you. If you place files yourself, `import { sound } from "video-sound-effects"` gives `hit`, the second to line up with the cut.
+Put the sound in the code, so it stays right when the timing changes.
+
+- **Remotion**: `npx shadcn@latest add https://video-sound-effects.chriswhp04.workers.dev/r/sfx.json`, then `<Sfx name="pop" at={1.2} />`. `at` counts from the parent `<Sequence>`. Wrap the video in `<SoundStyleContext.Provider value="warm">` to set the style once. `r/shots.json` instead of `r/sfx.json` adds six finished shots.
+- **HyperFrames**: `npx video-sound-effects add whoosh pop --style warm --out sfx` prints each file's length and peak. Add `<audio src="sfx/warm-whoosh-1.mp3" data-start="3.66" data-duration="0.76" data-track-index="9" data-volume="0.7"></audio>` where `data-start` is the moment minus the peak. Give sounds that overlap different track numbers.
+- **CapCut or Premiere**: the same `add` command; tell the user where each file goes.
+
+`npx video-sound-effects list` shows everything.
+
+Whooshes, risers and other moving sounds peak late. `score` and `<Sfx>` line the peak up for you; by hand, start the file early by its peak.
 
 All sounds are CC0: free for commercial use, no credit.

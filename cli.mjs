@@ -51,7 +51,7 @@ if (command === "list") {
   for (const name of new Set(rest.map(match))) for (const s of takes(name, o.style)) {
     const from = join(SOUNDS, s.file), to = join(out, `${s.style}-${basename(s.file)}`);
     if (existsSync(to) && !readFileSync(to).equals(readFileSync(from))) stop(`${to} exists and is different. Move it, or choose another folder with --out.`);
-    copyFileSync(from, to); console.log(`${to}  ${s.seconds}s${s.style !== o.style ? `  (${s.style}: no ${o.style} version)` : ""}`);
+    copyFileSync(from, to); console.log(`${to}  ${s.seconds} s, peak at ${s.hit} s${s.style !== o.style ? `  (${s.style}: no ${o.style} version)` : ""}`);
   }
 } else if (command === "score") {
   const safe = (f) => (f?.startsWith("-") ? `./${f}` : f); // ffmpeg reads a leading dash as an option

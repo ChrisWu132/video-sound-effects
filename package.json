@@ -26,12 +26,16 @@
     "video-sound-effects": "cli.mjs"
   },
   "exports": {
-    ".": "./src/library.js",
+    ".": {
+      "types": "./src/library.d.ts",
+      "default": "./src/library.js"
+    },
     "./sounds/*": "./public/sounds/*"
   },
   "files": [
     "cli.mjs",
     "src/library.js",
+    "src/library.d.ts",
     "src/styles.js",
     "src/sounds.js",
     "public/sounds",
@@ -43,6 +47,7 @@
   "scripts": {
     "test": "node --test test/",
     "dev": "wrangler dev",
-    "page": "node -e \"import('./src/library.js').then(l=>require('fs').writeFileSync('public/library.json',JSON.stringify({styles:l.styles,sounds:Object.fromEntries(Object.keys(l.styles).map(s=>[s,Object.fromEntries(l.names.map(n=>[n,l.takes(n,s)]))]))})))\""
-  }
+    "page": "node build-registry.mjs"
+  },
+  "types": "./src/library.d.ts"
 }

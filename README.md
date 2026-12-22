@@ -8,7 +8,9 @@ npx video-sound-effects score demo.mp4 --style clean
 
 It finds the cuts, puts whooshes, risers and booms on them, and writes `demo-sound.mp4`. Everything comes from one style, so it sounds like one video and not a folder of downloads. The picture is copied, never re-encoded. Needs Node 20 and ffmpeg.
 
-**[Hear the styles](https://video-sound-effects.chriswhp04.workers.dev)**
+**[Hear the styles](https://video-sound-effects.chriswhp04.workers.dev)** · [Watch the 12-second example, sound on](https://video-sound-effects.chriswhp04.workers.dev/launch.mp4)
+
+[![Every sound sits on the moment it belongs to](docs/page.png)](https://video-sound-effects.chriswhp04.workers.dev)
 
 | Style | For |
 |---|---|
@@ -48,7 +50,36 @@ codex mcp add video-sound-effects --url https://video-sound-effects.chriswhp04.w
 
 Then: *"This demo is silent. Make it sound finished."*
 
-## In Remotion or your own code
+## In Remotion
+
+Six shots with the sound already in them: typed title, pop list, button press, count up, logo sting and a slide between shots.
+
+```bash
+npx shadcn@latest add https://video-sound-effects.chriswhp04.workers.dev/r/shots.json
+```
+
+```tsx
+<SoundStyleContext.Provider value="warm">
+  <TypedTitle text="Your demo is silent." />
+</SoundStyleContext.Provider>
+```
+
+Change `warm` once and the whole video changes. For your own shots, use the one piece underneath: `<Sfx name="pop" at={1.2} />` hits at 1.2 seconds, whatever run-up the sound needs. [`remotion/example.tsx`](remotion/example.tsx) is the whole example video. Remotion has [its own license](https://www.remotion.dev/license) for larger companies.
+
+## In HyperFrames
+
+```bash
+npx video-sound-effects add whoosh --style warm --out sfx
+# sfx/warm-whoosh-1.mp3  0.76 s, peak at 0.34 s
+```
+
+Set `data-start` to the moment minus the peak. For a cut at 4 seconds:
+
+```html
+<audio src="sfx/warm-whoosh-1.mp3" data-start="3.66" data-duration="0.76" data-track-index="9" data-volume="0.7"></audio>
+```
+
+## In your own code
 
 ```bash
 npx video-sound-effects add whoosh pop --style warm --out public/sfx
