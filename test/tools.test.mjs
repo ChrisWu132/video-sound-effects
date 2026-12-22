@@ -60,6 +60,18 @@ test("score: sees typing, a click and a box appear, and stays quiet under a voic
     assert.ok(heard.busy(3.5, 4) === 0 && heard.busy(5, 5.5) === 1);
   } finally { rmSync(dir, { recursive: true }); }
 });
+test("score: a terminal printing lines and a checklist ticking over are not pops or typing", { skip: !ffmpeg && "needs ffmpeg" }, async () => {
+  const dir = mkdtempSync(join(tmpdir(), "sfx-")), file = join(dir, "a.mp4"), box = (x, y, w, h, c, from, to = 99) => `drawbox=${x}:${y}:${w}:${h}:${c}:fill:enable='between(t,${from},${to})'`;
+  try {
+    const lines = Array.from({ length: 8 }, (_, i) => box(40, 60 + i * 26, 300 + (i % 3) * 60, 14, "white", 1 + i * 0.8));
+    const steps = [0, 1, 0, 2, 1, 3, 2, 3].map((n, i) => box(560 + n * 170, 500 + (i % 2) * 30, 60, 22, i % 3 ? "white" : "gray", 1 + i * 0.3, 1.25 + i * 0.3 + (i > 3 ? 9 : 0)));
+    const made = spawnSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "color=0x181818:1280x720:r=30:d=8", "-vf", [...lines, ...steps].join(","), "-pix_fmt", "yuv420p", file], { encoding: "utf8" });
+    assert.equal(made.status, 0, made.stderr);
+    const seen = moments(await frames(file, { width: 1280, height: 720 }));
+    assert.deepEqual(seen.filter((m) => m.kind === "typing"), []);
+    assert.ok(seen.filter((m) => m.kind === "appear").length <= 4, JSON.stringify(seen));
+  } finally { rmSync(dir, { recursive: true }); }
+});
 test("score: a late sound track, cover art, a long stretch of typing and a voice before the peak all come out right", { skip: !ffmpeg && "needs ffmpeg" }, () => {
   const dir = mkdtempSync(join(tmpdir(), "sfx-")), at = (f) => join(dir, f), run = (...a) => { const r = spawnSync(...a, { encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); return r.stdout; };
   const level = (file, from, to) => Number(spawnSync("ffmpeg", ["-hide_banner", "-ss", String(from), "-t", String(to - from), "-i", file, "-vn", "-af", "volumedetect", "-f", "null", "-"], { encoding: "utf8" }).stderr.match(/max_volume: (\S+)/)[1]);

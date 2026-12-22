@@ -95,7 +95,7 @@ export function moments({ cols, rows, light, moved, cuts }) {
     const group = [list[i]], index = [i]; let [top, bottom] = [list[i].top, list[i].bottom];
     for (let j = i + 1; j < list.length && list[j].start - group.at(-1).end <= 12; j++) {
       const b = list[j], y0 = Math.min(top, b.top), y1 = Math.max(bottom, b.bottom);
-      if (used.has(j) || isPointer(b) || b.steps.some((s) => s.length > cells * 0.012) || y1 - y0 > rows * 0.2 || b.top > bottom || b.bottom < top) continue;
+      if (used.has(j) || isPointer(b) || cutAt.some((c) => c > group.at(-1).end && c <= b.start) || b.steps.some((s) => s.length > cells * 0.012) || y1 - y0 > rows * 0.2 || b.top > bottom || b.bottom < top) continue;
       group.push(b); index.push(j); [top, bottom] = [y0, y1];
     }
     // A caret that blinks before or after the typing is not a key.
@@ -108,6 +108,9 @@ export function moments({ cols, rows, light, moved, cuts }) {
     const stays = mean(all, (c) => (Math.abs(before[c] - after[c]) > 4 ? 1 : 0));
     const level = mean(all, (c) => after[c]), texture = Math.sqrt(mean(all, (c) => (after[c] - level) ** 2)); // letters are uneven, a progress bar is flat
     if (stays < 0.5 || texture < 8 || width(whole) < 8 || width(early) > width(whole) * 0.6 || mean(group, (b) => b.restless) > 0.5) continue;
+    // Letters go on to the right, one after the other. A centred line moves as a whole instead, in nearly every frame.
+    const x = steps.map((s) => mean(s, col)), onward = x.filter((v, n) => n && v - x[n - 1] > 0.2 && v - x[n - 1] <= 6).length / (x.length - 1);
+    if (onward < (bottom - top < 3 ? 0.5 : 0.8) && steps.length / (end - start) < 1) continue;
     index.forEach((j) => used.add(j));
     add("typing", start, { until: Math.round((end + 1) / FPS * 100) / 100 });
   }
@@ -131,7 +134,10 @@ export function moments({ cols, rows, light, moved, cuts }) {
   // The same place changing again and again is a caption, a counter or a blinking light, not something arriving.
   const overlap = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left) + 1) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) + 1);
   const area = (b) => (b.right - b.left + 1) * (b.bottom - b.top + 1);
+  // Six or more thin lines with the same left edge are a program printing, not six things to announce.
+  const thin = (b) => b.bottom - b.top < 3, printed = (b) => thin(b) && pops.filter((o) => thin(o) && Math.abs(o.left - b.left) <= 2).length >= 6;
   for (const b of pops) {
+    if (printed(b)) continue;
     const again = list.filter((o) => o.start !== b.start && o.share < 0.3 && overlap(o, b) >= 0.5 * Math.min(area(o), area(b)) && o.all.length >= b.all.length * 0.3 && !shots.some((c) => c > Math.min(o.start, b.start) && c < Math.max(o.start, b.start)));
     if (!b.near && again.length < 2) add("appear", b.start);
   }
