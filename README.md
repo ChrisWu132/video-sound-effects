@@ -3,7 +3,7 @@
 Put sound on a silent video with one command.
 
 ```bash
-npx video-sound-effects score demo.mp4 --style clean
+npx github:ChrisWu132/video-sound-effects score demo.mp4 --style clean
 ```
 
 It finds the cuts, puts whooshes, risers and booms on them, and writes `demo-sound.mp4`. Everything comes from one style, so it sounds like one video and not a folder of downloads. The picture is copied, never re-encoded. Needs Node 20 and ffmpeg.
@@ -28,7 +28,7 @@ It finds the cuts, puts whooshes, risers and booms on them, and writes `demo-sou
 A cut detector cannot see text appear or a button get pressed. Add those yourself:
 
 ```bash
-npx video-sound-effects score demo.mp4 --cue pop@3.2 --cue click@5.1 --cue logo@8.5@0.4
+npx github:ChrisWu132/video-sound-effects score demo.mp4 --cue pop@3.2 --cue click@5.1 --cue logo@8.5@0.4
 ```
 
 `name@second@volume`. `typing@0.4-1.6` stops the typing at 1.6. Use `--no-auto` for only your own cues and `--dry-run` to see the timeline first.
@@ -69,7 +69,7 @@ Change `warm` once and the whole video changes. For your own shots, use the one 
 ## In HyperFrames
 
 ```bash
-npx video-sound-effects add whoosh --style warm --out sfx
+npx github:ChrisWu132/video-sound-effects add whoosh --style warm --out sfx
 # sfx/warm-whoosh-1.mp3  0.76 s, peak at 0.34 s
 ```
 
@@ -82,7 +82,7 @@ Set `data-start` to the moment minus the peak. For a cut at 4 seconds:
 ## In your own code
 
 ```bash
-npx video-sound-effects add whoosh pop --style warm --out public/sfx
+npx github:ChrisWu132/video-sound-effects add whoosh pop --style warm --out public/sfx
 ```
 
 ```js
