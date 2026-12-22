@@ -18,7 +18,7 @@ export const Sfx: React.FC<{ name: string; at: number; until?: number; volume?: 
   // The plan alternates takes, so asking for the second one means planning twice.
   const cues = Array.from({ length: take }, () => ({ sound: name, at, until }));
   const cue = plan(cues, style ?? context, volume).timeline[take - 1];
-  if (!cue) throw new Error(`No sound called "${name}". See npx github:ChrisWu132/video-sound-effects list`);
+  if (!cue) throw new Error(`No sound called "${name}". See npx video-sound-effects list`);
   const frames = Math.max(1, Math.round(((until ?? cue.start + cue.seconds) - cue.start) * fps));
   return <Audio src={src ? src(cue.file) : HOST + cue.file} from={Math.round(cue.start * fps)} trimBefore={Math.round(cue.skip * fps)} durationInFrames={frames} volume={cue.volume} />;
 };

@@ -106,7 +106,7 @@ let on; const one = new Audio(); one.onended = () => on?.classList.remove("on");
 function show() {
   document.querySelectorAll("#styles button").forEach((b) => b.setAttribute("aria-pressed", b.value === style));
   $("#about").textContent = lib.styles[style];
-  $("#cmd").textContent = `npx github:ChrisWu132/video-sound-effects score demo.mp4 --style ${style}`;
+  $("#cmd").textContent = `npx video-sound-effects score demo.mp4 --style ${style}`;
   $("#set").replaceChildren(...Object.entries(lib.sounds[style]).map(([n, all]) => { const b = document.createElement("button"); let i = 0; b.textContent = label(n); b.onclick = () => { halt(); on?.classList.remove("on"); on = b; b.classList.add("on"); one.src = "/sounds/" + all[i++ % all.length].file; one.play(); }; return b; }));
 }
 (async () => {

@@ -12,13 +12,13 @@ You cannot hear the result. Say so, and give the user the file to judge.
 2. See what the cuts give you:
 
    ```bash
-   npx github:ChrisWu132/video-sound-effects score video.mp4 --style clean --dry-run
+   npx video-sound-effects score video.mp4 --style clean --dry-run
    ```
 
 3. Add what a cut detector cannot see: text appearing (`pop`), a cursor press (`click`), text being typed (`typing@0.4-1.6` stops with the last letter), a finished action (`success`), a number or price (`cash`), the logo (`logo`). Take times from the edit or the code that made the video, not from guesses. If you do not know them, extract frames and look.
 
    ```bash
-   npx github:ChrisWu132/video-sound-effects score video.mp4 --style clean --cue pop@3.2 --cue logo@8.5@0.4 --out final.mp4
+   npx video-sound-effects score video.mp4 --style clean --cue pop@3.2 --cue logo@8.5@0.4 --out final.mp4
    ```
 
 4. Less is better. Sound the moments that matter; five or six in ten seconds is plenty. Under a voice keep `--volume` near 0.3.
@@ -28,10 +28,10 @@ You cannot hear the result. Say so, and give the user the file to judge.
 Put the sound in the code, so it stays right when the timing changes.
 
 - **Remotion**: `npx shadcn@latest add https://video-sound-effects.chriswhp04.workers.dev/r/sfx.json`, then `<Sfx name="pop" at={1.2} />`. `at` counts from the parent `<Sequence>`. Wrap the video in `<SoundStyleContext.Provider value="warm">` to set the style once. `r/shots.json` instead of `r/sfx.json` adds six finished shots.
-- **HyperFrames**: `npx github:ChrisWu132/video-sound-effects add whoosh pop --style warm --out sfx` prints each file's length and peak. Add `<audio src="sfx/warm-whoosh-1.mp3" data-start="3.66" data-duration="0.76" data-track-index="9" data-volume="0.7"></audio>` where `data-start` is the moment minus the peak. Give sounds that overlap different track numbers.
+- **HyperFrames**: `npx video-sound-effects add whoosh pop --style warm --out sfx` prints each file's length and peak. Add `<audio src="sfx/warm-whoosh-1.mp3" data-start="3.66" data-duration="0.76" data-track-index="9" data-volume="0.7"></audio>` where `data-start` is the moment minus the peak. Give sounds that overlap different track numbers.
 - **CapCut or Premiere**: the same `add` command; tell the user where each file goes.
 
-`npx github:ChrisWu132/video-sound-effects list` shows everything.
+`npx video-sound-effects list` shows everything.
 
 Whooshes, risers and other moving sounds peak late. `score` and `<Sfx>` line the peak up for you; by hand, start the file early by its peak.
 
