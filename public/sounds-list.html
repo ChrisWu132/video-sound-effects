@@ -117,6 +117,6 @@ const player = new Audio(); let on;
 player.onended = () => on?.classList.remove("on");
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-src]"); if (!b) return; on?.classList.remove("on"); on = b; b.classList.add("on"); player.src = b.dataset.src; player.play(); });
 </script>
-<footer>All sounds are CC0: free for commercial videos, no credit needed. No account. <a href="/privacy">Privacy</a></footer>
+<footer>All sounds are CC0: free for commercial videos, no credit needed. No account. <a href="/privacy">Privacy</a> · <a href="https://glama.ai/mcp/connectors/io.github.ChrisWu132/video-sound-effects">On Glama</a></footer>
 </main>
 </html>

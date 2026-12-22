@@ -21,14 +21,25 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{tex
 <p>You get <code>demo-sound.mp4</code>. The picture is copied, not re-encoded. You need Node 20 and ffmpeg.</p>
 <h2>Before and after</h2>
 <p>This 12-second video had no sound. The command placed 12 sounds on it. Nothing was adjusted by hand.</p>
-<div class="ba"><style>.ba{margin-top:16px}.ba video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#22302a}.ba div{display:flex;gap:8px;margin-bottom:10px}.ba button{flex:1;max-width:170px;min-height:44px;padding:9px 16px;font:inherit;color:#2e3530;background:#fff;border:1px solid #d5dcd2;border-radius:8px;cursor:pointer}.ba [aria-pressed=true]{background:#2f6b4f;border-color:#2f6b4f;color:#fff}</style>
-<div role="group" aria-label="Compare"><button aria-pressed="false" value="1">Before</button><button aria-pressed="true" value="">After</button></div>
+<div class="ba"><style>.ba{margin-top:16px}.ba video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#22302a}.ba div{display:flex;gap:8px;margin-bottom:10px}.ba button{flex:1;max-width:170px;min-height:44px;padding:9px 16px;font:inherit;color:#2e3530;background:#fff;border:1px solid #d5dcd2;border-radius:8px;cursor:pointer}.ba [aria-pressed=true]{background:#2f6b4f;border-color:#2f6b4f;color:#fff}</style><div role="group" aria-label="Compare: silent animation"><button aria-pressed="false" value="1">Before</button><button aria-pressed="true" value="">After</button></div>
 <video controls playsinline preload="metadata" poster="/before-after.jpg" src="/before-after.mp4"></video>
-<script>{const box = document.querySelector(".ba"), v = box.querySelector("video"), all = [...box.querySelectorAll("button")];
+<script>{const box = document.currentScript.parentElement, v = box.querySelector("video"), all = [...box.querySelectorAll("button")];
+const show = (b) => all.forEach((x) => x.setAttribute("aria-pressed", !!x.value === b));
 all.forEach((b) => b.onclick = () => { v.muted = !!b.value; v.currentTime = 0; v.play(); });
-v.onvolumechange = () => all.forEach((b) => b.setAttribute("aria-pressed", !!b.value === (v.muted || !v.volume)));
+v.onvolumechange = () => show(v.muted || !v.volume);
 document.addEventListener("click", (e) => { if (e.target.closest("button") && !box.contains(e.target)) v.pause(); });
-v.onplay = () => { try { player.pause(); } catch {} try { turn++; halt(); one.pause(); } catch {} };}</script></div>
+v.onplay = () => { document.querySelectorAll("video").forEach((o) => o !== v && o.pause()); try { player.pause(); } catch {} try { turn++; halt(); one.pause(); } catch {} };}</script></div>
+<h3>A screen recording (demo)</h3>
+<p><b>This is a demo, not a finished product.</b> A script clicks through <a href="https://github.com/FreakStudioCN/blockless-pcb-studio">our open source PCB prototype</a>. The board comes from a preset example, the progress bar is a timed animation, and the result is not ready to manufacture.</p>
+<p>The sound command found four moments. We named the two clicks and the two changes of view it missed, with <code>--cue</code>.</p>
+<div class="ba"><div role="group" aria-label="Compare: screen recording"><button aria-pressed="false" value="1">Before</button><button aria-pressed="true" value="">After</button></div>
+<video controls playsinline preload="metadata" poster="/screen.jpg" src="/screen-after.mp4"></video>
+<script>{const box = document.currentScript.parentElement, v = box.querySelector("video"), all = [...box.querySelectorAll("button")];
+const show = (b) => all.forEach((x) => x.setAttribute("aria-pressed", !!x.value === b));
+all.forEach((b) => b.onclick = () => { v.muted = !!b.value; v.currentTime = 0; v.play(); });
+v.onvolumechange = () => show(v.muted || !v.volume);
+document.addEventListener("click", (e) => { if (e.target.closest("button") && !box.contains(e.target)) v.pause(); });
+v.onplay = () => { document.querySelectorAll("video").forEach((o) => o !== v && o.pause()); try { player.pause(); } catch {} try { turn++; halt(); one.pause(); } catch {} };}</script></div>
 <h2>See the plan first</h2>
 <pre>npx video-sound-effects score demo.mp4 --style clean --dry-run</pre>
 <p>This prints which sound goes where and writes nothing.</p>
@@ -48,6 +59,6 @@ v.onplay = () => { try { player.pause(); } catch {} try { turn++; halt(); one.pa
 <p><a href="/sounds-list">Play and download all 273</a>, with the length and peak of each file.</p>
 <p class="soft">By Anvol, Inc., who make this library. December 22, 2026.</p>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Add sound effects to a silent video automatically","description":"A free command that finds the cuts, clicks, typing and text in a silent video and puts matching sound effects on them. Open source, runs on your computer.","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"Anvol, Inc."},"mainEntityOfPage":"https://anvolworks.com/guides/add-sound-effects-to-silent-video"}</script>
-<footer>All sounds are CC0: free for commercial videos, no credit needed. No account. <a href="/privacy">Privacy</a></footer>
+<footer>All sounds are CC0: free for commercial videos, no credit needed. No account. <a href="/privacy">Privacy</a> · <a href="https://glama.ai/mcp/connectors/io.github.ChrisWu132/video-sound-effects">On Glama</a></footer>
 </main>
 </html>

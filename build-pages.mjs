@@ -63,7 +63,7 @@ function page(path, title, description, body) {
 <main>
 <nav><a href="/">Video sounds</a> · <a href="/games/">Game sounds</a> · <a href="/3d-models/">3D models</a> · <a href="${REPO}">GitHub</a></nav>
 ${body}
-<footer>All sounds are CC0: free for commercial videos, no credit needed. No account. <a href="/privacy">Privacy</a></footer>
+<footer>All sounds are CC0: free for commercial videos, no credit needed. No account. <a href="/privacy">Privacy</a> · <a href="https://glama.ai/mcp/connectors/io.github.ChrisWu132/video-sound-effects">On Glama</a></footer>
 </main>
 </html>
 `);
@@ -99,15 +99,23 @@ player.onended = () => on?.classList.remove("on");
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-src]"); if (!b) return; on?.classList.remove("on"); on = b; b.classList.add("on"); player.src = b.dataset.src; player.play(); });
 </script>`);
 
-// The same file twice: "Before" is the video muted, "After" is what one command made of it. Used on the home page and in the first guide.
-const compare = `<div class="ba"><style>.ba{margin-top:16px}.ba video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#22302a}.ba div{display:flex;gap:8px;margin-bottom:10px}.ba button{flex:1;max-width:170px;min-height:44px;padding:9px 16px;font:inherit;color:#2e3530;background:#fff;border:1px solid #d5dcd2;border-radius:8px;cursor:pointer}.ba [aria-pressed=true]{background:#2f6b4f;border-color:#2f6b4f;color:#fff}</style>
-<div role="group" aria-label="Compare"><button aria-pressed="false" value="1">Before</button><button aria-pressed="true" value="">After</button></div>
-<video controls playsinline preload="metadata" poster="/before-after.jpg" src="/before-after.mp4"></video>
-<script>{const box = document.querySelector(".ba"), v = box.querySelector("video"), all = [...box.querySelectorAll("button")];
+// The same file twice: "Before" is the video muted, "After" is the finished one.
+let styled = "";
+const compare = (after, poster, label) => `<div class="ba">${styled}<div role="group" aria-label="Compare: ${label}"><button aria-pressed="false" value="1">Before</button><button aria-pressed="true" value="">After</button></div>
+<video controls playsinline preload="metadata" poster="${poster}" src="${after}"></video>
+<script>{const box = document.currentScript.parentElement, v = box.querySelector("video"), all = [...box.querySelectorAll("button")];
+const show = (b) => all.forEach((x) => x.setAttribute("aria-pressed", !!x.value === b));
 all.forEach((b) => b.onclick = () => { v.muted = !!b.value; v.currentTime = 0; v.play(); });
-v.onvolumechange = () => all.forEach((b) => b.setAttribute("aria-pressed", !!b.value === (v.muted || !v.volume)));
+v.onvolumechange = () => show(v.muted || !v.volume);
 document.addEventListener("click", (e) => { if (e.target.closest("button") && !box.contains(e.target)) v.pause(); });
-v.onplay = () => { try { player.pause(); } catch {} try { turn++; halt(); one.pause(); } catch {} };}</script></div>`;
+v.onplay = () => { document.querySelectorAll("video").forEach((o) => o !== v && o.pause()); try { player.pause(); } catch {} try { turn++; halt(); one.pause(); } catch {} };}</script></div>`;
+styled = `<style>.ba{margin-top:16px}.ba video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#22302a}.ba div{display:flex;gap:8px;margin-bottom:10px}.ba button{flex:1;max-width:170px;min-height:44px;padding:9px 16px;font:inherit;color:#2e3530;background:#fff;border:1px solid #d5dcd2;border-radius:8px;cursor:pointer}.ba [aria-pressed=true]{background:#2f6b4f;border-color:#2f6b4f;color:#fff}</style>`;
+const first = compare("/before-after.mp4", "/before-after.jpg", "silent animation");
+styled = "";
+const more = `<h3>A screen recording (demo)</h3>
+<p><b>This is a demo, not a finished product.</b> A script clicks through <a href="https://github.com/FreakStudioCN/blockless-pcb-studio">our open source PCB prototype</a>. The board comes from a preset example, the progress bar is a timed animation, and the result is not ready to manufacture.</p>
+<p>The sound command found four moments. We named the two clicks and the two changes of view it missed, with <code>--cue</code>.</p>
+${compare("/screen-after.mp4", "/screen.jpg", "screen recording")}`;
 
 const G = [
 ["add-sound-effects-to-silent-video", "Add sound effects to a silent video automatically", "A free command that finds the cuts, clicks, typing and text in a silent video and puts matching sound effects on them. Open source, runs on your computer.", `
@@ -116,7 +124,8 @@ ${pre("npx video-sound-effects score demo.mp4 --style clean")}
 <p>You get <code>demo-sound.mp4</code>. The picture is copied, not re-encoded. You need Node 20 and ffmpeg.</p>
 <h2>Before and after</h2>
 <p>This 12-second video had no sound. The command placed 12 sounds on it. Nothing was adjusted by hand.</p>
-${compare}
+${first}
+${more}
 <h2>See the plan first</h2>
 ${pre("npx video-sound-effects score demo.mp4 --style clean --dry-run")}
 <p>This prints which sound goes where and writes nothing.</p>
@@ -197,7 +206,7 @@ ${article(title, d, `/guides/${slug}`)}`);
 
 // Home page links, so people and crawlers can reach every page.
 const home = readFileSync("public/index.html", "utf8");
-writeFileSync("public/index.html", home.replace(/<!-- compare -->[\s\S]*?<!-- \/compare -->/, () => `<!-- compare -->\n${compare}\n<!-- /compare -->`).replace(/<!-- links -->[\s\S]*?<!-- \/links -->/, `<!-- links -->
+writeFileSync("public/index.html", home.replace(/<!-- compare -->[\s\S]*?<!-- \/compare -->/, () => `<!-- compare -->\n${first}\n<!-- /compare -->`).replace(/<!-- links -->[\s\S]*?<!-- \/links -->/, `<!-- links -->
 <h2>Guides</h2>
 ${G.map(([s, t]) => `<p><a href="/guides/${s}">${t}</a></p>`).join("\n")}
 <p><a href="/sounds-list">All ${count} sounds, with the peak of each file</a></p>

@@ -10,3 +10,5 @@ const items = [
   { ...base, name: "shots", title: "Video shots with sound", description: "Remotion shots with sound built in: typed title, pop list, button press, count up, logo sting, slide in.", files: [file("sfx.tsx"), file("shots.tsx")] },
 ];
 for (const i of items) writeFileSync(`public/r/${i.name}.json`, JSON.stringify(i, null, 1));
+// The index of the registry, without file contents, as the shadcn directory asks.
+writeFileSync("public/r/registry.json", JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "video-sound-effects", homepage: "https://anvolworks.com", items: items.map(({ $schema, files, ...i }) => ({ ...i, files: files.map(({ content, ...f }) => f) })) }, null, 1));
