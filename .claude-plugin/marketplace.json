@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "video-sound-effects",
-      "source": "./",
+      "source": "./plugins/video-sound-effects",
       "description": "Adds sound effects to a silent video in one matching style, timed to its cuts, clicks and typing. All sounds are CC0."
     }
   ],
