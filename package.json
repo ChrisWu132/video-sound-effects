@@ -1,6 +1,6 @@
 {
   "name": "video-sound-effects",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Sound effects for videos in 5 matching styles. Finds the cuts and adds the sounds with one command. CC0, works with AI agents.",
   "type": "module",
   "license": "MIT",
