@@ -5,4 +5,4 @@ rmSync(`${plugin}/skills`, { recursive: true, force: true });
 cpSync(`skills/${name}`, `${plugin}/skills/${name}`, { recursive: true, filter: (p) => !p.includes("scripts") });
 cpSync("LICENSE", `${plugin}/LICENSE`);
 const { version } = JSON.parse(readFileSync("package.json"));
-for (const p of [`${plugin}/.claude-plugin/plugin.json`, "server.json"]) writeFileSync(p, JSON.stringify({ ...JSON.parse(readFileSync(p)), version }, null, 2) + "\n");
+for (const p of [`${plugin}/.claude-plugin/plugin.json`, `${plugin}/.cursor-plugin/plugin.json`, "server.json"]) writeFileSync(p, JSON.stringify({ ...JSON.parse(readFileSync(p)), version }, null, 2) + "\n");

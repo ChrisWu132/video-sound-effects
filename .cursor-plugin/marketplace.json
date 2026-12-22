@@ -1,0 +1,18 @@
+{
+  "name": "anvol-video-sound-effects",
+  "owner": {
+    "name": "Anvol, Inc.",
+    "email": "chris@anvol.dev"
+  },
+  "metadata": {
+    "description": "Adds sound effects to a silent video in one matching style, timed to its cuts, clicks and typing. All sounds are CC0.",
+    "version": "0.3.5"
+  },
+  "plugins": [
+    {
+      "name": "video-sound-effects",
+      "source": "./plugins/video-sound-effects",
+      "description": "Adds sound effects to a silent video in one matching style, timed to its cuts, clicks and typing. All sounds are CC0."
+    }
+  ]
+}
