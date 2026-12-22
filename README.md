@@ -1,45 +1,71 @@
 # Video Sound Effects
 
-Sound effects your AI agent can add to TikToks, Reels, Shorts, ads and product demos: whoosh, swipe, riser, boom, pop, ding, click, typing, cash register, camera shutter and more.
+Put sound on a silent video with one command.
 
-Say what should be heard and at which second. The agent gets the sounds and one ffmpeg command that mixes them in, timed so the loudest moment lands on the cut. The original audio stays.
+```bash
+npx video-sound-effects score demo.mp4 --style clean
+```
 
-[Listen to every sound](https://video-sound-effects.chriswhp04.workers.dev)
+It finds the cuts, puts whooshes, risers and booms on them, and writes `demo-sound.mp4`. Everything comes from one style, so it sounds like one video and not a folder of downloads. The picture is copied, never re-encoded. Needs Node 20 and ffmpeg.
 
-## Connect
+**[Hear the styles](https://video-sound-effects.chriswhp04.workers.dev)**
+
+| Style | For |
+|---|---|
+| `clean` | Product demos, SaaS launches, tutorials |
+| `cinematic` | Trailers, reveals, dramatic edits |
+| `playful` | TikTok, memes, food, casual apps |
+| `retro` | Games, pixel art, nostalgia |
+| `warm` | Vlogs, travel, lifestyle, craft |
+| `recorded` | Real recordings where they exist: paper, coins, bells, doors, footsteps |
+
+24 sounds in each of the five synthesized styles, two takes each: whoosh, swipe, zoom, riser, reverse, boom, hit, drop, pop, click, tick, typing, ding, notification, success, fail, sparkle, logo, cash, shutter, glitch, scratch, page turn, countdown. Coins, punch, glass, footsteps and door are recordings only.
+
+## Say exactly where
+
+A cut detector cannot see text appear or a button get pressed. Add those yourself:
+
+```bash
+npx video-sound-effects score demo.mp4 --cue pop@3.2 --cue click@5.1 --cue logo@8.5@0.4
+```
+
+`name@second@volume`. `typing@0.4-1.6` stops the typing at 1.6. Use `--no-auto` for only your own cues and `--dry-run` to see the timeline first.
+
+## With an agent
+
+As a skill, for Claude Code, Codex, Cursor and others:
+
+```bash
+npx skills add ChrisWu132/video-sound-effects
+```
+
+Or as an MCP server, with nothing to install:
 
 ```bash
 claude mcp add --transport http video-sound-effects https://video-sound-effects.chriswhp04.workers.dev/mcp
-```
-
-Codex:
-
-```bash
 codex mcp add video-sound-effects --url https://video-sound-effects.chriswhp04.workers.dev/mcp
 ```
 
-Any client that speaks MCP over HTTP works. No account, no key.
+Then: *"This demo is silent. Make it sound finished."*
 
-Then ask: *"Put a whoosh at 2.5 seconds and a pop at 4 seconds in this video."*
-
-## Tools
-
-- `add_sounds_to_video(cues, video_has_audio)`: returns the download command and the ffmpeg command. It does not upload or touch your video.
-- `get_video_sounds(sounds)`: direct MP3 links, for CapCut, Premiere or Remotion.
-
-The server logs which sounds were asked for and which were missing, so we know what to add. See [privacy](https://video-sound-effects.chriswhp04.workers.dev/privacy).
-
-## Run it yourself
+## In Remotion or your own code
 
 ```bash
-npx wrangler dev
-npm test
+npx video-sound-effects add whoosh pop --style warm --out public/sfx
 ```
 
-`build.py` rebuilds the sounds (needs Python with numpy, ffmpeg and Kenney's audio packs).
+```js
+import { sound } from "video-sound-effects";
+const s = sound("whoosh", { style: "warm" });
+// s.url, s.seconds, and s.hit: the second inside the file that should meet the cut
+```
+
+A whoosh peaks in its middle. Start it `hit` seconds before the cut and it lands; start it on the cut and it drags.
+
+## How the sounds are made
+
+The five styles are synthesized by [`synth.py`](synth.py): no samples and no AI model. Run it and you get the same files. The recorded set comes from [Kenney](https://kenney.nl), who is not affiliated with this project.
 
 ## License
 
-Sounds: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), free for commercial videos, no credit required. Whooshes, swipes, risers, booms and pops are synthesized by `build.py`; the rest come from recordings by [Kenney](https://kenney.nl). Not affiliated with or endorsed by Kenney.
-
-Code: MIT.
+Code: MIT. All sounds: CC0. Use them in commercial videos and ads without credit.

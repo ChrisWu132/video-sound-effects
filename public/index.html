@@ -2,52 +2,115 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Video sound effects for AI agents</title>
-<meta name="description" content="Free CC0 sound effects your AI agent can add to TikToks, Reels and Shorts at exact times: whoosh, pop, ding, riser, boom, shutter.">
+<title>Video sound effects in five matching styles</title>
+<meta name="description" content="Free CC0 sound effects for videos in five matching styles. One command finds the cuts and adds whooshes, pops, dings, risers and booms. Works with AI agents.">
 <style>
-:root{color-scheme:light;--bg:#f4f6f1;--ink:#2e3530;--soft:#67706a;--line:#d9dfd6;--key:#2f6b4f}
+:root{color-scheme:light;--bg:#f4f6f1;--ink:#2e3530;--soft:#5f6962;--line:#d5dcd2;--key:#2f6b4f;--mark:#c8553d}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:920px;margin:0 auto;padding:56px 24px 80px}
-h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-.02em;margin:0 0 14px;max-width:16ch}
-p{margin:0;max-width:60ch}
-.lead{color:var(--soft)}
-h2{font-size:20px;margin:44px 0 4px}
-pre{margin:22px 0 0;padding:14px 16px;background:#e8ede4;border-radius:8px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,monospace}
-.set{display:grid;margin-bottom:8px;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px;margin-top:28px}
-button{font:inherit;font-size:15px;text-align:left;padding:10px 12px;min-height:44px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer}
-button:hover{border-color:var(--key)}
-button:focus-visible{outline:2px solid var(--key);outline-offset:2px}
-button.on{background:var(--key);border-color:var(--key);color:#fff}
-footer{margin-top:56px;color:var(--soft);font-size:15px}
-a{color:var(--key)}
+main{max-width:980px;margin:0 auto;padding:52px 24px 80px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;max-width:18ch;text-wrap:balance}
+h2{font-size:21px;margin:56px 0 6px}
+p{margin:0;max-width:62ch}.lead,.note{color:var(--soft)}
+pre{margin:14px 0 0;padding:13px 16px;background:#e6ebe2;border-radius:8px;overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,monospace}
+button{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;min-height:44px}
+button:hover{border-color:var(--key)}button:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+.styles{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 12px}
+.styles button{padding:8px 16px}.styles [aria-pressed=true]{background:var(--key);border-color:var(--key);color:#fff}
+#about{min-height:1.55em}
+.film{margin-top:18px;border-radius:12px;overflow:hidden;background:#22302a}
+.stage{position:relative;aspect-ratio:16/8;overflow:hidden;color:#f4f6f1;container-type:inline-size}
+.shot{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:3cqw;visibility:hidden}
+.shot.on{visibility:visible}
+.a{background:#22302a}.b{background:#dfe7da;color:#22302a}.c{background:#f2c14e;color:#22302a}.d{background:#2f6b4f}
+.big{font-size:6.4cqw;font-weight:650;letter-spacing:-.02em;white-space:pre;min-height:1.3em}
+.bars{display:flex;align-items:flex-end;gap:3cqw;height:22cqw}
+.bars i{width:9cqw;border-radius:1cqw 1cqw 0 0;background:var(--key);transform:scaleY(0);transform-origin:bottom}
+.bars i.up{transform:none;transition:transform .22s cubic-bezier(.2,1.5,.4,1)}
+.buy{padding:2cqw 5cqw;border-radius:1.4cqw;background:#22302a;color:#fff;font-size:4cqw;transition:transform .08s}.buy.dn{transform:scale(.93)}
+.ok{font-size:4cqw;opacity:0}.ok.up{opacity:1}
+.mark{width:15cqw;height:15cqw}
+.b.on .bars,.c.on .buy{animation:in .32s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{translate:30cqw 0}}
+.d.on .mark{animation:grow .4s cubic-bezier(.2,1.3,.4,1)}@keyframes grow{from{scale:2.4}}
+@media(prefers-reduced-motion:reduce){.shot *{animation:none!important;transition:none!important}}
+#play{position:absolute;left:50%;bottom:9%;translate:-50%;padding:10px 26px;border:0;font-size:18px;font-weight:600;white-space:nowrap}
+#play[hidden]{display:none}
+.track{position:relative;height:74px;background:#1a2520;color:#c9d4ca;font-size:13px}
+.track span{position:absolute;top:0;padding:6px 0 0 6px;border-left:2px solid #7f9486;height:50%;white-space:nowrap}
+.track span:nth-child(even){top:50%}.track span.hit{border-color:#f2c14e;color:#fff}
+#head{position:absolute;top:0;bottom:0;width:2px;background:var(--mark);left:0}
+.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px;margin-top:20px}
+.set button{font-size:15px;text-align:left;padding:9px 12px}.set button.on{background:var(--key);border-color:var(--key);color:#fff}
+footer{margin-top:60px;color:var(--soft);font-size:15px}a{color:var(--key)}
+@media(max-width:560px){.stage{aspect-ratio:4/3}.track{font-size:11px}.track span{padding-left:3px}.track .pop{font-size:0}}
 </style>
 <main>
-<h1>Sound effects your agent can cut into a video</h1>
-<p class="lead">Say which second needs a whoosh, a pop or a ding. Your agent gets the sounds and one command that mixes them in.</p>
-<pre id="add"></pre>
-<div id="sets"></div>
-<footer>All CC0, free for commercial videos. Whooshes, swipes, risers, booms and pops are synthesized; the rest come from recordings by <a href="https://kenney.nl">Kenney</a>. Not affiliated with Kenney. <a href="/privacy.html">Privacy</a></footer>
+<h1>Put sound on a silent video with one command</h1>
+<p class="lead">It finds the cuts and adds sounds that belong together. Pick a style and hear the same nine seconds change.</p>
+<div class="styles" id="styles" role="group" aria-label="Style"></div>
+<p class="note" id="about"></p>
+<div class="film">
+ <div class="stage">
+  <div class="shot a on"><div class="big" id="type"></div></div>
+  <div class="shot b"><div class="bars"><i style="height:38%"></i><i style="height:64%"></i><i style="height:100%"></i></div></div>
+  <div class="shot c"><div class="buy">Start free</div><div class="ok">You are in</div></div>
+  <div class="shot d"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M18 14l50 36-50 36z" fill="#f4f6f1"/><path d="M76 26h8v48h-8zM90 38h8v24h-8z" fill="#f2c14e"/></svg><div class="big">Hear it land</div></div>
+  <button id="play">Play with sound</button>
+ </div>
+ <div class="track" id="track"><div id="head"></div></div>
+</div>
+<h2>Add sound to your video</h2>
+<p class="note">Needs ffmpeg. The picture is copied, never re-encoded.</p>
+<pre id="cmd"></pre>
+<h2>Or let your agent do it</h2>
+<p class="note">Works in Claude Code, Codex, Cursor and anything else that speaks MCP. Nothing to install.</p>
+<pre id="mcp"></pre>
+<h2>Every sound</h2>
+<p class="note">Click again for another take.</p>
+<div class="set" id="set"></div>
+<footer>CC0, free for commercial videos, no credit needed. The five styles are synthesized from code in the repository. The recorded set comes from <a href="https://kenney.nl">Kenney</a>, who is not affiliated with this project. <a href="/privacy.html">Privacy</a></footer>
 </main>
 <script>
-document.getElementById("add").textContent = `claude mcp add --transport http video-sound-effects ${location.origin}/mcp`;
-const rpc = (method, params) => fetch("/mcp", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }).then((r) => r.json()).then((r) => r.result);
-const label = (s) => s.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
-const player = new Audio();
-let on;
+const $ = (s) => document.querySelector(s), label = (s) => s.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
+const TEXT = "Launch day.", END = 9.4;
+const CUES = [["typing", .25], ["whoosh", 1.9], ["pop", 2.55], ["pop", 2.95], ["pop", 3.35], ["swipe", 4.3], ["click", 5.1], ["success", 5.35], ["riser", 7], ["boom", 7], ["logo", 7.25]];
+const LEVEL = { typing: .45, riser: .4, click: .7, success: .5, logo: .55, pop: .6 };
+let lib, style = "clean", ctx, live = [], raf, bufs = {};
+const buffer = (f) => (bufs[f] ||= fetch("/sounds/" + f).then((r) => r.arrayBuffer()).then((b) => ctx.decodeAudioData(b)));
+const shots = [...document.querySelectorAll(".shot")];
+function draw(t) {
+  const n = t < 1.9 ? 0 : t < 4.3 ? 1 : t < 7 ? 2 : 3;
+  shots.forEach((s, i) => s.classList.toggle("on", i === n));
+  $("#type").textContent = TEXT.slice(0, Math.max(0, Math.round((t - .25) / 1.1 * TEXT.length)));
+  document.querySelectorAll(".bars i").forEach((b, i) => b.classList.toggle("up", t >= 2.55 + i * .4));
+  $(".buy").classList.toggle("dn", t > 5.1 && t < 5.25); $(".ok").classList.toggle("up", t >= 5.35);
+  $("#head").style.left = Math.min(100, t / END * 100) + "%";
+  document.querySelectorAll(".track span").forEach((s) => s.classList.toggle("hit", t >= s.dataset.at));
+}
+function halt() { live.forEach((s) => { try { s.stop(); } catch {} }); live = []; cancelAnimationFrame(raf); }
+let turn = 0;
+async function play() {
+  const mine = ++turn; halt(); ctx ||= new AudioContext(); await ctx.resume();
+  const used = {}, plan = CUES.map(([n, at]) => { const all = lib.sounds[style][n]; return { n, at, s: all[(used[n] = (used[n] ?? -1) + 1) % all.length] }; });
+  const got = await Promise.all(plan.map((p) => buffer(p.s.file)));
+  if (mine !== turn) return;
+  const t0 = ctx.currentTime + .08; $("#play").hidden = true;
+  plan.forEach((p, i) => { const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = got[i]; g.gain.value = LEVEL[p.n] ?? .7; src.connect(g).connect(ctx.destination); const at = p.at - p.s.hit; src.start(t0 + Math.max(0, at), Math.max(0, -at)); live.push(src); });
+  const step = () => { const t = ctx.currentTime - t0; draw(t); if (t < END) raf = requestAnimationFrame(step); else { $("#play").textContent = "Play again"; $("#play").hidden = false; } }; step();
+}
+let on; const one = new Audio(); one.onended = () => on?.classList.remove("on");
+function show() {
+  document.querySelectorAll("#styles button").forEach((b) => b.setAttribute("aria-pressed", b.value === style));
+  $("#about").textContent = lib.styles[style];
+  $("#cmd").textContent = `npx video-sound-effects score demo.mp4 --style ${style}`;
+  $("#set").replaceChildren(...Object.entries(lib.sounds[style]).map(([n, all]) => { const b = document.createElement("button"); let i = 0; b.textContent = label(n); b.onclick = () => { halt(); on?.classList.remove("on"); on = b; b.classList.add("on"); one.src = "/sounds/" + all[i++ % all.length].file; one.play(); }; return b; }));
+}
 (async () => {
-  const names = (await rpc("tools/list")).tools[1].description.match(/effects: ([^.]+)\./)[1].split(", ");
-  const got = [];
-  for (let i = 0; i < names.length; i += 20) got.push(...(await rpc("tools/call", { name: "get_video_sounds", arguments: { sounds: names.slice(i, i + 20) } })).structuredContent.sounds);
-  const set = document.createElement("div"); set.className = "set";
-  for (const s of got) {
-    const b = document.createElement("button"); b.textContent = label(s.name);
-    const takes = [s.url, ...(s.other_takes || []).map((t) => t.url)]; let n = 0;
-    b.onclick = () => { on?.classList.remove("on"); on = b; b.classList.add("on"); player.src = takes[n++ % takes.length]; player.play(); };
-    set.append(b);
-  }
-  document.getElementById("sets").append(set);
+  lib = await (await fetch("/library.json")).json();
+  $("#styles").append(...Object.keys(lib.styles).map((s) => { const b = document.createElement("button"); b.value = s; b.textContent = label(s); b.onclick = () => { style = s; show(); one.pause(); play(); }; return b; }));
+  $("#track").append(...CUES.filter(([n]) => n !== "riser").map(([n, at]) => { const s = document.createElement("span"); s.dataset.at = at; s.className = n; s.style.left = at / END * 100 + "%"; s.textContent = label(n); return s; }));
+  $("#mcp").textContent = `claude mcp add --transport http video-sound-effects ${location.origin}/mcp`;
+  $("#play").onclick = play; show(); draw(0); $("#type").textContent = TEXT;
 })();
-player.onended = () => on?.classList.remove("on");
 </script>
 </html>

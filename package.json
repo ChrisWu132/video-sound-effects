@@ -1,11 +1,48 @@
 {
   "name": "video-sound-effects",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.2.0",
+  "description": "Sound effects for videos in 5 matching styles. Finds the cuts and adds the sounds with one command. CC0, works with AI agents.",
   "type": "module",
   "license": "MIT",
+  "author": "Anvol, Inc.",
+  "homepage": "https://video-sound-effects.chriswhp04.workers.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChrisWu132/video-sound-effects.git"
+  },
+  "keywords": [
+    "sound effects",
+    "video",
+    "sfx",
+    "remotion",
+    "ffmpeg",
+    "tiktok",
+    "mcp",
+    "agent skill",
+    "whoosh",
+    "cc0"
+  ],
+  "bin": {
+    "video-sound-effects": "cli.mjs"
+  },
+  "exports": {
+    ".": "./src/library.js",
+    "./sounds/*": "./public/sounds/*"
+  },
+  "files": [
+    "cli.mjs",
+    "src/library.js",
+    "src/styles.js",
+    "src/sounds.js",
+    "public/sounds",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "node --test test/",
-    "dev": "wrangler dev"
+    "dev": "wrangler dev",
+    "page": "node -e \"import('./src/library.js').then(l=>require('fs').writeFileSync('public/library.json',JSON.stringify({styles:l.styles,sounds:Object.fromEntries(Object.keys(l.styles).map(s=>[s,Object.fromEntries(l.names.map(n=>[n,l.takes(n,s)]))]))})))\""
   }
 }
