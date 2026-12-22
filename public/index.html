@@ -65,6 +65,18 @@ button:hover{border-color:var(--key)}button:focus-visible{outline:2px solid var(
 <h2>Add sound to your video</h2>
 <p class="note">Needs ffmpeg. Sounds step back under a voice. The picture is copied, never re-encoded, and nothing is uploaded.</p>
 <pre id="cmd"></pre>
+<h2>Before and after</h2>
+<p class="note">This 12-second video had no sound. That one command placed 12 sounds on it. Nothing was adjusted by hand.</p>
+<!-- compare -->
+<div class="ba"><style>.ba{margin-top:16px}.ba video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#22302a}.ba div{display:flex;gap:8px;margin-bottom:10px}.ba button{flex:1;max-width:170px;min-height:44px;padding:9px 16px;font:inherit;color:#2e3530;background:#fff;border:1px solid #d5dcd2;border-radius:8px;cursor:pointer}.ba [aria-pressed=true]{background:#2f6b4f;border-color:#2f6b4f;color:#fff}</style>
+<div role="group" aria-label="Compare"><button aria-pressed="false" value="1">Before</button><button aria-pressed="true" value="">After</button></div>
+<video controls playsinline preload="metadata" poster="/before-after.jpg" src="/before-after.mp4"></video>
+<script>{const box = document.querySelector(".ba"), v = box.querySelector("video"), all = [...box.querySelectorAll("button")];
+all.forEach((b) => b.onclick = () => { v.muted = !!b.value; v.currentTime = 0; v.play(); });
+v.onvolumechange = () => all.forEach((b) => b.setAttribute("aria-pressed", !!b.value === (v.muted || !v.volume)));
+document.addEventListener("click", (e) => { if (e.target.closest("button") && !box.contains(e.target)) v.pause(); });
+v.onplay = () => { try { player.pause(); } catch {} try { turn++; halt(); one.pause(); } catch {} };}</script></div>
+<!-- /compare -->
 <h2>Or let your agent do it</h2>
 <p class="note">Works in Claude Code, Codex, Cursor and anything else that speaks MCP. Nothing to install.</p>
 <pre id="mcp"></pre>

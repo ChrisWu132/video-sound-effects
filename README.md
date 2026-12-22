@@ -8,7 +8,7 @@ npx video-sound-effects score demo.mp4 --style clean
 
 It finds the cuts, slides, text popping in, typing and clicks, puts a sound on each, and writes `demo-sound.mp4`. Everything runs on your computer, with no AI model to download and no account. Everything comes from one style, so it sounds like one video and not a folder of downloads. The picture is copied, never re-encoded. Needs Node 20 and ffmpeg.
 
-**[Hear the styles](https://anvolworks.com)** · [Watch the 12-second example, sound on](https://anvolworks.com/launch.mp4)
+**[Hear before and after](https://anvolworks.com/guides/add-sound-effects-to-silent-video)** · [Hear the styles](https://anvolworks.com) · [Watch the 12-second example, sound on](https://anvolworks.com/launch.mp4)
 
 [![Every sound sits on the moment it belongs to](docs/page.png)](https://anvolworks.com)
 

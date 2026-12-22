@@ -99,11 +99,24 @@ player.onended = () => on?.classList.remove("on");
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-src]"); if (!b) return; on?.classList.remove("on"); on = b; b.classList.add("on"); player.src = b.dataset.src; player.play(); });
 </script>`);
 
+// The same file twice: "Before" is the video muted, "After" is what one command made of it. Used on the home page and in the first guide.
+const compare = `<div class="ba"><style>.ba{margin-top:16px}.ba video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#22302a}.ba div{display:flex;gap:8px;margin-bottom:10px}.ba button{flex:1;max-width:170px;min-height:44px;padding:9px 16px;font:inherit;color:#2e3530;background:#fff;border:1px solid #d5dcd2;border-radius:8px;cursor:pointer}.ba [aria-pressed=true]{background:#2f6b4f;border-color:#2f6b4f;color:#fff}</style>
+<div role="group" aria-label="Compare"><button aria-pressed="false" value="1">Before</button><button aria-pressed="true" value="">After</button></div>
+<video controls playsinline preload="metadata" poster="/before-after.jpg" src="/before-after.mp4"></video>
+<script>{const box = document.querySelector(".ba"), v = box.querySelector("video"), all = [...box.querySelectorAll("button")];
+all.forEach((b) => b.onclick = () => { v.muted = !!b.value; v.currentTime = 0; v.play(); });
+v.onvolumechange = () => all.forEach((b) => b.setAttribute("aria-pressed", !!b.value === (v.muted || !v.volume)));
+document.addEventListener("click", (e) => { if (e.target.closest("button") && !box.contains(e.target)) v.pause(); });
+v.onplay = () => { try { player.pause(); } catch {} try { turn++; halt(); one.pause(); } catch {} };}</script></div>`;
+
 const G = [
 ["add-sound-effects-to-silent-video", "Add sound effects to a silent video automatically", "A free command that finds the cuts, clicks, typing and text in a silent video and puts matching sound effects on them. Open source, runs on your computer.", `
 <p>One command finds the cuts, slides, text popping in, typing and clicks, puts sounds on them and writes a new file. It runs on your own computer, the video is never uploaded, and it is free.</p>
 ${pre("npx video-sound-effects score demo.mp4 --style clean")}
 <p>You get <code>demo-sound.mp4</code>. The picture is copied, not re-encoded. You need Node 20 and ffmpeg.</p>
+<h2>Before and after</h2>
+<p>This 12-second video had no sound. The command placed 12 sounds on it. Nothing was adjusted by hand.</p>
+${compare}
 <h2>See the plan first</h2>
 ${pre("npx video-sound-effects score demo.mp4 --style clean --dry-run")}
 <p>This prints which sound goes where and writes nothing.</p>
@@ -184,7 +197,7 @@ ${article(title, d, `/guides/${slug}`)}`);
 
 // Home page links, so people and crawlers can reach every page.
 const home = readFileSync("public/index.html", "utf8");
-writeFileSync("public/index.html", home.replace(/<!-- links -->[\s\S]*?<!-- \/links -->/, `<!-- links -->
+writeFileSync("public/index.html", home.replace(/<!-- compare -->[\s\S]*?<!-- \/compare -->/, () => `<!-- compare -->\n${compare}\n<!-- /compare -->`).replace(/<!-- links -->[\s\S]*?<!-- \/links -->/, `<!-- links -->
 <h2>Guides</h2>
 ${G.map(([s, t]) => `<p><a href="/guides/${s}">${t}</a></p>`).join("\n")}
 <p><a href="/sounds-list">All ${count} sounds, with the peak of each file</a></p>
