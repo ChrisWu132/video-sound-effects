@@ -2,7 +2,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { names, styles, takes } from "./src/library.js";
 
-const HOST = "https://video-sound-effects.chriswhp04.workers.dev", REPO = "https://github.com/ChrisWu132/video-sound-effects";
+const HOST = "https://anvolworks.com", REPO = "https://github.com/ChrisWu132/video-sound-effects";
 const words = (s) => s.replace(/_/g, " "), cap = (s) => s[0].toUpperCase() + s.slice(1), esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const pre = (s) => `<pre>${esc(s.trim())}</pre>`;
 
@@ -61,7 +61,7 @@ function page(path, title, description, body) {
 <meta name="description" content="${description.replace(/"/g, "&quot;")}">
 <style>${CSS}</style>
 <main>
-<nav><a href="/">Video Sound Effects</a> · <a href="${REPO}">GitHub</a></nav>
+<nav><a href="/">Video sounds</a> · <a href="/games/">Game sounds</a> · <a href="/3d-models/">3D models</a> · <a href="${REPO}">GitHub</a></nav>
 ${body}
 <footer>All sounds are CC0: free for commercial videos, no credit needed. No account. <a href="/privacy">Privacy</a></footer>
 </main>
@@ -186,7 +186,7 @@ ${G.map(([s, t]) => `<p><a href="/guides/${s}">${t}</a></p>`).join("\n")}
 <p><a href="/sounds-list">All ${count} sounds, with the peak of each file</a></p>
 <!-- /links -->`));
 writeFileSync("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", ...pages.map((p) => p.path)].map((p) => `<url><loc>${HOST}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
-writeFileSync("public/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${HOST}/sitemap.xml\n`);
+writeFileSync("public/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${HOST}/sitemap.xml\nSitemap: ${HOST}/games/sitemap.xml\n`);
 writeFileSync("public/llms.txt", `# Video Sound Effects
 
 > Free CC0 sound effects for videos in five matching styles, and one command that finds the cuts in a silent video and puts the sounds on them.

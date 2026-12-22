@@ -4,7 +4,7 @@
   "title": "Video Sound Effects",
   "description": "Add sound effects to videos: whoosh, pop, riser, boom, logo sting in 5 matching styles. CC0.",
   "version": "0.2.3",
-  "websiteUrl": "https://video-sound-effects.chriswhp04.workers.dev",
+  "websiteUrl": "https://anvolworks.com",
   "repository": {
     "url": "https://github.com/ChrisWu132/video-sound-effects",
     "source": "github"
@@ -12,12 +12,12 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://video-sound-effects.chriswhp04.workers.dev/mcp"
+      "url": "https://anvolworks.com/mcp"
     }
   ],
   "icons": [
     {
-      "src": "https://video-sound-effects.chriswhp04.workers.dev/icon.png",
+      "src": "https://anvolworks.com/icon.png",
       "mimeType": "image/png",
       "sizes": [
         "512x512"

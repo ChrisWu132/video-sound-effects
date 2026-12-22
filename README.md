@@ -8,9 +8,9 @@ npx video-sound-effects score demo.mp4 --style clean
 
 It finds the cuts, puts whooshes, risers and booms on them, and writes `demo-sound.mp4`. Everything comes from one style, so it sounds like one video and not a folder of downloads. The picture is copied, never re-encoded. Needs Node 20 and ffmpeg.
 
-**[Hear the styles](https://video-sound-effects.chriswhp04.workers.dev)** · [Watch the 12-second example, sound on](https://video-sound-effects.chriswhp04.workers.dev/launch.mp4)
+**[Hear the styles](https://anvolworks.com)** · [Watch the 12-second example, sound on](https://anvolworks.com/launch.mp4)
 
-[![Every sound sits on the moment it belongs to](docs/page.png)](https://video-sound-effects.chriswhp04.workers.dev)
+[![Every sound sits on the moment it belongs to](docs/page.png)](https://anvolworks.com)
 
 | Style | For |
 |---|---|
@@ -44,8 +44,8 @@ npx skills add ChrisWu132/video-sound-effects
 Or as an MCP server, with nothing to install:
 
 ```bash
-claude mcp add --transport http video-sound-effects https://video-sound-effects.chriswhp04.workers.dev/mcp
-codex mcp add video-sound-effects --url https://video-sound-effects.chriswhp04.workers.dev/mcp
+claude mcp add --transport http video-sound-effects https://anvolworks.com/mcp
+codex mcp add video-sound-effects --url https://anvolworks.com/mcp
 ```
 
 Then: *"This demo is silent. Make it sound finished."*
@@ -55,7 +55,7 @@ Then: *"This demo is silent. Make it sound finished."*
 Six shots with the sound already in them: typed title, pop list, button press, count up, logo sting and a slide between shots.
 
 ```bash
-npx shadcn@latest add https://video-sound-effects.chriswhp04.workers.dev/r/shots.json
+npx shadcn@latest add https://anvolworks.com/r/shots.json
 ```
 
 ```tsx
@@ -95,12 +95,12 @@ A whoosh peaks in its middle. Start it `hit` seconds before the cut and it lands
 
 ## Guides
 
-- [Add sound effects to a silent video automatically](https://video-sound-effects.chriswhp04.workers.dev/guides/add-sound-effects-to-silent-video)
-- [Claude made a video but it has no sound](https://video-sound-effects.chriswhp04.workers.dev/guides/claude-code-video-sound)
-- [Remotion sound effects that land on the right frame](https://video-sound-effects.chriswhp04.workers.dev/guides/remotion-sound-effects)
-- [HyperFrames sound effects](https://video-sound-effects.chriswhp04.workers.dev/guides/hyperframes-sound-effects)
-- [ffmpeg: add a sound effect at a specific time](https://video-sound-effects.chriswhp04.workers.dev/guides/ffmpeg-add-sound-effect-at-time)
-- [Every sound, with its length and peak](https://video-sound-effects.chriswhp04.workers.dev/sounds-list)
+- [Add sound effects to a silent video automatically](https://anvolworks.com/guides/add-sound-effects-to-silent-video)
+- [Claude made a video but it has no sound](https://anvolworks.com/guides/claude-code-video-sound)
+- [Remotion sound effects that land on the right frame](https://anvolworks.com/guides/remotion-sound-effects)
+- [HyperFrames sound effects](https://anvolworks.com/guides/hyperframes-sound-effects)
+- [ffmpeg: add a sound effect at a specific time](https://anvolworks.com/guides/ffmpeg-add-sound-effect-at-time)
+- [Every sound, with its length and peak](https://anvolworks.com/sounds-list)
 
 ## How the sounds are made
 

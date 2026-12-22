@@ -1,7 +1,12 @@
 {
   "name": "video-sound-effects",
   "main": "src/worker.js",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "anvolworks.com/*", "zone_name": "anvolworks.com" },
+    { "pattern": "www.anvolworks.com/*", "zone_name": "anvolworks.com" }
+  ],
   "compatibility_date": "2026-10-01",
-  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/mcp"] },
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": true },
   "observability": { "enabled": true }
 }

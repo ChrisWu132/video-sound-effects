@@ -2,7 +2,7 @@
 import recorded from "./sounds.js";
 import { sets, styles as made } from "./styles.js";
 
-export const HOST = "https://video-sound-effects.chriswhp04.workers.dev";
+export const HOST = "https://anvolworks.com";
 export const LICENSE = "CC0 1.0 (public domain). Free for commercial videos and ads, no credit required.";
 export const styles = { ...made, recorded: "Real recordings from Kenney where they exist: paper, coins, bells, doors, footsteps. The rest comes from the clean set." };
 const WORDS = {

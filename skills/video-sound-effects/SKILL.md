@@ -27,7 +27,7 @@ You cannot hear the result. Say so, and give the user the file to judge.
 
 Put the sound in the code, so it stays right when the timing changes.
 
-- **Remotion**: `npx shadcn@latest add https://video-sound-effects.chriswhp04.workers.dev/r/sfx.json`, then `<Sfx name="pop" at={1.2} />`. `at` counts from the parent `<Sequence>`. Wrap the video in `<SoundStyleContext.Provider value="warm">` to set the style once. `r/shots.json` instead of `r/sfx.json` adds six finished shots.
+- **Remotion**: `npx shadcn@latest add https://anvolworks.com/r/sfx.json`, then `<Sfx name="pop" at={1.2} />`. `at` counts from the parent `<Sequence>`. Wrap the video in `<SoundStyleContext.Provider value="warm">` to set the style once. `r/shots.json` instead of `r/sfx.json` adds six finished shots.
 - **HyperFrames**: `npx video-sound-effects add whoosh pop --style warm --out sfx` prints each file's length and peak. Add `<audio src="sfx/warm-whoosh-1.mp3" data-start="3.66" data-duration="0.76" data-track-index="9" data-volume="0.7"></audio>` where `data-start` is the moment minus the peak. Give sounds that overlap different track numbers.
 - **CapCut or Premiere**: the same `add` command; tell the user where each file goes.
 

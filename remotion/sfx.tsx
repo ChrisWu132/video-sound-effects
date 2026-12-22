@@ -7,7 +7,7 @@ export type SoundStyle = "clean" | "cinematic" | "playful" | "retro" | "warm" | 
 /** One style for the whole video. Wrap your composition once; every <Sfx> inside follows it. */
 export const SoundStyleContext = React.createContext<SoundStyle>("clean");
 
-const HOST = "https://video-sound-effects.chriswhp04.workers.dev/sounds/";
+const HOST = "https://anvolworks.com/sounds/";
 /**
  * A sound that lands on a moment. `at` is the second, counted from the parent
  * <Sequence>, that should hear the peak: the file starts earlier by itself.
