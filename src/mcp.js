@@ -14,6 +14,7 @@ function place(req) {
   if (BASE && url.pathname === BASE) return { move: `${url.origin}${BASE}/` };
   const inside = BASE && url.pathname.startsWith(BASE + "/");
   if (inside) url.pathname = url.pathname.slice(BASE.length);
+  if (/^\/google[0-9a-f]+\.html$/.test(url.pathname)) url.pathname = url.pathname.slice(0, -5); // Search Console wants this file without a redirect
   return { url, origin: (/^[a-z0-9.:-]+$/i.test(url.host) ? url.origin : "https://invalid.example") + (inside ? BASE : "") };
 }
 export class BadInput extends Error {}
