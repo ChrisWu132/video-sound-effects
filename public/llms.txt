@@ -22,3 +22,4 @@ Every file with its length and peak: https://anvolworks.com/library.json (files 
 - [Game Sound Effects](https://anvolworks.com/games/): one matching set of CC0 sounds for a game. MCP: https://anvolworks.com/games/mcp
 - [Real 3D Models](https://anvolworks.com/3d-models/): textured CC0 glTF models for a 3D scene. MCP: https://anvolworks.com/3d-models/mcp
 - [Agent check](https://anvolworks.com/agent-check): we test whether Claude Code and Codex find and pick your tool, $199
+- [Long video to shorts](https://github.com/ChrisWu132/long-video-to-shorts): a skill that cuts captioned vertical clips from a webinar or podcast on your computer. Install: npx skills add ChrisWu132/long-video-to-shorts
