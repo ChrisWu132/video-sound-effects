@@ -3,7 +3,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/icon.png">
-<title>Video sound effects in five matching styles</title>
+<title>Add sound effects to a silent video with one command</title>
+<link rel="canonical" href="https://video-sound-effects.chriswhp04.workers.dev/">
 <meta name="description" content="Free CC0 sound effects for videos in five matching styles. One command finds the cuts and adds whooshes, pops, dings, risers and booms. Works with AI agents.">
 <style>
 :root{color-scheme:light;--bg:#f4f6f1;--ink:#2e3530;--soft:#5f6962;--line:#d5dcd2;--key:#2f6b4f;--mark:#c8553d}
@@ -42,7 +43,7 @@ button:hover{border-color:var(--key)}button:focus-visible{outline:2px solid var(
 #head{position:absolute;top:0;bottom:0;width:2px;background:var(--mark);left:0}
 .set{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px;margin-top:20px}
 .set button{font-size:15px;text-align:left;padding:9px 12px}.set button.on{background:var(--key);border-color:var(--key);color:#fff}
-footer{margin-top:60px;color:var(--soft);font-size:15px}a{color:var(--key)}
+.more{line-height:2}footer{margin-top:60px;color:var(--soft);font-size:15px}a{color:var(--key)}
 @media(max-width:560px){.stage{aspect-ratio:4/3}.track{font-size:11px}.track span{padding-left:3px}.track .pop{font-size:0}}
 </style>
 <main>
@@ -72,6 +73,15 @@ footer{margin-top:60px;color:var(--soft);font-size:15px}a{color:var(--key)}
 <h2>Every sound</h2>
 <p class="note">Click again for another take.</p>
 <div class="set" id="set"></div>
+<!-- links -->
+<h2>Guides</h2>
+<p><a href="/guides/add-sound-effects-to-silent-video">Add sound effects to a silent video automatically</a></p>
+<p><a href="/guides/claude-code-video-sound">Claude made a video but it has no sound: how to add it</a></p>
+<p><a href="/guides/remotion-sound-effects">Remotion sound effects that land on the right frame</a></p>
+<p><a href="/guides/hyperframes-sound-effects">HyperFrames sound effects: free files and the exact timing</a></p>
+<p><a href="/guides/ffmpeg-add-sound-effect-at-time">ffmpeg: add a sound effect at a specific time</a></p>
+<p><a href="/sounds-list">All 273 sounds, with the peak of each file</a></p>
+<!-- /links -->
 <footer>CC0, free for commercial videos, no credit needed. The five styles are synthesized from code in the repository. The recorded set comes from <a href="https://kenney.nl">Kenney</a>, who is not affiliated with this project. <a href="/privacy.html">Privacy</a></footer>
 </main>
 <script>

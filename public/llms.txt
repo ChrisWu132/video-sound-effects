@@ -1,0 +1,18 @@
+# Video Sound Effects
+
+> Free CC0 sound effects for videos in five matching styles, and one command that finds the cuts in a silent video and puts the sounds on them.
+
+Command: npx video-sound-effects score video.mp4 --style clean
+Skill: npx skills add ChrisWu132/video-sound-effects
+MCP server (streamable HTTP, no key): https://video-sound-effects.chriswhp04.workers.dev/mcp
+Every file with its length and peak: https://video-sound-effects.chriswhp04.workers.dev/library.json (files are under https://video-sound-effects.chriswhp04.workers.dev/sounds/)
+
+## Guides
+- [Add sound effects to a silent video automatically](https://video-sound-effects.chriswhp04.workers.dev/guides/add-sound-effects-to-silent-video): A free command that finds the cuts in a silent video and puts matching sound effects on them. Open source, runs on your computer.
+- [Claude made a video but it has no sound: how to add it](https://video-sound-effects.chriswhp04.workers.dev/guides/claude-code-video-sound): Give Claude Code, Codex or Cursor a free skill that adds sound effects to the videos they make, on the right frame and in one style.
+- [Remotion sound effects that land on the right frame](https://video-sound-effects.chriswhp04.workers.dev/guides/remotion-sound-effects): Free CC0 sound effects for Remotion, with a component that lines up the peak of a whoosh with your cut, and six shots with sound built in.
+- [HyperFrames sound effects: free files and the exact timing](https://video-sound-effects.chriswhp04.workers.dev/guides/hyperframes-sound-effects): How to add a whoosh, pop or logo sound to a HyperFrames video, with the data-start value that makes it land on the cut.
+- [ffmpeg: add a sound effect at a specific time](https://video-sound-effects.chriswhp04.workers.dev/guides/ffmpeg-add-sound-effect-at-time): Copy-paste ffmpeg commands to place one or several sound effects at exact times in a video, with or without existing audio, without re-encoding the picture.
+
+## Sounds
+- [All 273 sounds](https://video-sound-effects.chriswhp04.workers.dev/sounds-list): play, download, length and peak of each file

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.png">
+<link rel="canonical" href="https://video-sound-effects.chriswhp04.workers.dev/guides/claude-code-video-sound">
+<title>Claude made a video but it has no sound: how to add it</title>
+<meta name="description" content="Give Claude Code, Codex or Cursor a free skill that adds sound effects to the videos they make, on the right frame and in one style.">
+<style>:root{color-scheme:light;--bg:#f4f6f1;--ink:#2e3530;--soft:#5f6962;--line:#d5dcd2;--key:#2f6b4f}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:36px 24px 80px}nav{font-size:15px}h1{font-size:clamp(28px,5vw,40px);line-height:1.14;letter-spacing:-.02em;margin:28px 0 14px;text-wrap:balance}
+h2{font-size:21px;margin:42px 0 8px}p{margin:0 0 12px;max-width:64ch}.soft{color:var(--soft)}a{color:var(--key)}
+pre{margin:12px 0 16px;padding:13px 16px;background:#e6ebe2;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,Menlo,monospace}code{font:.9em ui-monospace,Menlo,monospace}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top}.wide{overflow-x:auto}
+.takes{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin:12px 0 0}.takes div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:15px}.takes button{font:inherit;text-align:left;padding:8px 12px;min-height:44px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer}.takes button:hover{border-color:var(--key)}.takes button.on{background:var(--key);color:#fff}.takes button:focus-visible{outline:2px solid var(--key);outline-offset:2px}.takes small{grid-column:1/3;color:var(--soft)}
+.more{line-height:2}footer{margin-top:52px;color:var(--soft);font-size:15px}</style>
+<main>
+<nav><a href="/">Video Sound Effects</a> · <a href="https://github.com/ChrisWu132/video-sound-effects">GitHub</a></nav>
+<h1>Claude made a video but it has no sound: how to add it</h1><p>Claude Code, Codex and Cursor can make a video from code. The result is usually silent. Install this skill and ask again:</p>
+<pre>npx skills add ChrisWu132/video-sound-effects</pre>
+<p>Then say: <em>"This demo is silent. Make it sound finished."</em></p>
+<h2>What the agent does with it</h2>
+<p>It picks one style for the whole video, finds the cuts, then adds what a cut detector misses: text appearing, a button press, typing, the logo. If the video is made from code, the sounds go into the code, so they stay right when the timing changes.</p>
+<h2>Without installing a skill</h2>
+<p>Connect it as an MCP server:</p>
+<pre>claude mcp add --transport http video-sound-effects https://video-sound-effects.chriswhp04.workers.dev/mcp
+codex mcp add video-sound-effects --url https://video-sound-effects.chriswhp04.workers.dev/mcp</pre>
+<h2>Check the result yourself</h2>
+<p>An agent places sounds by time. It cannot hear whether they are right. Play the file once and tell it what is too loud or too much.</p>
+<p>Working in a specific tool? See <a href="/guides/remotion-sound-effects">Remotion</a> or <a href="/guides/hyperframes-sound-effects">HyperFrames</a>.</p>
+<h2>The sounds</h2>
+<p><a href="/sounds-list">Play and download all 273</a>, with the length and peak of each file.</p>
+<p class="soft">By Anvol, Inc., who make this library. December 22, 2026.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude made a video but it has no sound: how to add it","description":"Give Claude Code, Codex or Cursor a free skill that adds sound effects to the videos they make, on the right frame and in one style.","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"Anvol, Inc."},"mainEntityOfPage":"https://video-sound-effects.chriswhp04.workers.dev/guides/claude-code-video-sound"}</script>
+<footer>All sounds are CC0: free for commercial videos, no credit needed. No account. <a href="/privacy">Privacy</a></footer>
+</main>
+</html>

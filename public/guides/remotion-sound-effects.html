@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.png">
+<link rel="canonical" href="https://video-sound-effects.chriswhp04.workers.dev/guides/remotion-sound-effects">
+<title>Remotion sound effects that land on the right frame</title>
+<meta name="description" content="Free CC0 sound effects for Remotion, with a component that lines up the peak of a whoosh with your cut, and six shots with sound built in.">
+<style>:root{color-scheme:light;--bg:#f4f6f1;--ink:#2e3530;--soft:#5f6962;--line:#d5dcd2;--key:#2f6b4f}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:36px 24px 80px}nav{font-size:15px}h1{font-size:clamp(28px,5vw,40px);line-height:1.14;letter-spacing:-.02em;margin:28px 0 14px;text-wrap:balance}
+h2{font-size:21px;margin:42px 0 8px}p{margin:0 0 12px;max-width:64ch}.soft{color:var(--soft)}a{color:var(--key)}
+pre{margin:12px 0 16px;padding:13px 16px;background:#e6ebe2;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,Menlo,monospace}code{font:.9em ui-monospace,Menlo,monospace}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top}.wide{overflow-x:auto}
+.takes{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin:12px 0 0}.takes div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:15px}.takes button{font:inherit;text-align:left;padding:8px 12px;min-height:44px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer}.takes button:hover{border-color:var(--key)}.takes button.on{background:var(--key);color:#fff}.takes button:focus-visible{outline:2px solid var(--key);outline-offset:2px}.takes small{grid-column:1/3;color:var(--soft)}
+.more{line-height:2}footer{margin-top:52px;color:var(--soft);font-size:15px}</style>
+<main>
+<nav><a href="/">Video Sound Effects</a> · <a href="https://github.com/ChrisWu132/video-sound-effects">GitHub</a></nav>
+<h1>Remotion sound effects that land on the right frame</h1><p>Add one component, then say when the sound should be heard. It starts each file early enough for its loudest part to land there.</p>
+<pre>npx shadcn@latest add https://video-sound-effects.chriswhp04.workers.dev/r/sfx.json</pre>
+<pre>import { Sfx } from "./components/video-sound/sfx";
+
+&lt;Sfx name="whoosh" at={2} style="warm" /></pre>
+<p><code>at</code> is in seconds and counts from the parent <code>&lt;Sequence&gt;</code>.</p>
+<h2>Why a whoosh sounds late</h2>
+<p>Because its loudest part is in the middle. In the ten whooshes we made it comes 0.22 to 0.56 seconds in, which is up to 17 frames late at 30 fps if you start the file on the cut. <code>&lt;Sfx&gt;</code> knows the peak of each file and starts it early by that much.</p>
+<h2>One style for the whole video</h2>
+<pre>&lt;SoundStyleContext.Provider value="warm">
+  &lt;MyVideo />
+&lt;/SoundStyleContext.Provider></pre>
+<p>Change <code>warm</code> to <code>clean</code>, <code>cinematic</code>, <code>playful</code> or <code>retro</code> and every sound changes with it.</p>
+<h2>Shots with the sound already in them</h2>
+<pre>npx shadcn@latest add https://video-sound-effects.chriswhp04.workers.dev/r/shots.json</pre>
+<p>Typed title, pop list, button press, count up, logo sting and a slide between shots. <a href="/launch.mp4">Watch them in a 12-second video</a>. Remotion has <a href="https://www.remotion.dev/license">its own license</a> for larger companies.</p>
+<h2>The sounds</h2>
+<p><a href="/sounds-list">Play and download all 273</a>, with the length and peak of each file.</p>
+<p class="soft">By Anvol, Inc., who make this library. December 22, 2026.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Remotion sound effects that land on the right frame","description":"Free CC0 sound effects for Remotion, with a component that lines up the peak of a whoosh with your cut, and six shots with sound built in.","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"Anvol, Inc."},"mainEntityOfPage":"https://video-sound-effects.chriswhp04.workers.dev/guides/remotion-sound-effects"}</script>
+<footer>All sounds are CC0: free for commercial videos, no credit needed. No account. <a href="/privacy">Privacy</a></footer>
+</main>
+</html>

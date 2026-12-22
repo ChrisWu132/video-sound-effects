@@ -93,6 +93,15 @@ const s = sound("whoosh", { style: "warm" });
 
 A whoosh peaks in its middle. Start it `hit` seconds before the cut and it lands; start it on the cut and it drags.
 
+## Guides
+
+- [Add sound effects to a silent video automatically](https://video-sound-effects.chriswhp04.workers.dev/guides/add-sound-effects-to-silent-video)
+- [Claude made a video but it has no sound](https://video-sound-effects.chriswhp04.workers.dev/guides/claude-code-video-sound)
+- [Remotion sound effects that land on the right frame](https://video-sound-effects.chriswhp04.workers.dev/guides/remotion-sound-effects)
+- [HyperFrames sound effects](https://video-sound-effects.chriswhp04.workers.dev/guides/hyperframes-sound-effects)
+- [ffmpeg: add a sound effect at a specific time](https://video-sound-effects.chriswhp04.workers.dev/guides/ffmpeg-add-sound-effect-at-time)
+- [Every sound, with its length and peak](https://video-sound-effects.chriswhp04.workers.dev/sounds-list)
+
 ## How the sounds are made
 
 The five styles are synthesized by [`synth.py`](synth.py): no samples and no AI model. Run it and you get the same files. The recorded set comes from [Kenney](https://kenney.nl), who is not affiliated with this project.
