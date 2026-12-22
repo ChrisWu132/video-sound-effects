@@ -100,17 +100,21 @@ document.addEventListener("click", (e) => { const b = e.target.closest("[data-sr
 </script>`);
 
 const G = [
-["add-sound-effects-to-silent-video", "Add sound effects to a silent video automatically", "A free command that finds the cuts in a silent video and puts matching sound effects on them. Open source, runs on your computer.", `
-<p>One command finds the cuts, puts sounds on them and writes a new file. It runs on your own computer, the video is never uploaded, and it is free.</p>
+["add-sound-effects-to-silent-video", "Add sound effects to a silent video automatically", "A free command that finds the cuts, clicks, typing and text in a silent video and puts matching sound effects on them. Open source, runs on your computer.", `
+<p>One command finds the cuts, slides, text popping in, typing and clicks, puts sounds on them and writes a new file. It runs on your own computer, the video is never uploaded, and it is free.</p>
 ${pre("npx video-sound-effects score demo.mp4 --style clean")}
 <p>You get <code>demo-sound.mp4</code>. The picture is copied, not re-encoded. You need Node 20 and ffmpeg.</p>
 <h2>See the plan first</h2>
 ${pre("npx video-sound-effects score demo.mp4 --style clean --dry-run")}
 <p>This prints which sound goes where and writes nothing.</p>
-<h2>Add what a cut detector cannot see</h2>
-<p>It sees the picture change. It does not see a button being pressed or a line of text appearing. Add those with a name and a time:</p>
+<p>Up to five moments are listed to listen to first, because the command cannot hear the result and you can.</p>
+<h2>Add what it cannot know</h2>
+<p>It sees movement, not meaning. It does not know that a number is your price or that a shape is your logo, and it can miss soft fades. Add those with a name and a time:</p>
 ${pre("npx video-sound-effects score demo.mp4 --cue pop@3.2 --cue click@5.1 --cue typing@0.4-1.6 --cue logo@8.5@0.4")}
 <p>The number after the second <code>@</code> is the volume. <code>typing@0.4-1.6</code> stops at 1.6 seconds.</p>
+<h2>If someone is talking</h2>
+<p>Sounds get quieter where the video already has a voice or music. To mix them yourself, add <code>--track</code>: you also get the sounds alone as a WAV that starts at 0:00.</p>
+${pre("npx video-sound-effects score talk.mp4 --track")}
 <h2>Pick one style and stay in it</h2>
 <p>Mixed styles are what makes added sound feel cheap. ${Object.entries(styles).map(([s, t]) => `<strong>${cap(s)}</strong>: ${t}`).join(" ")}</p>
 <h2>What it does not do</h2>
@@ -120,7 +124,7 @@ ${pre("npx video-sound-effects score demo.mp4 --cue pop@3.2 --cue click@5.1 --cu
 ${pre("npx skills add ChrisWu132/video-sound-effects")}
 <p>Then say: <em>"This demo is silent. Make it sound finished."</em></p>
 <h2>What the agent does with it</h2>
-<p>It picks one style for the whole video, finds the cuts, then adds what a cut detector misses: text appearing, a button press, typing, the logo. If the video is made from code, the sounds go into the code, so they stay right when the timing changes.</p>
+<p>It picks one style for the whole video, finds the cuts, slides, text popping in, typing and clicks, then adds what only it knows: a finished task, a price, the logo. If the video is made from code, the sounds go into the code, so they stay right when the timing changes.</p>
 <h2>Without installing a skill</h2>
 <p>Connect it as an MCP server:</p>
 ${pre(`claude mcp add --transport http video-sound-effects ${HOST}/mcp\ncodex mcp add video-sound-effects --url ${HOST}/mcp`)}
@@ -170,7 +174,7 @@ ${pre(`ffmpeg -i video.mp4 -i whoosh.mp3 -i pop.mp3 -filter_complex "[1:a]adelay
 ${peaks}
 <h2>Or skip the filter graph</h2>
 ${pre("npx video-sound-effects score video.mp4 --cue whoosh@2 --cue pop@3.2")}
-<p>It runs ffmpeg for you, lines up the peaks and also finds the cuts. Add <code>--no-auto</code> to place only your own sounds.</p>`],
+<p>It runs ffmpeg for you, lines up the peaks and also finds the cuts, slides, text popping in, typing and clicks. Add <code>--no-auto</code> to place only your own sounds.</p>`],
 ];
 for (const [slug, title, d, body] of G) page(`/guides/${slug}`, title, d, `<h1>${title}</h1>${body.trim()}
 <h2>The sounds</h2>
@@ -189,7 +193,7 @@ writeFileSync("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<ur
 writeFileSync("public/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${HOST}/sitemap.xml\nSitemap: ${HOST}/games/sitemap.xml\n`);
 writeFileSync("public/llms.txt", `# Video Sound Effects
 
-> Free CC0 sound effects for videos in five matching styles, and one command that finds the cuts in a silent video and puts the sounds on them.
+> Free CC0 sound effects for videos in five matching styles, and one command that finds the cuts, slides, text popping in, typing and clicks in a video and puts the sounds on them. Runs locally, no model download, no account.
 
 Command: npx video-sound-effects score video.mp4 --style clean
 Skill: npx skills add ChrisWu132/video-sound-effects

@@ -57,15 +57,16 @@ export function plan(cues, style = "clean", volume = 0.6) {
     const all = takes(name, style), turn = all[(used[name] = (used[name] ?? -1) + 1) % all.length];
     const need = c.until === undefined ? 0 : c.until - c.at + turn.hit; // a stretch needs a take that is long enough
     const s = turn.seconds >= need ? turn : [...all].sort((a, b) => b.seconds - a.seconds)[0];
-    timeline.push({ sound: c.sound, name, at: c.at, start: Math.round(Math.max(0, c.at - s.hit) * 1000) / 1000, skip: Math.round(Math.max(0, s.hit - c.at) * 1000) / 1000, ...(c.until !== undefined && { until: c.until }), volume: c.volume ?? volume, seconds: s.seconds, file: s.file, style: s.style, made: s.made });
+    const hit = name === "typing" && c.until !== undefined ? 0 : s.hit; // typing starts with the first letter, not with its loudest key
+    timeline.push({ sound: c.sound, name, at: c.at, start: Math.round(Math.max(0, c.at - hit) * 1000) / 1000, skip: Math.round(Math.max(0, hit - c.at) * 1000) / 1000, ...(c.until !== undefined && { until: c.until }), volume: c.volume ?? volume, seconds: s.seconds, file: s.file, style: s.style, made: s.made });
   }
   return { timeline, missing };
 }
 /** ffmpeg filter for a timeline: input 0 is the video, inputs 1.. are the sounds in order. */
 export function filter(timeline, videoHasAudio) {
   // Too close to the beginning for a run-up: skip the first part of the sound, so it still lands on time.
-  const parts = timeline.map((p, i) => `[${i + 1}:a]${p.skip ? `atrim=start=${p.skip},asetpts=PTS-STARTPTS,` : ""}aresample=48000,aformat=channel_layouts=stereo,${p.until === undefined ? "" : `afade=t=out:st=${Math.max(0, p.until - p.start - 0.04).toFixed(3)}:d=0.04,`}volume=${p.volume},adelay=${Math.round(p.start * 1000)}:all=1[s${i}]`);
-  const bed = videoHasAudio ? ["[0:a]aresample=48000,aformat=channel_layouts=stereo[v0]"] : [];
+  const parts = timeline.map((p, i) => `[${i + 1}:a]${p.skip ? `atrim=start=${p.skip},asetpts=PTS-STARTPTS,` : ""}aresample=48000,aformat=channel_layouts=stereo,${p.until === undefined ? "" : `${p.name === "typing" && p.until - p.start > p.seconds - p.skip ? `aloop=loop=-1:size=${Math.floor((p.seconds - p.skip) * 48000)},atrim=end=${(p.until - p.start).toFixed(3)},` : ""}afade=t=out:st=${Math.max(0, p.until - p.start - 0.04).toFixed(3)}:d=0.04,`}volume=${p.volume},adelay=${Math.round(p.start * 1000)}:all=1[s${i}]`);
+  const bed = videoHasAudio ? ["[0:a]aresample=48000:async=1:first_pts=0,aformat=channel_layouts=stereo[v0]"] : [];
   return `${[...bed, ...parts].join(";")};${videoHasAudio ? "[v0]" : ""}${timeline.map((_, i) => `[s${i}]`).join("")}amix=inputs=${timeline.length + bed.length}:normalize=0:duration=longest,alimiter=limit=0.95:level=0,apad[a]`;
 }
 /** Choose sounds for detected picture changes: [{ at, score }]. */
@@ -80,4 +81,17 @@ export function scoreCuts(cuts, duration) {
     cues.push({ sound: c.at - last < 0.9 ? "swipe" : "whoosh", at: c.at }); last = c.at;
   }
   return cues;
+}
+/** Choose sounds for what was seen: cuts, slides, things appearing, typing and clicks. Leaves out what would crowd. */
+export function scoreMoments(seen, duration) {
+  const big = scoreCuts(seen.filter((m) => m.kind === "cut" || m.kind === "slide").map((m) => ({ at: m.at, score: m.score ?? 0.3 })), duration);
+  const small = { appear: { sound: "pop", volume: 0.7 }, click: { sound: "click", volume: 0.8 }, typing: { sound: "typing", volume: 0.5 } }, cues = [...big];
+  // A click says more than a pop, so it is placed first.
+  for (const kind of ["typing", "click", "appear"]) for (const m of seen) {
+    if (m.kind !== kind) continue;
+    if (kind !== "typing" && cues.some((c) => (c.sound !== "typing" && Math.abs(c.at - m.at) < 0.2) || (c.until && m.at > c.at && m.at < c.until))) continue;
+    if (kind === "appear" && cues.filter((c) => Math.abs(c.at - m.at) < 2.5).length >= 7) continue;
+    cues.push({ ...small[kind], at: m.at, ...(m.until && { until: m.until }), kind });
+  }
+  return cues.sort((a, b) => a.at - b.at);
 }

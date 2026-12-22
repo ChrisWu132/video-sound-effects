@@ -1,7 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
-import { filter, match, names, plan, scoreCuts, styles, takes } from "../src/library.js";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { filter, match, names, plan, scoreCuts, scoreMoments, styles, takes } from "../src/library.js";
+import { listen } from "../src/listen.js";
+import { frames, moments } from "../src/watch.js";
 const video = await import("../src/worker.js");
 const call = async (s, name, args) => (await s.default.handle({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }, "https://x.test")).result;
 
@@ -29,5 +34,47 @@ test("library: a flurry of cuts does not become a machine gun", () => {
 });
 test("library: a stretch gets a long enough take and an end", () => {
   const p = plan([{ sound: "typing", at: 0.4, until: 2 }], "clean").timeline[0];
-  assert.ok(p.seconds >= 1.6 && filter([p], false).includes("afade=t=out:st=1.560"));
+  assert.ok(p.start === 0.4 && filter([p], false).includes("afade=t=out:st=1.560"));
+  assert.equal(plan([{ sound: "typing", at: 2, until: 5 }], "recorded").timeline[0].start, 2);
+  const [typing, pop] = plan([{ sound: "typing", at: 1, until: 8 }, { sound: "pop", at: 1, until: 8 }], "clean").timeline;
+  assert.ok(filter([typing], false).includes("aloop") && !filter([pop], false).includes("aloop"));
+});
+test("library: a click is kept over a pop at the same moment, typing keeps its end", () => {
+  const cues = scoreMoments([{ kind: "typing", at: 1, until: 2 }, { kind: "appear", at: 1.5 }, { kind: "appear", at: 3 }, { kind: "click", at: 3.1 }], 10);
+  assert.deepEqual(cues.map((c) => `${c.sound}@${c.at}${c.until ? `-${c.until}` : ""}`), ["typing@1-2", "click@3.1"]);
+});
+const ffmpeg = spawnSync("ffmpeg", ["-version"]).status === 0;
+test("score: sees typing, a click and a box appear, and stays quiet under a voice", { skip: !ffmpeg && "needs ffmpeg" }, async () => {
+  const dir = mkdtempSync(join(tmpdir(), "sfx-")), file = join(dir, "a.mp4"), box = (x, y, w, h, c, from, to = 99) => `drawbox=${x}:${y}:${w}:${h}:${c}:fill:enable='between(t,${from},${to})'`;
+  try {
+    // Letters of uneven height, then a pointer that glides to a button, the button blinks, and a card appears.
+    const keys = Array.from({ length: 14 }, (_, i) => box(100 + i * 24, 100 + (i % 3) * 8, 14, 40 - (i % 3) * 8, i % 2 ? "white" : "gray", 1 + i * 0.1));
+    const graph = `[0]${[...keys, box(500, 420, 160, 60, "blue", 0), box(506, 424, 148, 52, "navy", 3.6, 3.7), box(700, 60, 400, 120, "green", 5)].join(",")}[b];[b][1]overlay=x='100+470*min(1,max(0,(t-2.8)/0.6))':y='650-200*min(1,max(0,(t-2.8)/0.6))':shortest=1[v]`;
+    const made = spawnSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "color=0x181818:1280x720:r=30:d=7", "-f", "lavfi", "-i", "color=white:22x26:r=30:d=7", "-f", "lavfi", "-i", "sine=400:d=7", "-filter_complex", `${graph};[2]volume='if(gt(t,4.5),0.5,0)':eval=frame[a]`, "-map", "[v]", "-map", "[a]", "-pix_fmt", "yuv420p", file], { encoding: "utf8" });
+    assert.equal(made.status, 0, made.stderr);
+    const seen = moments(await frames(file, { width: 1280, height: 720 }));
+    assert.deepEqual(seen.map((m) => m.kind), ["typing", "click", "appear"]);
+    for (const [i, at] of [1, 3.6, 5].entries()) assert.ok(Math.abs(seen[i].at - at) < 0.08, `${seen[i].kind} at ${seen[i].at}`);
+    assert.ok(Math.abs(seen[0].until - 2.3) < 0.12);
+    const heard = listen(file);
+    assert.ok(heard.busy(3.5, 4) === 0 && heard.busy(5, 5.5) === 1);
+  } finally { rmSync(dir, { recursive: true }); }
+});
+test("score: a late sound track, cover art, a long stretch of typing and a voice before the peak all come out right", { skip: !ffmpeg && "needs ffmpeg" }, () => {
+  const dir = mkdtempSync(join(tmpdir(), "sfx-")), at = (f) => join(dir, f), run = (...a) => { const r = spawnSync(...a, { encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); return r.stdout; };
+  const level = (file, from, to) => Number(spawnSync("ffmpeg", ["-hide_banner", "-ss", String(from), "-t", String(to - from), "-i", file, "-vn", "-af", "volumedetect", "-f", "null", "-"], { encoding: "utf8" }).stderr.match(/max_volume: (\S+)/)[1]);
+  try {
+    // Cover art first, then the video; a tone that is heard from 1 to 2 s and starts 1 s late in the file.
+    run("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "color=red:64x64", "-frames:v", "1", at("c.png")]);
+    run("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "color=gray:320x180:r=30:d=7", "-f", "lavfi", "-itsoffset", "1", "-i", "sine=400:d=1", "-i", at("c.png"), "-map", "2:v", "-map", "0:v", "-map", "1:a", "-c:v:0", "png", "-c:v:1", "libx264", "-disposition:v:0", "attached_pic", at("a.mp4")]);
+    const text = run(process.execPath, ["cli.mjs", "score", at("a.mp4"), "--no-auto", "--cue", "click@0.5", "--cue", "riser@3", "--cue", "typing@3.5-6.5", "--track"]);
+    assert.match(text, /riser .*quieter/);
+    assert.doesNotMatch(text, /click .*quieter/);
+    assert.equal(run("ffprobe", ["-v", "error", "-select_streams", "v", "-show_entries", "stream=width", "-of", "csv=p=0", at("a-sound.mp4")]).trim(), "320");
+    for (const f of [at("a-sound.mp4"), at("a-effects.wav")]) {
+      assert.ok(level(f, 0.45, 0.65) > -25 && level(f, 0, 0.4) < -50, `click in ${f}`);
+      assert.ok(level(f, 6, 6.5) > -40 && level(f, 6.6, 6.9) < -50, `typing to the end in ${f}`);
+    }
+    assert.ok(level(at("a-sound.mp4"), 1.1, 1.9) > level(at("a-effects.wav"), 1.1, 1.9) + 6);
+  } finally { rmSync(dir, { recursive: true }); }
 });

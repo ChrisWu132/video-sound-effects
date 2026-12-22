@@ -1,7 +1,7 @@
 {
   "name": "video-sound-effects",
   "version": "0.2.4",
-  "description": "Sound effects for videos in 5 matching styles. Finds the cuts and adds the sounds with one command. CC0, works with AI agents.",
+  "description": "Sound effects for videos in 5 matching styles. One command finds the cuts, clicks, typing and text, and adds the sounds. CC0, works with AI agents.",
   "type": "module",
   "license": "MIT",
   "author": "Anvol, Inc.",
@@ -36,6 +36,8 @@
     "cli.mjs",
     "src/library.js",
     "src/library.d.ts",
+    "src/watch.js",
+    "src/listen.js",
     "src/styles.js",
     "src/sounds.js",
     "public/sounds",

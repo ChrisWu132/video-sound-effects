@@ -5,7 +5,7 @@
 <link rel="icon" href="/icon.png">
 <link rel="canonical" href="https://anvolworks.com/guides/add-sound-effects-to-silent-video">
 <title>Add sound effects to a silent video automatically</title>
-<meta name="description" content="A free command that finds the cuts in a silent video and puts matching sound effects on them. Open source, runs on your computer.">
+<meta name="description" content="A free command that finds the cuts, clicks, typing and text in a silent video and puts matching sound effects on them. Open source, runs on your computer.">
 <style>:root{color-scheme:light;--bg:#f4f6f1;--ink:#2e3530;--soft:#5f6962;--line:#d5dcd2;--key:#2f6b4f}*{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:760px;margin:0 auto;padding:36px 24px 80px}nav{font-size:15px}h1{font-size:clamp(28px,5vw,40px);line-height:1.14;letter-spacing:-.02em;margin:28px 0 14px;text-wrap:balance}
@@ -16,16 +16,20 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{tex
 .more{line-height:2}footer{margin-top:52px;color:var(--soft);font-size:15px}</style>
 <main>
 <nav><a href="/">Video sounds</a> · <a href="/games/">Game sounds</a> · <a href="/3d-models/">3D models</a> · <a href="https://github.com/ChrisWu132/video-sound-effects">GitHub</a></nav>
-<h1>Add sound effects to a silent video automatically</h1><p>One command finds the cuts, puts sounds on them and writes a new file. It runs on your own computer, the video is never uploaded, and it is free.</p>
+<h1>Add sound effects to a silent video automatically</h1><p>One command finds the cuts, slides, text popping in, typing and clicks, puts sounds on them and writes a new file. It runs on your own computer, the video is never uploaded, and it is free.</p>
 <pre>npx video-sound-effects score demo.mp4 --style clean</pre>
 <p>You get <code>demo-sound.mp4</code>. The picture is copied, not re-encoded. You need Node 20 and ffmpeg.</p>
 <h2>See the plan first</h2>
 <pre>npx video-sound-effects score demo.mp4 --style clean --dry-run</pre>
 <p>This prints which sound goes where and writes nothing.</p>
-<h2>Add what a cut detector cannot see</h2>
-<p>It sees the picture change. It does not see a button being pressed or a line of text appearing. Add those with a name and a time:</p>
+<p>Up to five moments are listed to listen to first, because the command cannot hear the result and you can.</p>
+<h2>Add what it cannot know</h2>
+<p>It sees movement, not meaning. It does not know that a number is your price or that a shape is your logo, and it can miss soft fades. Add those with a name and a time:</p>
 <pre>npx video-sound-effects score demo.mp4 --cue pop@3.2 --cue click@5.1 --cue typing@0.4-1.6 --cue logo@8.5@0.4</pre>
 <p>The number after the second <code>@</code> is the volume. <code>typing@0.4-1.6</code> stops at 1.6 seconds.</p>
+<h2>If someone is talking</h2>
+<p>Sounds get quieter where the video already has a voice or music. To mix them yourself, add <code>--track</code>: you also get the sounds alone as a WAV that starts at 0:00.</p>
+<pre>npx video-sound-effects score talk.mp4 --track</pre>
 <h2>Pick one style and stay in it</h2>
 <p>Mixed styles are what makes added sound feel cheap. <strong>Clean</strong>: Dry, light and precise. For product demos, SaaS launches and tutorials. <strong>Cinematic</strong>: Deep, wide and long, with room around it. For trailers, reveals and dramatic edits. <strong>Playful</strong>: Bouncy, wooden and bright. For TikTok, memes, food, kids and casual apps. <strong>Retro</strong>: 8-bit console sounds. For games, pixel art and nostalgia. <strong>Warm</strong>: Soft, rounded and slightly worn, like tape. For vlogs, travel, lifestyle and craft. <strong>Recorded</strong>: Real recordings from Kenney where they exist: paper, coins, bells, doors, footsteps. The rest comes from the clean set.</p>
 <h2>What it does not do</h2>
@@ -33,7 +37,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{tex
 <h2>The sounds</h2>
 <p><a href="/sounds-list">Play and download all 273</a>, with the length and peak of each file.</p>
 <p class="soft">By Anvol, Inc., who make this library. December 22, 2026.</p>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Add sound effects to a silent video automatically","description":"A free command that finds the cuts in a silent video and puts matching sound effects on them. Open source, runs on your computer.","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"Anvol, Inc."},"mainEntityOfPage":"https://anvolworks.com/guides/add-sound-effects-to-silent-video"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Add sound effects to a silent video automatically","description":"A free command that finds the cuts, clicks, typing and text in a silent video and puts matching sound effects on them. Open source, runs on your computer.","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"Anvol, Inc."},"mainEntityOfPage":"https://anvolworks.com/guides/add-sound-effects-to-silent-video"}</script>
 <footer>All sounds are CC0: free for commercial videos, no credit needed. No account. <a href="/privacy">Privacy</a></footer>
 </main>
 </html>

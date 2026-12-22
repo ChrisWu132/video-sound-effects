@@ -18,3 +18,6 @@ export function plan(cues: Cue[], style?: Style, volume?: number): { timeline: P
 export function filter(timeline: Placed[], videoHasAudio: boolean): string;
 /** Choose sounds for detected picture changes. */
 export function scoreCuts(cuts: { at: number; score: number }[], duration: number): Cue[];
+export type Moment = { kind: "cut" | "slide" | "appear" | "typing" | "click"; at: number; until?: number; score?: number };
+/** Choose sounds for everything that was seen. `score` in the command line uses this. */
+export function scoreMoments(seen: Moment[], duration: number): (Cue & { kind?: string })[];
