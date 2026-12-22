@@ -64,7 +64,7 @@ button:hover{border-color:var(--key)}button:focus-visible{outline:2px solid var(
 </div>
 <h2>Add sound to your video</h2>
 <p class="note">Needs ffmpeg. Sounds step back under a voice. The picture is copied, never re-encoded, and nothing is uploaded.</p>
-<pre id="cmd"></pre>
+<pre id="cmd">npx video-sound-effects score video.mp4 --style clean</pre>
 <h2>Before and after</h2>
 <p class="note">This 12-second video had no sound. That one command placed 12 sounds on it. Nothing was adjusted by hand.</p>
 <!-- compare -->
@@ -79,7 +79,7 @@ v.onplay = () => { document.querySelectorAll("video").forEach((o) => o !== v && 
 <!-- /compare -->
 <h2>Or let your agent do it</h2>
 <p class="note">Works in Claude Code, Codex, Cursor and anything else that speaks MCP. Nothing to install.</p>
-<pre id="mcp"></pre>
+<pre id="mcp">claude mcp add --transport http video-sound-effects https://anvolworks.com/mcp</pre>
 <h2>Remotion shots with sound built in</h2>
 <p class="note">Typed title, pop list, button press, count up, logo sting, slide in. <a href="/launch.mp4">Watch them in 12 seconds</a>.</p>
 <pre id="shots"></pre>
@@ -95,7 +95,7 @@ v.onplay = () => { document.querySelectorAll("video").forEach((o) => o !== v && 
 <p><a href="/guides/ffmpeg-add-sound-effect-at-time">ffmpeg: add a sound effect at a specific time</a></p>
 <p><a href="/sounds-list">All 273 sounds, with the peak of each file</a></p>
 <!-- /links -->
-<footer>CC0, free for commercial videos, no credit needed. The five styles are synthesized from code in the repository. The recorded set comes from <a href="https://kenney.nl">Kenney</a>, who is not affiliated with this project. <a href="/privacy">Privacy</a></footer>
+<footer>Made by Anvol, Inc. Updated December 22, 2026. <a href="https://github.com/ChrisWu132/video-sound-effects">Source on GitHub</a>. CC0, free for commercial videos, no credit needed. The five styles are synthesized from code in the repository. The recorded set comes from <a href="https://kenney.nl">Kenney</a>, who is not affiliated with this project. <a href="/privacy">Privacy</a></footer>
 </main>
 <script>
 const $ = (s) => document.querySelector(s), label = (s) => s.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
