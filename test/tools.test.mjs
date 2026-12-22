@@ -60,17 +60,36 @@ test("score: sees typing, a click and a box appear, and stays quiet under a voic
     assert.ok(heard.busy(3.5, 4) === 0 && heard.busy(5, 5.5) === 1);
   } finally { rmSync(dir, { recursive: true }); }
 });
-test("score: a terminal printing lines and a checklist ticking over are not pops or typing", { skip: !ffmpeg && "needs ffmpeg" }, async () => {
-  const dir = mkdtempSync(join(tmpdir(), "sfx-")), file = join(dir, "a.mp4"), box = (x, y, w, h, c, from, to = 99) => `drawbox=${x}:${y}:${w}:${h}:${c}:fill:enable='between(t,${from},${to})'`;
+const see = async (seconds, boxes, input = `color=0x181818:1280x720:r=25:d=${seconds}`) => {
+  const dir = mkdtempSync(join(tmpdir(), "sfx-")), file = join(dir, "a.mp4");
   try {
-    const lines = Array.from({ length: 8 }, (_, i) => box(40, 60 + i * 26, 300 + (i % 3) * 60, 14, "white", 1 + i * 0.8));
-    const steps = [0, 1, 0, 2, 1, 3, 2, 3].map((n, i) => box(560 + n * 170, 500 + (i % 2) * 30, 60, 22, i % 3 ? "white" : "gray", 1 + i * 0.3, 1.25 + i * 0.3 + (i > 3 ? 9 : 0)));
-    const made = spawnSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "color=0x181818:1280x720:r=30:d=8", "-vf", [...lines, ...steps].join(","), "-pix_fmt", "yuv420p", file], { encoding: "utf8" });
+    const made = spawnSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", input, "-vf", boxes.map(([x, y, w, h, c, from, to = 99]) => `drawbox=${x}:${y}:${w}:${h}:${c}:fill:enable='gte(t,${from})*lt(t,${to})'`).join(","), "-pix_fmt", "yuv420p", file], { encoding: "utf8" });
     assert.equal(made.status, 0, made.stderr);
-    const seen = moments(await frames(file, { width: 1280, height: 720 }));
-    assert.deepEqual(seen.filter((m) => m.kind === "typing"), []);
-    assert.ok(seen.filter((m) => m.kind === "appear").length <= 4, JSON.stringify(seen));
+    return moments(await frames(file, { width: 1280, height: 720 }));
   } finally { rmSync(dir, { recursive: true }); }
+};
+const kinds = (seen, kind) => seen.filter((m) => m.kind === kind).length, letter = (x, i, size, from, to) => [x + i * size * 0.6, 300 + (i % 3) * size * 0.2, size * 0.4, size - (i % 3) * size * 0.2, i % 2 ? "white" : "gray", from, to];
+test("score: a terminal printing lines gets no pops, a list on a slide gets one for each", { skip: !ffmpeg && "needs ffmpeg" }, async () => {
+  const line = (pitch, gap, h) => Array.from({ length: 7 }, (_, i) => [120, 60 + i * pitch, 260 + (i % 3) * 60, h, "white", 1 + i * gap]);
+  assert.equal(kinds(await see(8, line(22, 0.8, 16)), "appear"), 0);
+  assert.equal(kinds(await see(7, line(80, 0.8, 32)), "appear"), 7);
+  assert.equal(kinds(await see(16, line(24, 2, 16)), "appear"), 7);
+  const titles = Array.from({ length: 7 }, (_, i) => [[0, 0, 1280, 720, ["0x113355", "0xeedd88"][i % 2], i * 2, i * 2 + 2], [120, 300, 260, 32, i % 2 ? "black" : "white", i * 2 + 1, i * 2 + 2]]).flat();
+  assert.equal(kinds(await see(14, titles), "appear"), 7);
+});
+test("score: typing is found from the left and from the middle, slow and fast; steps lighting up are not typing", { skip: !ffmpeg && "needs ffmpeg" }, async () => {
+  for (const [size, rate] of [[28, 10], [48, 6], [72, 6]]) {
+    const n = 16, end = 1 + n / rate;
+    const left = Array.from({ length: n }, (_, i) => letter(100, i, size, 1 + i / rate));
+    const middle = Array.from({ length: n }, (_, k) => Array.from({ length: k + 1 }, (_, i) => letter(640 - (k + 1) * size * 0.3, i, size, 1 + k / rate, k === n - 1 ? 99 : 1 + (k + 1) / rate))).flat();
+    for (const [name, boxes] of [["left", left], ["middle", middle]]) {
+      const seen = await see(end + 1.5, boxes);
+      assert.deepEqual(seen.map((m) => m.kind), ["typing"], `${name} ${size}px ${rate}/s: ${JSON.stringify(seen)}`);
+      assert.ok(Math.abs(seen[0].at - 1) < 0.25 && Math.abs(seen[0].until - end) < 0.3, `${name} ${size}px ${rate}/s: ${JSON.stringify(seen)}`);
+    }
+  }
+  const steps = [0, 1, 0, 2, 1, 3, 2, 3].map((n, i) => [560 + n * 170, 500 + (i % 2) * 30, 60, 22, i % 3 ? "white" : "gray", 1 + i * 0.3, i > 3 ? 99 : 1.25 + i * 0.3]);
+  assert.equal(kinds(await see(5, steps), "typing"), 0);
 });
 test("score: a late sound track, cover art, a long stretch of typing and a voice before the peak all come out right", { skip: !ffmpeg && "needs ffmpeg" }, () => {
   const dir = mkdtempSync(join(tmpdir(), "sfx-")), at = (f) => join(dir, f), run = (...a) => { const r = spawnSync(...a, { encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); return r.stdout; };

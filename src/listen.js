@@ -16,7 +16,7 @@ export function listen(video) {
   }
   const loud = [...db].sort((a, b) => a - b)[Math.floor(n * 0.9)] ?? -100, on = Math.max(loud - 18, -50);
   return {
-    level: loud < -50 ? 1 : Math.min(1.2, Math.max(0.35, 10 ** ((loud + 20) / 20))),
+    level: loud < -50 ? 1 : Math.min(1.2, Math.max(0.2, 10 ** ((loud + 20) / 20))),
     busy: (from, to) => { const a = Math.max(0, Math.floor(from * 20)), b = Math.ceil(to * 20); return b > a ? db.slice(a, b).filter((x) => x > on).length / (b - a) : 0; },
   };
 }
