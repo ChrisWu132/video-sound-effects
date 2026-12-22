@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ChrisWu132/video-sound-effects",
+  "title": "Video Sound Effects",
+  "description": "Add CC0 whooshes, pops, dings and risers to TikToks, Reels and Shorts at exact times with ffmpeg.",
+  "version": "0.1.0",
+  "websiteUrl": "https://video-sound-effects.chriswhp04.workers.dev",
+  "repository": {
+    "url": "https://github.com/ChrisWu132/video-sound-effects",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://video-sound-effects.chriswhp04.workers.dev/mcp"
+    }
+  ]
+}
