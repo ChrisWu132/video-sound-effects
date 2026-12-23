@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.png">
+<title>Agent call optimization: get AI agents to call your tool</title>
+<link rel="canonical" href="https://anvolworks.com/agent-call-optimization">
+<meta name="description" content="Agent call optimization is the work of getting AI agents to find, pick and successfully call your tool or MCP server. Four gates, a free test for each, real runs.">
+<link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px 72px;align-items:center;padding:56px 0 0}.hero h1{font-size:clamp(38px,4.6vw,56px)}.hero .lead{margin-top:20px}
+.sheet{background:var(--card);border-radius:16px;box-shadow:0 0 0 1px var(--line),0 16px 40px rgba(37,34,28,.08);padding:28px}.sheet .q{font-size:19px;line-height:1.45;margin:4px 0 20px}
+.gates{list-style:none;margin:0;padding:0}.gates li{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}.gates b{font-weight:500}.gates span:nth-child(2){color:var(--soft)}.gates i{font-style:normal;color:var(--mute)}.gates .lost{color:var(--key);font-weight:500}.sheet .small{margin-top:12px}
+.two{display:grid;grid-template-columns:.6fr 1.4fr;gap:24px 72px}.stack{display:grid;gap:16px}.stack p,.stack li{max-width:64ch}.stack ul{margin:0;padding-left:20px;display:grid;gap:8px}.stack h3{margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;vertical-align:top;padding:12px 20px 12px 0;border-top:1px solid var(--line)}th{font-weight:500}.wide{overflow-x:auto}.wide table{min-width:560px}
+code{font:.88em var(--mono);overflow-wrap:anywhere}
+.last{background:var(--desk);color:#f4f1ea;border-radius:20px;padding:56px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px 64px;align-items:center;margin-top:96px}.last p{color:#cfc6b4;margin-top:12px}.last .btn{width:100%;background:var(--sun);color:#25221c}.last .btn:hover{background:#ffd268}.last a:not(.btn){color:inherit}
+@media(max-width:860px){.hero,.two,.last{grid-template-columns:minmax(0,1fr)}.hero{padding-top:24px}.wide table{min-width:0;font-size:15px}th,td{padding-right:10px}.last{padding:32px 24px;border-radius:16px}.sheet{padding:20px}.gates li{grid-template-columns:68px minmax(0,1fr) auto;gap:12px}}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Agent call optimization: get AI agents to call your tool", "description": "What agent call optimization is, the four points where a tool call is lost, and how to test and fix each one.", "datePublished": "2026-12-23", "author": {"@type": "Organization", "name": "Anvol, Inc.", "url": "https://anvol.dev"}, "mainEntityOfPage": "https://anvolworks.com/agent-call-optimization"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is agent call optimization the same as AEO?", "acceptedAnswer": {"@type": "Answer", "text": "No. Answer engine optimization works on being named in an AI answer. Agent call optimization works on being called by an agent in the middle of a job, and on that call ending in something the user can use."}}, {"@type": "Question", "name": "Is it the same as agentic commerce optimization?", "acceptedAnswer": {"@type": "Answer", "text": "No. That is also shortened to ACO, and it is about shopping agents finding and buying products. This page is about tools, MCP servers, connectors and APIs."}}, {"@type": "Question", "name": "Can I pay to be picked?", "acceptedAnswer": {"@type": "Answer", "text": "We found no such option for tools in Claude or Codex. What you control is where you are listed, what your name and descriptions say, and whether the result works."}}, {"@type": "Question", "name": "Does an llms.txt file help?", "acceptedAnswer": {"@type": "Answer", "text": "It did little in our tests. Agents opened one in 1 of 56 recorded runs. Fix your tool names, descriptions and results first."}}]}]</script>
+<header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="/">Video<span> sounds</span></a><a href="/find/">Find<span> buyers</span></a><a href="/games/">Game<span> sounds</span></a><a href="/3d-models/">3D<span> models</span></a><a href="/agent-check">Agent check</a></nav></header>
+<main class="wrap">
+<div class="hero"><div>
+<h1>Agent call optimization</h1>
+<p class="lead">The work of getting AI agents to find your tool, pick it, call it and end up with a result that works. SEO gets you a click and AEO gets you a mention. Neither tells you whether an agent used your MCP server, API or connector, or whether the user got anything from it.</p>
+</div>
+<div class="sheet"><p class="small" style="margin-top:0">What we found testing our own sound tool, December 22, 2026</p>
+<p class="q">Someone in a Claude chat asks for a small game with sound</p>
+<ol class="gates">
+<li><b>Found</b><span>Listed in Claude's directory</span><i>Passed</i></li>
+<li><b>Picked</b><span>Chosen without being named</span><i>Passed</i></li>
+<li><b>Called</b><span>Returned a matching set of sounds</span><i>Passed</i></li>
+<li><b>Worked</b><span>The chat blocks audio from other sites</span><i class="lost">Silent</i></li>
+</ol>
+<p class="small">Our server logs showed only successful calls. We fixed it the same day by putting the sounds inside the game file.</p></div>
+</div>
+
+<section><div class="two"><h2>Four gates, and how to test each</h2><div class="stack">
+<p>A call can be lost at any of these, and the fix is different for each. Work in this order: a better description does nothing if no agent goes looking.</p>
+<h3>1. Found: does the agent look, and where?</h3>
+<p>Agents skip the search when they believe they can do the job alone. In our tests, 0 of 10 runs looked for a carousel maker, while every run looked for real 3D models. When they do look, they mostly use plain web search.</p>
+<ul><li>Test: give an agent the job in a customer's words, without naming your tool, and write down what it searches</li>
+<li>Fix: use those words in your server name. The official MCP registry matches names only, so <code>real-3d-models</code> is found for "3d-model" and a clever brand name is not</li>
+<li>Fix: get into each app's own directory. <a href="https://claude.com/docs/connectors/building/directory-vs-custom">Claude suggests connectors from its directory</a>, not ones people add by hand</li></ul>
+<h3>2. Picked: why you and not the other one?</h3>
+<p>The agent decides from your name, the first sentence of each tool description and the licence or price it can see.</p>
+<ul><li>Test: run the same job several times and read the reason it gives for its choice</li>
+<li>Fix: say what comes back, list concrete things, and add one sentence on when to use it. Do not give the model orders or compare yourself with rivals, because directories reject that</li></ul>
+<h3>3. Called: does one call do the job?</h3>
+<p>Every extra step is a place to give up. Once our 3D server was connected, two agents finished the same room in 11 and 16 steps instead of 35 and 29.</p>
+<ul><li>Test: count the steps between the request and your result</li>
+<li>Fix: accept the whole job in one call, give an example for every field, and list what you do not have instead of guessing</li></ul>
+<h3>4. Worked: did the user get something that runs?</h3>
+<p>This is the gate that server logs miss, and the one we missed. A successful response is not a finished job.</p>
+<ul><li>Test: do a full job in every app your users use, then open the result yourself. Claude chats, Claude Code and Codex have different limits</li>
+<li>Fix: return what the app allows. On December 22, 2026, pages made in Claude chats could not load audio or models from other sites, but could load scripts from cdnjs, unpkg and npm files on jsDelivr</li></ul>
+</div></div></section>
+
+<section><div class="two"><h2>How it differs from SEO and AEO</h2><div class="wide"><table>
+<tr><th></th><th>You win when</th><th>You measure</th></tr>
+<tr><th>SEO</th><td>A person clicks your page</td><td>Rank and visits</td></tr>
+<tr><th>AEO</th><td>An AI answer names you</td><td>Mentions and citations</td></tr>
+<tr><th>Agent call optimization</th><td>An agent uses your tool and the job gets done</td><td>Runs that looked, picked, called and worked</td></tr>
+</table></div></div></section>
+
+<section><div class="two"><h2>Do it yourself, free</h2><div class="stack">
+<p><code>get-mcp-found</code> is our open source test program for MCP server optimization. The first command checks your server against the published rules of the Claude and ChatGPT directories. The second shows who already holds a word in the official registry. The third gives real jobs to Claude Code and Codex, on your own allowance.</p>
+<div class="code"><pre>npx get-mcp-found check https://example.com/mcp
+npx get-mcp-found shelf furniture
+npx get-mcp-found trial trial.json --without</pre></div>
+<p>Gate 4 it cannot test for you. Open the result yourself. <a href="https://github.com/ChrisWu132/get-mcp-found">Instructions on GitHub</a></p>
+</div></div></section>
+
+<section><div class="two"><h2>Questions</h2><div class="stack">
+<h3>Is agent call optimization the same as AEO?</h3><p class='soft'>No. Answer engine optimization works on being named in an AI answer. Agent call optimization works on being called by an agent in the middle of a job, and on that call ending in something the user can use.</p><h3>Is it the same as agentic commerce optimization?</h3><p class='soft'>No. That is also shortened to ACO, and it is about shopping agents finding and buying products. This page is about tools, MCP servers, connectors and APIs.</p><h3>Can I pay to be picked?</h3><p class='soft'>We found no such option for tools in Claude or Codex. What you control is where you are listed, what your name and descriptions say, and whether the result works.</p><h3>Does an llms.txt file help?</h3><p class='soft'>It did little in our tests. Agents opened one in 1 of 56 recorded runs. Fix your tool names, descriptions and results first.</p>
+<p class="small">The numbers here come from small tests of our own tools in December 2026, from one run to a few dozen. Agents change often, so test your own case.</p>
+</div></div></section>
+<div class="last"><div><h2>Or have us run it</h2><p>18 real runs on Claude Code and Codex, a report on where you are lost, the new text, then 18 more runs. <a href="/agent-check-sample">Read a full sample report</a></p></div><div><a class="btn" href="/agent-check">See the $199 agent check</a></div></div>
+</main>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/agent-check">Agent check</a><a href="/sounds-list">All sounds</a><a href="https://github.com/ChrisWu132">GitHub</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Written by Anvol, Inc., who make the tools in the examples and sell the paid check. Not affiliated with Anthropic or OpenAI. Published December 23, 2026.</p></div></footer>
+</html>
