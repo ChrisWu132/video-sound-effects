@@ -52,7 +52,8 @@ code{font:.88em var(--mono);overflow-wrap:anywhere}
 <li>Fix: accept the whole job in one call, give an example for every field, and list what you do not have instead of guessing</li></ul>
 <h3>4. Worked: did the user get something that runs?</h3>
 <p>This is the gate that server logs miss, and the one we missed. A successful response is not a finished job.</p>
-<ul><li>Test: do a full job in every app your users use, then open the result yourself. Claude chats, Claude Code and Codex have different limits</li>
+<ul><li>Test: run <code>npx get-mcp-found result</code> on one of your tools. It calls the tool, opens the files it returns and tells you which app would block them. On our own servers it found two more tools with the same fault</li>
+<li>Then do a full job in every app your users use, then open the result yourself. Claude chats, Claude Code and Codex have different limits</li>
 <li>Fix: return what the app allows. On December 22, 2026, pages made in Claude chats could not load audio or models from other sites, but could load scripts from cdnjs, unpkg and npm files on jsDelivr</li></ul>
 </div></div></section>
 
@@ -64,11 +65,12 @@ code{font:.88em var(--mono);overflow-wrap:anywhere}
 </table></div></div></section>
 
 <section><div class="two"><h2>Do it yourself, free</h2><div class="stack">
-<p><code>get-mcp-found</code> is our open source test program for MCP server optimization. The first command checks your server against the published rules of the Claude and ChatGPT directories. The second shows who already holds a word in the official registry. The third gives real jobs to Claude Code and Codex, on your own allowance.</p>
+<p><code>get-mcp-found</code> is our open source test program for MCP server optimization. The first command checks your server against the published rules of the Claude and ChatGPT directories. The second shows who already holds a word in the official registry. The third calls one of your tools and checks that the result can be used in Claude chats, Claude Code and Codex. The fourth gives real jobs to Claude Code and Codex, on your own allowance.</p>
 <div class="code"><pre>npx get-mcp-found check https://example.com/mcp
 npx get-mcp-found shelf furniture
+npx get-mcp-found result https://example.com/mcp my_tool '{"query":"sofa"}'
 npx get-mcp-found trial trial.json --without</pre></div>
-<p>Gate 4 it cannot test for you. Open the result yourself. <a href="https://github.com/ChrisWu132/get-mcp-found">Instructions on GitHub</a></p>
+<p>No program can see or hear the finished work for you. Do one full job in each app and open it. <a href="https://github.com/ChrisWu132/get-mcp-found">Instructions on GitHub</a></p>
 </div></div></section>
 
 <section><div class="two"><h2>Questions</h2><div class="stack">

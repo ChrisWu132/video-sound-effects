@@ -17,7 +17,8 @@ function getSounds({ sounds: want, style }, origin) {
     found.push({ asked, name, ...view(a, origin), ...(rest.length && { other_takes: rest.map((s) => view(s, origin)) }) });
   }
   console.log(JSON.stringify({ tool: "get_video_sounds", style, sounds: want, missing }));
-  return { style, sounds: found, missing, ...(missing.length && { available: names }), license: LICENSE };
+  return { style, sounds: found, missing, ...(missing.length && { available: names }),
+    ...(found.length && { if_links_are_blocked: "Claude chats, artifacts and Claude's sandbox cannot open these links. There, get the same files from GitHub: git clone -q --depth 1 https://github.com/ChrisWu132/video-sound-effects vsfx-repo . The file for .../sounds/x/y.mp3 is vsfx-repo/public/sounds/x/y.mp3. In an artifact, put it in the page as base64." }), license: LICENSE };
 }
 
 function mix({ cues, video_has_audio, style }, origin) {
