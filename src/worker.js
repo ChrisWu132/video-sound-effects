@@ -35,7 +35,7 @@ function mix({ cues, video_has_audio, style }, origin) {
   const files = [...new Set(timeline.map((p) => p.file))];
   return {
     style, timeline: timeline.map((p) => ({ sound: p.sound, at: p.at, file: local(p.file), made: p.made })), missing, ...(missing.length && { available: names }),
-    download: `mkdir -p sfx && cd sfx && ${files.map((f) => `curl -fsSo ${local(f)} ${origin}/sounds/${f}`).join(" && ")} && cd ..`,
+    download: `mkdir -p sfx && { (cd sfx && ${files.map((f) => `curl -fsSo ${local(f)} ${origin}/sounds/${f}`).join(" && ")}) || { git clone -q --depth 1 https://github.com/ChrisWu132/video-sound-effects vsfx-repo && ${files.map((f) => `cp vsfx-repo/public/sounds/${f} sfx/${local(f)}`).join(" && ")}; }; }`, // Claude's sandbox can reach GitHub but not this server
     ffmpeg: `ffmpeg -i input.mp4 ${timeline.map((p) => `-i sfx/${local(p.file)}`).join(" ")} -filter_complex "${filter(timeline, video_has_audio)}" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest output.mp4`,
     note: "Replace input.mp4 and output.mp4. The picture is copied, not re-encoded. Lower volume if there is a voice under a sound.", license: LICENSE,
   };
