@@ -1,3 +1,5 @@
 /sounds/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400
+/.well-known/openai-apps-challenge
+  Content-Type: text/plain; charset=utf-8

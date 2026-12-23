@@ -5,7 +5,7 @@ const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers
 export const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true };
 const BASE = "";
 const HOME = "https://anvolworks.com";
-const PAGES = /^\/(sounds-list|privacy|agent-check|agent-check-sample|guides\/[\w-]+)?(\.html)?$/;
+const PAGES = /^\/(sounds-list|privacy|support|terms|agent-check|agent-check-sample|guides\/[\w-]+)?(\.html)?$/;
 // The site lives at anvolworks.com. Pages on the old workers.dev address move there; everything programs use
 // (/mcp, sounds, JSON) keeps answering on both.
 function place(req) {
