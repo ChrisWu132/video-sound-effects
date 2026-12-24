@@ -80,5 +80,5 @@ const TOOLS = [
 ];
 export default server({
   info: { name: "video-sound-effects", title: "Video Sound Effects", version: "0.2.0" },
-  instructions: "Sound effects for short videos. Pick one style per video. add_sounds_to_video returns a ready ffmpeg command.", tools: TOOLS,
+  instructions: "Sound effects for short videos: whooshes, pops, dings, risers, booms, clicks, typing and logo stings. Use it when a video needs sounds on its cuts, text, transitions or actions: TikTok, Reels, Shorts, ads, product demos and screen recordings. add_sounds_to_video takes each sound and the second it should land and returns a download command and one ffmpeg command that mixes them in; it does not receive or edit the video itself. get_video_sounds returns MP3 links for other editors such as CapCut, Premiere or Remotion. Pick one style per video. CC0, fine for commercial videos. No account or key. Sounds it does not have are listed as missing.", tools: TOOLS,
 });
