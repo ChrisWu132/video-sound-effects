@@ -1,6 +1,6 @@
 # Video Sound Effects
 
-> Free CC0 sound effects for videos in five matching styles, and one command that finds the cuts, slides, text popping in, typing and clicks in a video and puts the sounds on them. Runs locally, no model download, no account.
+> Free CC0 sound effects for videos: 24 kinds of sound in five matching styles and 5 more as recordings, and one command that finds the cuts, slides, text popping in, typing and clicks in a video and puts the sounds on them. Runs locally, no model download, no account.
 
 Command: npx video-sound-effects score video.mp4 --style clean
 Skill: npx skills add ChrisWu132/video-sound-effects
@@ -27,7 +27,7 @@ Every file with its length and peak: https://anvolworks.com/library.json (files 
 
 ## Other tools on this site, all free to use from an agent, no key
 - [Find Buyers](https://anvolworks.com/find/): finds people asking for a product like yours or leaving a rival, on Hacker News, Bluesky and Lemmy. MCP: https://anvolworks.com/find/mcp
-- [Game Sound Effects](https://anvolworks.com/games/): one matching set of CC0 sounds for a game. MCP: https://anvolworks.com/games/mcp
+- [Game Sound Effects](https://anvolworks.com/games/): CC0 sounds for a game, by event. MCP: https://anvolworks.com/games/mcp
 - [Real 3D Models](https://anvolworks.com/3d-models/): textured CC0 glTF models for a 3D scene. MCP: https://anvolworks.com/3d-models/mcp
 - [Agent call optimization](https://anvolworks.com/agent-call-optimization): what it is, the four points where an agent loses your tool (found, picked, called, worked), and a free test for each
 - [Agent check](https://anvolworks.com/agent-check): why AI agents do not use an MCP server. Free first look (agents: https://anvolworks.com/agent-check/mcp), full report $29, 18 real Claude Code and Codex runs $199, fixed for you $499

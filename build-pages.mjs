@@ -269,7 +269,7 @@ writeFileSync("public/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${HOST}/
 const others = readFileSync("public/llms.txt", "utf8").match(/\n## Other tools[\s\S]*/)[0]; // written by hand in the file itself
 writeFileSync("public/llms.txt", `# Video Sound Effects
 
-> Free CC0 sound effects for videos in five matching styles, and one command that finds the cuts, slides, text popping in, typing and clicks in a video and puts the sounds on them. Runs locally, no model download, no account.
+> Free CC0 sound effects for videos: ${names.filter((n) => five.every((s) => takes(n, s)[0]?.style === s)).length} kinds of sound in five matching styles and ${names.filter((n) => !five.every((s) => takes(n, s)[0]?.style === s)).length} more as recordings, and one command that finds the cuts, slides, text popping in, typing and clicks in a video and puts the sounds on them. Runs locally, no model download, no account.
 
 Command: npx video-sound-effects score video.mp4 --style clean
 Skill: npx skills add ChrisWu132/video-sound-effects
