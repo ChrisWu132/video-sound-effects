@@ -4,26 +4,54 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/icon.png">
 <link rel="canonical" href="https://anvolworks.com/guides/remotion-sound-effects">
-<title>Remotion sound effects that land on the right frame</title>
-<meta name="description" content="Free CC0 sound effects for Remotion, with a component that lines up the peak of a whoosh with your cut, and six shots with sound built in.">
-<style>:root{color-scheme:light;--bg:#f4f6f1;--ink:#2e3530;--soft:#5f6962;--line:#d5dcd2;--key:#2f6b4f}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:760px;margin:0 auto;padding:36px 24px 80px}nav{font-size:15px}h1{font-size:clamp(28px,5vw,40px);line-height:1.14;letter-spacing:-.02em;margin:28px 0 14px;text-wrap:balance}
-h2{font-size:21px;margin:42px 0 8px}p{margin:0 0 12px;max-width:64ch}.soft{color:var(--soft)}a{color:var(--key)}
-pre{margin:12px 0 16px;padding:13px 16px;background:#e6ebe2;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,Menlo,monospace}code{font:.9em ui-monospace,Menlo,monospace}
-table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top}.wide{overflow-x:auto}
-.takes{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin:12px 0 0}.takes div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:15px}.takes button{font:inherit;text-align:left;padding:8px 12px;min-height:44px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer}.takes button:hover{border-color:var(--key)}.takes button.on{background:var(--key);color:#fff}.takes button:focus-visible{outline:2px solid var(--key);outline-offset:2px}.takes small{grid-column:1/3;color:var(--soft)}
-.more{line-height:2}footer{margin-top:52px;color:var(--soft);font-size:15px}</style>
+<title>Remotion sound effects: which are free for commercial use</title>
+<meta name="description" content="7 of the 32 sounds in @remotion/sfx are CC0. The other 25, ding included, have no free license. The list, what to use instead, and how to land them on the frame.">
+<link rel="stylesheet" href="/site.css">
+<style>main{max-width:792px;margin:0 auto;padding:12px 16px 0}h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:28px 0 20px}
+h2{font-size:25px;line-height:1.25;margin:48px 0 10px}h3{margin:28px 0 8px}p{margin:0 0 14px;max-width:64ch}
+pre{margin:14px 0 18px;padding:15px 18px;background:var(--desk);color:#f0eadd;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 var(--mono)}code{font:.88em var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:14px 0 18px}th,td{text-align:left;padding:10px 16px 10px 0;border-top:1px solid var(--line);vertical-align:top}th{font-weight:500}.wide{overflow-x:auto}
+.takes{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin:12px 0 0}.takes div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:15px}.takes button{font:inherit;text-align:left;padding:8px 12px;min-height:44px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer}.takes button:hover{border-color:var(--key)}.takes button.on{background:var(--key);color:#fff}.takes small{grid-column:1/3;color:var(--soft)}
+.more{line-height:2}ul{margin:0 0 14px;padding-left:20px;max-width:64ch}li{margin-bottom:6px}</style>
+<header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="/">Video<span> sounds</span></a><a href="/find/">Find<span> buyers</span></a><a href="/games/">Game<span> sounds</span></a><a href="/3d-models/">3D<span> models</span></a><a href="/agent-check">Agent check</a></nav></header>
 <main>
-<nav><a href="/">Video sounds</a> · <a href="/games/">Game sounds</a> · <a href="/3d-models/">3D models</a> · <a href="https://github.com/ChrisWu132/video-sound-effects">GitHub</a></nav>
-<h1>Remotion sound effects that land on the right frame</h1><p>Add one component, then say when the sound should be heard. It starts each file early enough for its loudest part to land there.</p>
+<h1>Remotion sound effects: which are free for commercial use</h1><p>Remotion has its own sounds in <code>@remotion/sfx</code>. We read the page of every one: 7 of 32 are CC0, free to use in a client video or a paid ad, with no credit. For the other 25, <code>ding</code> included, Remotion says there is no explicit free license.</p>
+<h2>The 7 that are CC0</h2>
+<div class="wide"><table><tr><th>Import</th><th>Made by</th><th>Loudest at</th></tr>
+<tr><td><code>whoosh</code></td><td>1bob, Freesound</td><td>0.08 s</td></tr>
+<tr><td><code>whip</code></td><td>JW_Audio, Freesound</td><td>0.03 s</td></tr>
+<tr><td><code>pageTurn</code></td><td>Kenney</td><td>0.17 s</td></tr>
+<tr><td><code>uiSwitch</code></td><td>Kenney</td><td>0.12 s</td></tr>
+<tr><td><code>mouseClick</code></td><td>Pixeliota, Freesound</td><td>0.22 s</td></tr>
+<tr><td><code>shutterModern</code></td><td>ristooooo1, Freesound</td><td>0.24 s</td></tr>
+<tr><td><code>shutterOld</code></td><td>hmilleo, Freesound</td><td>0.12 s</td></tr></table></div>
+<p>We measured the last column on the files. Start a sound that much before the moment you want it heard.</p>
+<h2>The 25 without a free license</h2>
+<p><code>animeWow</code>, <code>boneCrack</code>, <code>bruh</code>, <code>ding</code>, <code>dramaticBoomer</code>, <code>fah</code>, <code>illuminatiConfirmed</code>, <code>loadingLag</code>, <code>macQuack</code>, <code>minecraftHurt</code>, <code>nellyAhh</code>, <code>ohMyGodVine</code>, <code>omgHellNah</code>, <code>priceIsRightFail</code>, <code>recordScratch</code>, <code>romanceMeme</code>, <code>sanctuaryGuardianWhat</code>, <code>skedaddle</code>, <code>snapchatNotification</code>, <code>spongebobFail</code>, <code>triggered</code>, <code>vineBoom</code>, <code>wilhelmScream</code>, <code>windowsXpError</code>, <code>yippee</code>.</p>
+<p>Remotion's note on each says it is <a href="https://www.remotion.dev/docs/sfx/ding">"probably fine to use given its widespread use"</a> and that it takes no responsibility. That may do for a meme. We would not put one in an ad. The package is MIT, but that covers its code, not these recordings.</p>
+<p>We read the pages on December 24, 2026, at version 4.0.551. This is what they say, not legal advice.</p>
+<h2>What to use instead</h2>
+<p>We make one of the options here, a free CC0 library. The others are worth knowing:</p>
+<div class="wide"><table><tr><th>Source</th><th>Good for</th><th>License</th></tr>
+<tr><td><a href="https://www.remotion.dev/docs/sfx/">@remotion/sfx</a>, the 7 above</td><td>One whoosh, a click, a page turn. Nothing else to install.</td><td>CC0</td></tr>
+<tr><td><a href="https://kenney.nl/assets">Kenney</a></td><td>Interface clicks and impacts, as whole packs</td><td>CC0</td></tr>
+<tr><td><a href="https://freesound.org">Freesound</a></td><td>One exact real-world sound. Needs an account to download.</td><td>Set per file: filter by Creative Commons 0</td></tr>
+<tr><td><a href="/sounds-list">Ours</a></td><td>Ding, price, riser, boom, logo and 24 more that match each other, placed by their peak</td><td>CC0</td></tr></table></div>
+<p>From ours, use <code>ding</code> for ding, <code>notification</code> for a phone alert, <code>fail</code> for an error, <code>scratch</code> for a record scratch, <code>boom</code> for a vine boom and <code>cash</code> when a price appears. They fill the same role. They are not copies.</p>
+<h2>Use a built-in sound</h2>
+<pre>npx remotion add @remotion/sfx @remotion/media</pre>
+<pre>import { Audio } from "@remotion/media";
+import { whoosh } from "@remotion/sfx";
+
+&lt;Audio src={whoosh} from={58} /></pre>
+<p>The cut is on frame 60. The whoosh is loudest 0.08 seconds in, about 2 frames at 30 fps, so it starts on 58.</p>
+<h2>Use ours, without the arithmetic</h2>
 <pre>npx shadcn@latest add https://anvolworks.com/r/sfx.json</pre>
 <pre>import { Sfx } from "./components/video-sound/sfx";
 
-&lt;Sfx name="whoosh" at={2} style="warm" /></pre>
-<p><code>at</code> is in seconds and counts from the parent <code>&lt;Sequence&gt;</code>.</p>
-<h2>Why a whoosh sounds late</h2>
-<p>Because its loudest part is in the middle. In the ten whooshes we made it comes 0.22 to 0.56 seconds in, which is up to 17 frames late at 30 fps if you start the file on the cut. <code>&lt;Sfx&gt;</code> knows the peak of each file and starts it early by that much.</p>
+&lt;Sfx name="ding" at={2} style="warm" /></pre>
+<p><code>at</code> is in seconds and counts from the parent <code>&lt;Sequence&gt;</code>. The component knows the peak of each file and starts it early by that much. Longer sounds need it most: our ten whooshes peak 0.22 to 0.56 seconds in, up to 17 frames late if you start them on the cut.</p>
+<p>We rendered both examples with Remotion 4.0.551. The loudest point came out at 2.01 seconds for the built-in whoosh and 2.03 for our ding. The target was 2.</p>
 <h2>One style for the whole video</h2>
 <pre>&lt;SoundStyleContext.Provider value="warm">
   &lt;MyVideo />
@@ -31,11 +59,11 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{tex
 <p>Change <code>warm</code> to <code>clean</code>, <code>cinematic</code>, <code>playful</code> or <code>retro</code> and every sound changes with it.</p>
 <h2>Shots with the sound already in them</h2>
 <pre>npx shadcn@latest add https://anvolworks.com/r/shots.json</pre>
-<p>Typed title, pop list, button press, count up, logo sting and a slide between shots. <a href="/launch.mp4">Watch them in a 12-second video</a>. Remotion has <a href="https://www.remotion.dev/license">its own license</a> for larger companies.</p>
+<p>Typed title, pop list, button press, count up, logo sting and a slide between shots. <a href="/launch.mp4">Watch them in a 12-second video</a>. Remotion itself has <a href="https://www.remotion.dev/license">its own license</a> for larger companies.</p>
 <h2>The sounds</h2>
 <p><a href="/sounds-list">Play and download all 273</a>, with the length and peak of each file.</p>
-<p class="soft">By Anvol, Inc., who make this library. December 22, 2026.</p>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Remotion sound effects that land on the right frame","description":"Free CC0 sound effects for Remotion, with a component that lines up the peak of a whoosh with your cut, and six shots with sound built in.","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"Anvol, Inc."},"mainEntityOfPage":"https://anvolworks.com/guides/remotion-sound-effects"}</script>
-<footer>All sounds are CC0: free for commercial videos, no credit needed. No account. <a href="/privacy">Privacy</a> · <a href="https://glama.ai/mcp/connectors/io.github.ChrisWu132/video-sound-effects">On Glama</a></footer>
+<p class="soft">By Anvol, Inc., who make this library. Updated December 24, 2026.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Remotion sound effects: which are free for commercial use","description":"7 of the 32 sounds in @remotion/sfx are CC0. The other 25, ding included, have no free license. The list, what to use instead, and how to land them on the frame.","datePublished":"2026-12-22","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Anvol, Inc."},"mainEntityOfPage":"https://anvolworks.com/guides/remotion-sound-effects"}</script>
 </main>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="https://github.com/ChrisWu132/video-sound-effects">GitHub</a><a href="https://glama.ai/mcp/connectors/io.github.ChrisWu132/video-sound-effects">Glama</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. All our sounds are CC0: free for commercial videos, no credit needed. No account.</p></div></footer>
 </html>

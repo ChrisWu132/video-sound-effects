@@ -4,29 +4,37 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/icon.png">
 <link rel="canonical" href="https://anvolworks.com/guides/ffmpeg-add-sound-effect-at-time">
-<title>ffmpeg: add a sound effect at a specific time</title>
-<meta name="description" content="Copy-paste ffmpeg commands to place one or several sound effects at exact times in a video, with or without existing audio, without re-encoding the picture.">
-<style>:root{color-scheme:light;--bg:#f4f6f1;--ink:#2e3530;--soft:#5f6962;--line:#d5dcd2;--key:#2f6b4f}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:760px;margin:0 auto;padding:36px 24px 80px}nav{font-size:15px}h1{font-size:clamp(28px,5vw,40px);line-height:1.14;letter-spacing:-.02em;margin:28px 0 14px;text-wrap:balance}
-h2{font-size:21px;margin:42px 0 8px}p{margin:0 0 12px;max-width:64ch}.soft{color:var(--soft)}a{color:var(--key)}
-pre{margin:12px 0 16px;padding:13px 16px;background:#e6ebe2;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,Menlo,monospace}code{font:.9em ui-monospace,Menlo,monospace}
-table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top}.wide{overflow-x:auto}
-.takes{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin:12px 0 0}.takes div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:15px}.takes button{font:inherit;text-align:left;padding:8px 12px;min-height:44px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer}.takes button:hover{border-color:var(--key)}.takes button.on{background:var(--key);color:#fff}.takes button:focus-visible{outline:2px solid var(--key);outline-offset:2px}.takes small{grid-column:1/3;color:var(--soft)}
-.more{line-height:2}footer{margin-top:52px;color:var(--soft);font-size:15px}</style>
+<title>ffmpeg: add audio to a video at a specific time</title>
+<meta name="description" content="Tested ffmpeg commands to start a sound, music or voice at an exact second of a video, with or without existing audio. Plus why -itsoffset with amix fails.">
+<link rel="stylesheet" href="/site.css">
+<style>main{max-width:792px;margin:0 auto;padding:12px 16px 0}h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:28px 0 20px}
+h2{font-size:25px;line-height:1.25;margin:48px 0 10px}h3{margin:28px 0 8px}p{margin:0 0 14px;max-width:64ch}
+pre{margin:14px 0 18px;padding:15px 18px;background:var(--desk);color:#f0eadd;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 var(--mono)}code{font:.88em var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:14px 0 18px}th,td{text-align:left;padding:10px 16px 10px 0;border-top:1px solid var(--line);vertical-align:top}th{font-weight:500}.wide{overflow-x:auto}
+.takes{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin:12px 0 0}.takes div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:15px}.takes button{font:inherit;text-align:left;padding:8px 12px;min-height:44px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer}.takes button:hover{border-color:var(--key)}.takes button.on{background:var(--key);color:#fff}.takes small{grid-column:1/3;color:var(--soft)}
+.more{line-height:2}ul{margin:0 0 14px;padding-left:20px;max-width:64ch}li{margin-bottom:6px}</style>
+<header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="/">Video<span> sounds</span></a><a href="/find/">Find<span> buyers</span></a><a href="/games/">Game<span> sounds</span></a><a href="/3d-models/">3D<span> models</span></a><a href="/agent-check">Agent check</a></nav></header>
 <main>
-<nav><a href="/">Video sounds</a> · <a href="/games/">Game sounds</a> · <a href="/3d-models/">3D models</a> · <a href="https://github.com/ChrisWu132/video-sound-effects">GitHub</a></nav>
-<h1>ffmpeg: add a sound effect at a specific time</h1><p>Use the <code>adelay</code> filter, which takes milliseconds. This puts a sound at 3.66 seconds in a video that has no audio:</p>
+<h1>ffmpeg: add audio to a video at a specific time</h1><p>Use the <code>adelay</code> filter. It takes milliseconds, so this starts a sound 3.66 seconds into a video that has no audio. The picture is copied, not re-encoded:</p>
 <pre>ffmpeg -i video.mp4 -i whoosh.mp3 -filter_complex "[1:a]adelay=3660:all=1[a]" -map 0:v -map "[a]" -c:v copy out.mp4</pre>
 <h2>If the video already has audio</h2>
-<p>Mix the two. <code>normalize=0</code> matters: without it, ffmpeg turns the original audio down.</p>
+<p>Mix the two. <code>normalize=0</code> matters: in our test, leaving it out turned the original audio down by 6 dB.</p>
 <pre>ffmpeg -i video.mp4 -i whoosh.mp3 -filter_complex "[1:a]adelay=3660:all=1,volume=0.4[s];[0:a][s]amix=inputs=2:duration=first:normalize=0[a]" -map 0:v -map "[a]" -c:v copy out.mp4</pre>
+<h2>Music or a voice-over that starts later</h2>
+<p>This starts the track at 2 seconds and stops it when the video ends. Without <code>-shortest</code>, our 6-second video came out with 22 seconds of audio.</p>
+<pre>ffmpeg -i video.mp4 -i music.mp3 -filter_complex "[1:a]adelay=2000:all=1[a]" -map 0:v -map "[a]" -c:v copy -shortest out.mp4</pre>
+<p>To use only part of the track, cut it before <code>-i</code>. This takes 2 seconds, from 0:10, and plays them at 3 seconds:</p>
+<pre>ffmpeg -i video.mp4 -ss 10 -t 2 -i music.mp3 -filter_complex "[1:a]adelay=3000:all=1[a]" -map 0:v -map "[a]" -c:v copy out.mp4</pre>
 <h2>Several sounds</h2>
 <p>Delay each one, then mix them:</p>
 <pre>ffmpeg -i video.mp4 -i whoosh.mp3 -i pop.mp3 -filter_complex "[1:a]adelay=1660:all=1[a1];[2:a]adelay=3200:all=1[a2];[a1][a2]amix=inputs=2:normalize=0[a]" -map 0:v -map "[a]" -c:v copy out.mp4</pre>
+<h2>Why not -itsoffset</h2>
+<p>Many answers suggest <code>-itsoffset 3.66</code> before the second input. We tried it both ways:</p>
+<ul><li>Mixed with <code>amix</code>, the offset was ignored. The sound played at the very start of the video.</li><li>Mapped on its own, it worked, but the audio track itself then begins at 3.64 seconds instead of 0. <a href="https://ffmpeg.org/pipermail/ffmpeg-user/2014-January/019643.html">One user reported</a> that Android played such a file from the beginning.</li></ul>
+<p><code>adelay</code> writes real silence before the sound, so neither can happen.</p>
 <h2>Why it still sounds late</h2>
 <p>Because the loudest part of many sounds is not at the start. In the ten whooshes we made it comes 0.22 to 0.56 seconds in. Start one of those on the cut and it lands up to 17 frames late at 30 fps. Start it early by its peak instead. That is why the first command says 3660: the whoosh peaks at 0.34 seconds and the cut is at 4.</p>
-<p>We ran all three commands on a six-second test video and measured the output. The loudest point of the first two came out at 4.0 seconds.</p>
+<p>We ran every command here with ffmpeg 9.0.2 on a six-second test video and measured the output. The loudest point of the first two came out at 4.0 seconds.</p>
 <h2>How early to start each sound</h2>
 <div class="wide"><table><tr><th>Sound</th><th>Start it this many seconds before the cut</th></tr><tr><td><a href="/sounds-list#whoosh">Whoosh</a></td><td>0.22 to 0.56</td></tr><tr><td><a href="/sounds-list#swipe">Swipe</a></td><td>0.07 to 0.15</td></tr><tr><td><a href="/sounds-list#zoom">Zoom</a></td><td>0.17 to 0.52</td></tr><tr><td><a href="/sounds-list#riser">Riser</a></td><td>1.18 to 1.97</td></tr><tr><td><a href="/sounds-list#reverse">Reverse</a></td><td>0.69 to 0.89</td></tr><tr><td><a href="/sounds-list#page-turn">Page turn</a></td><td>0.16 to 0.31</td></tr><tr><td><a href="/sounds-list#countdown">Countdown</a></td><td>0.50 to 3.00</td></tr></table></div>
 <h2>Or skip the filter graph</h2>
@@ -34,8 +42,8 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{tex
 <p>It runs ffmpeg for you, lines up the peaks and also finds the cuts, slides, text popping in, typing and clicks. Add <code>--no-auto</code> to place only your own sounds.</p>
 <h2>The sounds</h2>
 <p><a href="/sounds-list">Play and download all 273</a>, with the length and peak of each file.</p>
-<p class="soft">By Anvol, Inc., who make this library. December 22, 2026.</p>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ffmpeg: add a sound effect at a specific time","description":"Copy-paste ffmpeg commands to place one or several sound effects at exact times in a video, with or without existing audio, without re-encoding the picture.","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"Anvol, Inc."},"mainEntityOfPage":"https://anvolworks.com/guides/ffmpeg-add-sound-effect-at-time"}</script>
-<footer>All sounds are CC0: free for commercial videos, no credit needed. No account. <a href="/privacy">Privacy</a> · <a href="https://glama.ai/mcp/connectors/io.github.ChrisWu132/video-sound-effects">On Glama</a></footer>
+<p class="soft">By Anvol, Inc., who make this library. Updated December 24, 2026.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ffmpeg: add audio to a video at a specific time","description":"Tested ffmpeg commands to start a sound, music or voice at an exact second of a video, with or without existing audio. Plus why -itsoffset with amix fails.","datePublished":"2026-12-22","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Anvol, Inc."},"mainEntityOfPage":"https://anvolworks.com/guides/ffmpeg-add-sound-effect-at-time"}</script>
 </main>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="https://github.com/ChrisWu132/video-sound-effects">GitHub</a><a href="https://glama.ai/mcp/connectors/io.github.ChrisWu132/video-sound-effects">Glama</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. All our sounds are CC0: free for commercial videos, no credit needed. No account.</p></div></footer>
 </html>

@@ -10,9 +10,9 @@ Every file with its length and peak: https://anvolworks.com/library.json (files 
 ## Guides
 - [Add sound effects to a silent video automatically](https://anvolworks.com/guides/add-sound-effects-to-silent-video): A free command that finds the cuts, clicks, typing and text in a silent video and puts matching sound effects on them. Open source, runs on your computer.
 - [Claude made a video but it has no sound: how to add it](https://anvolworks.com/guides/claude-code-video-sound): Give Claude Code, Codex or Cursor a free skill that adds sound effects to the videos they make, on the right frame and in one style.
-- [Remotion sound effects that land on the right frame](https://anvolworks.com/guides/remotion-sound-effects): Free CC0 sound effects for Remotion, with a component that lines up the peak of a whoosh with your cut, and six shots with sound built in.
+- [Remotion sound effects: which are free for commercial use](https://anvolworks.com/guides/remotion-sound-effects): 7 of the 32 sounds in @remotion/sfx are CC0. The other 25, ding included, have no free license. The list, what to use instead, and how to land them on the frame.
 - [HyperFrames sound effects: free files and the exact timing](https://anvolworks.com/guides/hyperframes-sound-effects): How to add a whoosh, pop or logo sound to a HyperFrames video, with the data-start value that makes it land on the cut.
-- [ffmpeg: add a sound effect at a specific time](https://anvolworks.com/guides/ffmpeg-add-sound-effect-at-time): Copy-paste ffmpeg commands to place one or several sound effects at exact times in a video, with or without existing audio, without re-encoding the picture.
+- [ffmpeg: add audio to a video at a specific time](https://anvolworks.com/guides/ffmpeg-add-sound-effect-at-time): Tested ffmpeg commands to start a sound, music or voice at an exact second of a video, with or without existing audio. Plus why -itsoffset with amix fails.
 
 ## Sounds
 - [All 273 sounds](https://anvolworks.com/sounds-list): play, download, length and peak of each file

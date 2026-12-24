@@ -40,14 +40,14 @@ const ABOUT = {
 };
 for (const n of names) if (!ABOUT[n]) throw new Error(`No page text for ${n}`);
 
-const CSS = `:root{color-scheme:light;--bg:#f4f6f1;--ink:#2e3530;--soft:#5f6962;--line:#d5dcd2;--key:#2f6b4f}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:760px;margin:0 auto;padding:36px 24px 80px}nav{font-size:15px}h1{font-size:clamp(28px,5vw,40px);line-height:1.14;letter-spacing:-.02em;margin:28px 0 14px;text-wrap:balance}
-h2{font-size:21px;margin:42px 0 8px}p{margin:0 0 12px;max-width:64ch}.soft{color:var(--soft)}a{color:var(--key)}
-pre{margin:12px 0 16px;padding:13px 16px;background:#e6ebe2;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 ui-monospace,Menlo,monospace}code{font:.9em ui-monospace,Menlo,monospace}
-table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}th,td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top}.wide{overflow-x:auto}
-.takes{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin:12px 0 0}.takes div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:15px}.takes button{font:inherit;text-align:left;padding:8px 12px;min-height:44px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer}.takes button:hover{border-color:var(--key)}.takes button.on{background:var(--key);color:#fff}.takes button:focus-visible{outline:2px solid var(--key);outline-offset:2px}.takes small{grid-column:1/3;color:var(--soft)}
-.more{line-height:2}footer{margin-top:52px;color:var(--soft);font-size:15px}`;
+// Reading pages on top of /site.css, which has the colours and fonts.
+const CSS = `main{max-width:792px;margin:0 auto;padding:12px 16px 0}h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:28px 0 20px}
+h2{font-size:25px;line-height:1.25;margin:48px 0 10px}h3{margin:28px 0 8px}p{margin:0 0 14px;max-width:64ch}
+pre{margin:14px 0 18px;padding:15px 18px;background:var(--desk);color:#f0eadd;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 var(--mono)}code{font:.88em var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:14px 0 18px}th,td{text-align:left;padding:10px 16px 10px 0;border-top:1px solid var(--line);vertical-align:top}th{font-weight:500}.wide{overflow-x:auto}
+.takes{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin:12px 0 0}.takes div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:15px}.takes button{font:inherit;text-align:left;padding:8px 12px;min-height:44px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer}.takes button:hover{border-color:var(--key)}.takes button.on{background:var(--key);color:#fff}.takes small{grid-column:1/3;color:var(--soft)}
+.more{line-height:2}ul{margin:0 0 14px;padding-left:20px;max-width:64ch}li{margin-bottom:6px}`;
+const NAV = readFileSync("public/agent-call-optimization.html", "utf8").match(/<header class="wrap">.*<\/header>/)[0];
 const pages = [];
 function page(path, title, description, body) {
   pages.push({ path, title, description });
@@ -59,21 +59,23 @@ function page(path, title, description, body) {
 <link rel="canonical" href="${HOST}${path}">
 <title>${esc(title)}</title>
 <meta name="description" content="${description.replace(/"/g, "&quot;")}">
+<link rel="stylesheet" href="/site.css">
 <style>${CSS}</style>
+${NAV}
 <main>
-<nav><a href="/">Video sounds</a> · <a href="/games/">Game sounds</a> · <a href="/3d-models/">3D models</a> · <a href="${REPO}">GitHub</a></nav>
 ${body}
-<footer>All sounds are CC0: free for commercial videos, no credit needed. No account. <a href="/privacy">Privacy</a> · <a href="https://glama.ai/mcp/connectors/io.github.ChrisWu132/video-sound-effects">On Glama</a></footer>
 </main>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="${REPO}">GitHub</a><a href="https://glama.ai/mcp/connectors/io.github.ChrisWu132/video-sound-effects">Glama</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. All our sounds are CC0: free for commercial videos, no credit needed. No account.</p></div></footer>
 </html>
 `);
 }
 mkdirSync("public/guides", { recursive: true });
 
 const link = (n) => `<a href="/sounds-list#${n.replace(/_/g, "-")}">${ABOUT[n][0]}</a>`;
-const DAY = "2026-12-22", SHOWN = "December 22, 2026";
-const article = (title, description, path) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: title, description, datePublished: DAY, dateModified: DAY, author: { "@type": "Organization", name: "Anvol, Inc." }, mainEntityOfPage: HOST + path })}</script>`;
-const by = `<p class="soft">By Anvol, Inc., who make this library. ${SHOWN}.</p>`;
+const DAY = "2026-12-22", UPDATED = { "remotion-sound-effects": "2026-12-24", "ffmpeg-add-sound-effect-at-time": "2026-12-24" };
+const shown = (day) => new Date(day).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
+const article = (title, description, path, changed) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: title, description, datePublished: DAY, dateModified: changed, author: { "@type": "Organization", name: "Anvol, Inc." }, mainEntityOfPage: HOST + path })}</script>`;
+const by = (changed = DAY) => `<p class="soft">By Anvol, Inc., who make this library. ${changed === DAY ? "" : "Updated "}${shown(changed)}.</p>`;
 const five = Object.keys(styles).filter((s) => s !== "recorded");
 const span = (n) => { const h = five.flatMap((s) => takes(n, s)).map((t) => t.hit); return [Math.min(...h), Math.max(...h)]; };
 const sec = (x) => x.toFixed(2);
@@ -83,7 +85,7 @@ const peaks = `<div class="wide"><table><tr><th>Sound</th><th>Start it this many
 page("/sounds-list", `${count} free sound effects for video, with the peak of each file`, `Play and download ${count} CC0 sound effects for video: whoosh, pop, riser, boom, click, typing, logo and more, in matching styles. Every file lists its length and the moment it is loudest.`,
   `<h1>Free sound effects for video, with the peak of each one</h1>
 <p>${count} MP3 files, ${names.length} kinds of sound. All CC0: use them in commercial videos without credit. Each file lists its length and its peak, the moment inside the file that should meet the cut.</p>
-${by}
+${by()}
 <p class="more">${names.map((n) => `<a href="#${n.replace(/_/g, "-")}">${ABOUT[n][0]}</a>`).join(" · ")}</p>
 <h2>Sounds you have to start early</h2>
 <p>Most sounds hit on their first frame. These land later, so start them before the cut. The range covers all five synthesized styles; the exact number is next to each file below.</p>
@@ -153,15 +155,44 @@ ${pre(`claude mcp add --transport http video-sound-effects ${HOST}/mcp\ncodex mc
 <h2>Check the result yourself</h2>
 <p>An agent places sounds by time. It cannot hear whether they are right. Play the file once and tell it what is too loud or too much.</p>
 <p>Working in a specific tool? See <a href="/guides/remotion-sound-effects">Remotion</a> or <a href="/guides/hyperframes-sound-effects">HyperFrames</a>.</p>`],
-["remotion-sound-effects", "Remotion sound effects that land on the right frame", "Free CC0 sound effects for Remotion, with a component that lines up the peak of a whoosh with your cut, and six shots with sound built in.", `
-<p>Add one component, then say when the sound should be heard. It starts each file early enough for its loudest part to land there.</p>
+["remotion-sound-effects", "Remotion sound effects: which are free for commercial use", "7 of the 32 sounds in @remotion/sfx are CC0. The other 25, ding included, have no free license. The list, what to use instead, and how to land them on the frame.", `
+<p>Remotion has its own sounds in <code>@remotion/sfx</code>. We read the page of every one: 7 of 32 are CC0, free to use in a client video or a paid ad, with no credit. For the other 25, <code>ding</code> included, Remotion says there is no explicit free license.</p>
+<h2>The 7 that are CC0</h2>
+<div class="wide"><table><tr><th>Import</th><th>Made by</th><th>Loudest at</th></tr>
+<tr><td><code>whoosh</code></td><td>1bob, Freesound</td><td>0.08 s</td></tr>
+<tr><td><code>whip</code></td><td>JW_Audio, Freesound</td><td>0.03 s</td></tr>
+<tr><td><code>pageTurn</code></td><td>Kenney</td><td>0.17 s</td></tr>
+<tr><td><code>uiSwitch</code></td><td>Kenney</td><td>0.12 s</td></tr>
+<tr><td><code>mouseClick</code></td><td>Pixeliota, Freesound</td><td>0.22 s</td></tr>
+<tr><td><code>shutterModern</code></td><td>ristooooo1, Freesound</td><td>0.24 s</td></tr>
+<tr><td><code>shutterOld</code></td><td>hmilleo, Freesound</td><td>0.12 s</td></tr></table></div>
+<p>We measured the last column on the files. Start a sound that much before the moment you want it heard.</p>
+<h2>The 25 without a free license</h2>
+<p><code>animeWow</code>, <code>boneCrack</code>, <code>bruh</code>, <code>ding</code>, <code>dramaticBoomer</code>, <code>fah</code>, <code>illuminatiConfirmed</code>, <code>loadingLag</code>, <code>macQuack</code>, <code>minecraftHurt</code>, <code>nellyAhh</code>, <code>ohMyGodVine</code>, <code>omgHellNah</code>, <code>priceIsRightFail</code>, <code>recordScratch</code>, <code>romanceMeme</code>, <code>sanctuaryGuardianWhat</code>, <code>skedaddle</code>, <code>snapchatNotification</code>, <code>spongebobFail</code>, <code>triggered</code>, <code>vineBoom</code>, <code>wilhelmScream</code>, <code>windowsXpError</code>, <code>yippee</code>.</p>
+<p>Remotion's note on each says it is <a href="https://www.remotion.dev/docs/sfx/ding">"probably fine to use given its widespread use"</a> and that it takes no responsibility. That may do for a meme. We would not put one in an ad. The package is MIT, but that covers its code, not these recordings.</p>
+<p>We read the pages on December 24, 2026, at version 4.0.551. This is what they say, not legal advice.</p>
+<h2>What to use instead</h2>
+<p>We make one of the options here, a free CC0 library. The others are worth knowing:</p>
+<div class="wide"><table><tr><th>Source</th><th>Good for</th><th>License</th></tr>
+<tr><td><a href="https://www.remotion.dev/docs/sfx/">@remotion/sfx</a>, the 7 above</td><td>One whoosh, a click, a page turn. Nothing else to install.</td><td>CC0</td></tr>
+<tr><td><a href="https://kenney.nl/assets">Kenney</a></td><td>Interface clicks and impacts, as whole packs</td><td>CC0</td></tr>
+<tr><td><a href="https://freesound.org">Freesound</a></td><td>One exact real-world sound. Needs an account to download.</td><td>Set per file: filter by Creative Commons 0</td></tr>
+<tr><td><a href="/sounds-list">Ours</a></td><td>Ding, price, riser, boom, logo and ${names.length - 5} more that match each other, placed by their peak</td><td>CC0</td></tr></table></div>
+<p>From ours, use <code>ding</code> for ding, <code>notification</code> for a phone alert, <code>fail</code> for an error, <code>scratch</code> for a record scratch, <code>boom</code> for a vine boom and <code>cash</code> when a price appears. They fill the same role. They are not copies.</p>
+<h2>Use a built-in sound</h2>
+${pre(`npx remotion add @remotion/sfx @remotion/media`)}
+${pre(`import { Audio } from "@remotion/media";
+import { whoosh } from "@remotion/sfx";
+
+<Audio src={whoosh} from={58} />`)}
+<p>The cut is on frame 60. The whoosh is loudest 0.08 seconds in, about 2 frames at 30 fps, so it starts on 58.</p>
+<h2>Use ours, without the arithmetic</h2>
 ${pre(`npx shadcn@latest add ${HOST}/r/sfx.json`)}
 ${pre(`import { Sfx } from "./components/video-sound/sfx";
 
-<Sfx name="whoosh" at={2} style="warm" />`)}
-<p><code>at</code> is in seconds and counts from the parent <code>&lt;Sequence&gt;</code>.</p>
-<h2>Why a whoosh sounds late</h2>
-<p>Because its loudest part is in the middle. In the ten whooshes we made it comes ${sec(span("whoosh")[0])} to ${sec(span("whoosh")[1])} seconds in, which is up to ${Math.round(span("whoosh")[1] * 30)} frames late at 30 fps if you start the file on the cut. <code>&lt;Sfx&gt;</code> knows the peak of each file and starts it early by that much.</p>
+<Sfx name="ding" at={2} style="warm" />`)}
+<p><code>at</code> is in seconds and counts from the parent <code>&lt;Sequence&gt;</code>. The component knows the peak of each file and starts it early by that much. Longer sounds need it most: our ten whooshes peak ${sec(span("whoosh")[0])} to ${sec(span("whoosh")[1])} seconds in, up to ${Math.round(span("whoosh")[1] * 30)} frames late if you start them on the cut.</p>
+<p>We rendered both examples with Remotion 4.0.551. The loudest point came out at 2.01 seconds for the built-in whoosh and 2.03 for our ding. The target was 2.</p>
 <h2>One style for the whole video</h2>
 ${pre(`<SoundStyleContext.Provider value="warm">
   <MyVideo />
@@ -169,7 +200,7 @@ ${pre(`<SoundStyleContext.Provider value="warm">
 <p>Change <code>warm</code> to <code>clean</code>, <code>cinematic</code>, <code>playful</code> or <code>retro</code> and every sound changes with it.</p>
 <h2>Shots with the sound already in them</h2>
 ${pre(`npx shadcn@latest add ${HOST}/r/shots.json`)}
-<p>Typed title, pop list, button press, count up, logo sting and a slide between shots. <a href="/launch.mp4">Watch them in a 12-second video</a>. Remotion has <a href="https://www.remotion.dev/license">its own license</a> for larger companies.</p>`],
+<p>Typed title, pop list, button press, count up, logo sting and a slide between shots. <a href="/launch.mp4">Watch them in a 12-second video</a>. Remotion itself has <a href="https://www.remotion.dev/license">its own license</a> for larger companies.</p>`],
 ["hyperframes-sound-effects", "HyperFrames sound effects: free files and the exact timing", "How to add a whoosh, pop or logo sound to a HyperFrames video, with the data-start value that makes it land on the cut.", `
 <p>Copy the sounds you need into the project. The command prints how long each file is and where its peak sits:</p>
 ${pre("npx video-sound-effects add whoosh pop --style warm --out sfx")}
@@ -180,18 +211,27 @@ ${pre(`<audio src="sfx/warm-whoosh-1.mp3" data-start="3.66" data-duration="0.76"
 <p>Give sounds that play at the same time different <code>data-track-index</code> values.</p>
 <h2>Let your agent do the sums</h2>
 ${pre("npx skills add ChrisWu132/video-sound-effects")}`],
-["ffmpeg-add-sound-effect-at-time", "ffmpeg: add a sound effect at a specific time", "Copy-paste ffmpeg commands to place one or several sound effects at exact times in a video, with or without existing audio, without re-encoding the picture.", `
-<p>Use the <code>adelay</code> filter, which takes milliseconds. This puts a sound at 3.66 seconds in a video that has no audio:</p>
+["ffmpeg-add-sound-effect-at-time", "ffmpeg: add audio to a video at a specific time", "Tested ffmpeg commands to start a sound, music or voice at an exact second of a video, with or without existing audio. Plus why -itsoffset with amix fails.", `
+<p>Use the <code>adelay</code> filter. It takes milliseconds, so this starts a sound 3.66 seconds into a video that has no audio. The picture is copied, not re-encoded:</p>
 ${pre(`ffmpeg -i video.mp4 -i whoosh.mp3 -filter_complex "[1:a]adelay=3660:all=1[a]" -map 0:v -map "[a]" -c:v copy out.mp4`)}
 <h2>If the video already has audio</h2>
-<p>Mix the two. <code>normalize=0</code> matters: without it, ffmpeg turns the original audio down.</p>
+<p>Mix the two. <code>normalize=0</code> matters: in our test, leaving it out turned the original audio down by 6 dB.</p>
 ${pre(`ffmpeg -i video.mp4 -i whoosh.mp3 -filter_complex "[1:a]adelay=3660:all=1,volume=0.4[s];[0:a][s]amix=inputs=2:duration=first:normalize=0[a]" -map 0:v -map "[a]" -c:v copy out.mp4`)}
+<h2>Music or a voice-over that starts later</h2>
+<p>This starts the track at 2 seconds and stops it when the video ends. Without <code>-shortest</code>, our 6-second video came out with 22 seconds of audio.</p>
+${pre(`ffmpeg -i video.mp4 -i music.mp3 -filter_complex "[1:a]adelay=2000:all=1[a]" -map 0:v -map "[a]" -c:v copy -shortest out.mp4`)}
+<p>To use only part of the track, cut it before <code>-i</code>. This takes 2 seconds, from 0:10, and plays them at 3 seconds:</p>
+${pre(`ffmpeg -i video.mp4 -ss 10 -t 2 -i music.mp3 -filter_complex "[1:a]adelay=3000:all=1[a]" -map 0:v -map "[a]" -c:v copy out.mp4`)}
 <h2>Several sounds</h2>
 <p>Delay each one, then mix them:</p>
 ${pre(`ffmpeg -i video.mp4 -i whoosh.mp3 -i pop.mp3 -filter_complex "[1:a]adelay=1660:all=1[a1];[2:a]adelay=3200:all=1[a2];[a1][a2]amix=inputs=2:normalize=0[a]" -map 0:v -map "[a]" -c:v copy out.mp4`)}
+<h2>Why not -itsoffset</h2>
+<p>Many answers suggest <code>-itsoffset 3.66</code> before the second input. We tried it both ways:</p>
+<ul><li>Mixed with <code>amix</code>, the offset was ignored. The sound played at the very start of the video.</li><li>Mapped on its own, it worked, but the audio track itself then begins at 3.64 seconds instead of 0. <a href="https://ffmpeg.org/pipermail/ffmpeg-user/2014-January/019643.html">One user reported</a> that Android played such a file from the beginning.</li></ul>
+<p><code>adelay</code> writes real silence before the sound, so neither can happen.</p>
 <h2>Why it still sounds late</h2>
 <p>Because the loudest part of many sounds is not at the start. In the ten whooshes we made it comes ${sec(span("whoosh")[0])} to ${sec(span("whoosh")[1])} seconds in. Start one of those on the cut and it lands up to ${Math.round(span("whoosh")[1] * 30)} frames late at 30 fps. Start it early by its peak instead. That is why the first command says 3660: the whoosh peaks at 0.34 seconds and the cut is at 4.</p>
-<p>We ran all three commands on a six-second test video and measured the output. The loudest point of the first two came out at 4.0 seconds.</p>
+<p>We ran every command here with ffmpeg 9.0.2 on a six-second test video and measured the output. The loudest point of the first two came out at 4.0 seconds.</p>
 <h2>How early to start each sound</h2>
 ${peaks}
 <h2>Or skip the filter graph</h2>
@@ -201,8 +241,8 @@ ${pre("npx video-sound-effects score video.mp4 --cue whoosh@2 --cue pop@3.2")}
 for (const [slug, title, d, body] of G) page(`/guides/${slug}`, title, d, `<h1>${title}</h1>${body.trim()}
 <h2>The sounds</h2>
 <p><a href="/sounds-list">Play and download all ${count}</a>, with the length and peak of each file.</p>
-${by}
-${article(title, d, `/guides/${slug}`)}`);
+${by(UPDATED[slug])}
+${article(title, d, `/guides/${slug}`, UPDATED[slug] || DAY)}`);
 
 // Home page links, so people and crawlers can reach every page.
 const home = readFileSync("public/index.html", "utf8");
@@ -212,7 +252,8 @@ ${G.map(([s, t]) => `<p><a href="/guides/${s}">${t}</a></p>`).join("\n")}
 <p><a href="/sounds-list">All ${count} sounds, with the peak of each file</a></p>
 <!-- /links -->`));
 writeFileSync("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/agent-check", "/agent-call-optimization", "/agent-check-sample", ...pages.map((p) => p.path), "/privacy", "/terms"].map((p) => `<url><loc>${HOST}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
-writeFileSync("public/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${HOST}/sitemap.xml\nSitemap: ${HOST}/games/sitemap.xml\nSitemap: ${HOST}/3d-models/sitemap.xml\n`);
+writeFileSync("public/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${HOST}/sitemap.xml\nSitemap: ${HOST}/games/sitemap.xml\nSitemap: ${HOST}/3d-models/sitemap.xml\nSitemap: ${HOST}/find/sitemap.xml\n`);
+const others = readFileSync("public/llms.txt", "utf8").match(/\n## Other tools[\s\S]*/)[0]; // written by hand in the file itself
 writeFileSync("public/llms.txt", `# Video Sound Effects
 
 > Free CC0 sound effects for videos in five matching styles, and one command that finds the cuts, slides, text popping in, typing and clicks in a video and puts the sounds on them. Runs locally, no model download, no account.
@@ -227,5 +268,5 @@ ${pages.filter((p) => p.path.startsWith("/guides")).map((p) => `- [${p.title}]($
 
 ## Sounds
 - [All ${count} sounds](${HOST}/sounds-list): play, download, length and peak of each file
-`);
+${others}`);
 console.log(`${pages.length} pages`);
