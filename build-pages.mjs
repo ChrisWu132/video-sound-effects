@@ -264,7 +264,7 @@ ${G.map(([s, t]) => `<p><a href="/guides/${s}">${t}</a></p>`).join("\n")}
 <h2>For people who build MCP servers</h2>
 ${MCP.map(([s, t]) => `<p><a href="/guides/${s}">${t}</a></p>`).join("\n")}
 <!-- /links -->`));
-writeFileSync("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/agent-check", "/agent-call-optimization", "/agent-check-sample", ...pages.map((p) => p.path), "/privacy", "/terms"].map((p) => `<url><loc>${HOST}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
+writeFileSync("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/agent-check", "/agent-call-optimization", "/agent-check-sample", "/get-listed", "/get-listed-sample", ...pages.map((p) => p.path), "/privacy", "/terms"].map((p) => `<url><loc>${HOST}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync("public/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${HOST}/sitemap.xml\nSitemap: ${HOST}/games/sitemap.xml\nSitemap: ${HOST}/3d-models/sitemap.xml\nSitemap: ${HOST}/find/sitemap.xml\n`);
 const others = readFileSync("public/llms.txt", "utf8").match(/\n## Other tools[\s\S]*/)[0]; // written by hand in the file itself
 writeFileSync("public/llms.txt", `# Video Sound Effects

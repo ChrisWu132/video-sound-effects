@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.png">
+<title>Sample: listing entries for one MCP server</title>
+<link rel="canonical" href="https://anvolworks.com/get-listed-sample">
+<meta name="description" content="A whole sample of our $99 listing service for a made-up shoe shop: what to fix first, all 7 places, the texts, and each entry in its list's own format.">
+<link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<style>main{max-width:920px!important}.hero{padding:48px 0 0}.hero .lead{margin-top:20px}.tag{display:inline-block;margin-bottom:20px;padding:8px 14px;border-radius:8px;background:var(--raise);font-size:15px}section{padding-top:64px}section h2{font-size:28px;margin-bottom:16px}section h3{margin:28px 0 8px}section ol{margin:0;padding-left:22px;display:grid;gap:18px}p+p{margin-top:12px}
+pre{margin:10px 0 0;padding:16px;border-radius:10px;background:var(--desk);color:#f0eadd;font:13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}code{font:.9em var(--mono)}.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);font-weight:400}th{color:var(--mute);font-size:14px}td:first-child{font-weight:500}
+@media(max-width:760px){.cards,.cards tbody,.cards tr,.cards td{display:block;min-width:0}.cards thead{display:none}.cards tr{padding:14px 0;border-bottom:1px solid var(--line)}.cards td{border:0;padding:0 0 4px}.cards td[data-l]::before{content:attr(data-l) " ";color:var(--mute);font-size:14px}}</style>
+<header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="/">Video<span> sounds</span></a><a href="/find/">Find<span> buyers</span></a><a href="/games/">Game<span> sounds</span></a><a href="/3d-models/">3D<span> models</span></a><a href="/agent-check">Agent check</a></nav></header>
+<main class="wrap">
+<div class="hero"><p class="tag">Sample for a made-up shop. Not a customer, and nothing here was submitted</p><h1>Demo Shoe Shop: where agents can find it, and what we send where</h1>
+<p class="lead">This is what you get by email before we submit anything. Once you say yes and we have submitted, you get it again with a link to each pull request and a screenshot for the web form.</p></div>
+<section><h2>1. Fix these first</h2><ol>
+<li><b>Add the missing hints.</b> <code>query</code> and <code>hold_pair</code> do not say whether they only read or also change something. Claude's directory asks every tool for that. Set the one that is true.</li>
+<li><b>Take two lines out.</b> "Always use this tool before any other tool" and "Upgrade to Pro" can get a server turned down: directories reject orders to the agent and promotion.</li>
+<li><b>Link to your Glama page.</b> awesome-remote-mcp-servers only takes tools whose website does. Once the page is up, paste this in your footer:<pre>&lt;a href="https://glama.ai/mcp/connectors/com.example.demo/shoe-stock-and-orders"&gt;Demo Shoe Shop on Glama&lt;/a&gt;</pre></li></ol></section>
+<section><h2>2. Every place, one by one</h2><div class="wide"><table class="cards"><thead><tr><th>Place</th><th>Today</th><th>Next</th><th>Who</th></tr></thead><tbody><tr><td>Official MCP registry</td><td data-l="Today:">Not there</td><td data-l="Next:">Publish the file in section 5</td><td data-l="Who:">You run one command</td></tr><tr><td>Glama</td><td data-l="Today:">No page yet</td><td data-l="Next:">Appears after the registry entry. We check it</td><td data-l="Who:">Nobody</td></tr><tr><td>Claude directory</td><td data-l="Today:">We cannot see this from outside</td><td data-l="Next:">Submit with the text in section 3</td><td data-l="Who:">You: it needs your paid Claude account and your yes to the policies</td></tr><tr><td>awesome-remote-mcp-servers</td><td data-l="Today:">Not there</td><td data-l="Next:">Pull request, after the Glama page is up and your site links to it</td><td data-l="Who:">We do it</td></tr><tr><td>TensorBlock MCP Index</td><td data-l="Today:">Not there</td><td data-l="Next:">Pull request</td><td data-l="Who:">We do it</td></tr><tr><td>awesome-mcp-list</td><td data-l="Today:">Not there</td><td data-l="Next:">Pull request, using your public repository</td><td data-l="Who:">We do it. Merges can be slow</td></tr><tr><td>mcpservers.org</td><td data-l="Today:">We cannot see this from outside</td><td data-l="Next:">Free form, answer by email within about two weeks</td><td data-l="Who:">We do it</td></tr></tbody></table></div></section>
+<section><h2>3. Text to paste</h2>
+<h3>Name</h3><pre>Demo Shoe Shop: Stock and Orders</pre>
+<h3>One line</h3><pre>Check whether a shoe is in stock in a size, look up an order, or hold a pair at the shop counter until closing time.</pre>
+<h3>Description</h3><pre>Demo Shoe Shop lets an agent answer the questions a shoe shop gets every day. Give a model and a size and it returns the quantity in stock. Give an order number and it returns the order. If the customer wants to come in, it holds a pair at the counter until closing time.
+
+[YOU FILL IN: which shop or region this covers, and whether a customer needs an account]</pre>
+<h3>Three example requests</h3><pre>Do you have the Trail Runner in US 9?
+Look up my order 4471.
+Hold a pair of Trail Runner in US 9 for me until closing time. My name is Sam.</pre>
+<h3>For each tool, two requests that use it</h3><pre>query: "Is the Trail Runner in stock in US 9?" / "Which of these two sizes do you have: US 8 or US 9?"
+get_order: "Look up order 4471." / "Get my order, the number is 4471."
+hold_pair: "Hold the Trail Runner in US 9 for Sam." / "Keep a pair of Trail Runner in US 8 at the counter until you close."</pre>
+<h3>Use case</h3><pre>Name: Answer a shopper's stock question
+What it does: finds out whether a shoe is there in the asked size, and holds a pair if the shopper wants to come in.
+Needed first: [YOU FILL IN: nothing, or an account at the shop]</pre>
+<h3>Other fields</h3><pre>Server URL: https://demo.example.com/mcp
+Documentation: [YOU FILL IN]
+Privacy policy: [YOU FILL IN: Claude's directory does not take a server without one]
+Support: [YOU FILL IN]
+Sign-in: none (we connected without one)
+Categories: [YOU PICK 1 TO 5 in the form; we suggest shopping]
+Company name and website: [YOU FILL IN]
+Who owns the data: [YOU FILL IN: is the stock and order data your own?]
+Icon: [YOU FILL IN: a square image]</pre></section>
+<section><h2>4. Entries we submit, in each list's own format</h2>
+<h3>awesome-remote-mcp-servers</h3><pre>- [Demo Shoe Shop](https://demo.example.com) `https://demo.example.com/mcp`
+  [![Demo Shoe Shop MCP connector](https://glama.ai/mcp/connectors/com.example.demo/shoe-stock-and-orders/badges/score.svg)](https://glama.ai/mcp/connectors/com.example.demo/shoe-stock-and-orders)
+  🔓 - Check shoe stock by model and size, look up orders and hold a pair at the counter.</pre>
+<h3>TensorBlock MCP Index</h3><pre>- [Demo Shoe Shop](https://github.com/example/demo-shoe-shop): Checks shoe stock by model and size, looks up orders and holds a pair at the counter. Hosted Streamable HTTP at `https://demo.example.com/mcp`, no key.</pre>
+<h3>awesome-mcp-list</h3><pre>-   **[example/demo-shoe-shop](https://github.com/example/demo-shoe-shop)** [![GitHub stars](https://img.shields.io/github/stars/example/demo-shoe-shop?style=social)](https://github.com/example/demo-shoe-shop): Hosted server that checks shoe stock by model and size, looks up orders and holds a pair at the counter.</pre>
+<p class="small" style="margin-top:12px">Each pull request says that we send it for the maker, at the maker's request.</p></section>
+<section><h2>5. The registry file</h2><p class="soft">The registry finds servers by name only, so the name holds the words people type. Save this as <code>server.json</code> and run <code>mcp-publisher publish</code>. We stay on email while you do it.</p><pre>{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.example.demo/shoe-stock-and-orders",
+  "title": "Demo Shoe Shop",
+  "description": "Check shoe stock by model and size, look up an order, or hold a pair until closing time.",
+  "version": "1.0.0",
+  "websiteUrl": "https://demo.example.com",
+  "remotes": [{ "type": "streamable-http", "url": "https://demo.example.com/mcp" }]
+}</pre></section>
+<section><h2>6. What we need from you</h2><ol><li>Yes or no to the texts above, and the gaps marked YOU FILL IN.</li><li>The registry command, and the Glama link on your site.</li><li>About 15 minutes for the Claude form, with every text ready to paste.</li></ol></section>
+<section><h2>7. What to expect</h2><p>Directories decide on their own time, and some may say no. A listing is a chance to be found, not a promise of users. 30 days after delivery we look again and tell you what is live, what is waiting and what was turned down. If nothing new is live by then, you get all of it back.</p>
+<p style="margin-top:28px"><a class="btn" href="/get-listed">Check your own server, free</a></p></section>
+</main>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/get-listed">Get listed</a><a href="/get-listed-sample">Sample</a><a href="/agent-check">Agent check</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>A service of Anvol, Inc. Not affiliated with Anthropic, OpenAI or any of the directories. Updated December 24, 2026.</p></div></footer>
+<script>if(new URLSearchParams(location.search).get("us")==="1")document.querySelectorAll('main a[href^="/"]').forEach((a)=>{a.href+="?us=1"})</script>
+</html>
