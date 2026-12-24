@@ -22,6 +22,15 @@ test("video: only checked values reach the shell command", async () => {
   for (const c of [{ sound: "pop", at: "1;ls" }, { sound: "pop", at: -1 }, { sound: "pop", at: 1, volume: 9 }]) assert.ok((await call(video, "add_sounds_to_video", { cues: [c], video_has_audio: true })).isError);
   assert.ok((await call(video, "add_sounds_to_video", { cues: [{ sound: "pop", at: 1 }] })).isError);
 });
+test("video: our own tests get marked links, everyone else the plain ones", async () => {
+  const ask = async (us, name, args) => (await video.default.handle({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }, "https://x.test", us)).result.structuredContent;
+  const one = { sounds: ["pop"] }, two = { cues: [{ sound: "pop", at: 1 }, { sound: "whoosh", at: 2 }], video_has_audio: true };
+  for (const s of (await ask(true, "get_video_sounds", one)).sounds) for (const u of [s, ...(s.other_takes || [])]) assert.match(u.url, /\.mp3\?us=1$/);
+  const a = await ask(false, "add_sounds_to_video", two), b = await ask(true, "add_sounds_to_video", two);
+  assert.equal(b.download.match(/ 'https:\S+\.mp3\?us=1'/g).length, 2); // quoted: zsh reads a bare ? as a pattern
+  assert.equal(b.download.replace(/'(\S+)\?us=1'/g, "$1"), a.download);
+  assert.ok(!JSON.stringify([a, await ask(false, "get_video_sounds", one)]).includes("us=1"));
+});
 test("library: every sound exists in every style", () => {
   for (const s of Object.keys(styles)) for (const n of names) for (const t of takes(n, s)) assert.ok(existsSync(new URL(`../public/sounds/${t.file}`, import.meta.url)), `${s} ${n}`);
 });

@@ -26,9 +26,12 @@ export function strings(v, name, max, len = 80) {
   return v;
 }
 
+// Our own tests (?us=1): the links in the answer carry the mark too, so files fetched from them are not counted as strangers.
+const marked = (out) => JSON.parse(JSON.stringify(out).replace(/(curl -fsSo \S+ )(\S+?\.mp3)/g, "$1'$2?us=1'").replace(/(\/sounds\/[^"\s]+\.mp3)"/g, '$1?us=1"'));
+
 // tools: [{ name, title, description, inputSchema, annotations, run(args, origin) }]
 export const server = ({ info, instructions, tools }) => ({
-  async handle(msg, origin) {
+  async handle(msg, origin, us) {
     const { id, method, params = {} } = msg;
     if (id === undefined) return null;
     const ok = (result) => ({ jsonrpc: "2.0", id, result });
@@ -39,7 +42,8 @@ export const server = ({ info, instructions, tools }) => ({
     const tool = tools.find((t) => t.name === params.name);
     if (!tool) return { jsonrpc: "2.0", id, error: { code: -32602, message: `Unknown tool: ${params.name}` } };
     try {
-      const out = await tool.run(params.arguments || {}, origin);
+      let out = await tool.run(params.arguments || {}, origin);
+      if (us) out = marked(out);
       return ok({ content: [{ type: "text", text: JSON.stringify(out) }], structuredContent: out });
     } catch (e) {
       if (!(e instanceof BadInput)) console.error(e.stack || String(e));
@@ -58,7 +62,7 @@ export const server = ({ info, instructions, tools }) => ({
     if (req.method !== "POST") return new Response("Use POST (MCP streamable HTTP).", { status: 405, headers: { ...CORS, allow: "POST, OPTIONS" } });
     const msg = await req.json().catch(() => null);
     if (!msg || typeof msg !== "object" || Array.isArray(msg)) return Response.json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Send one JSON-RPC message." } }, { status: 400, headers: CORS });
-    const res = await this.handle(msg, origin);
+    const res = await this.handle(msg, origin, url.searchParams.has("us"));
     count(env, ctx, req, info.name, msg, res);
     return res ? Response.json(res, { headers: CORS }) : new Response(null, { status: 202, headers: CORS });
   },
