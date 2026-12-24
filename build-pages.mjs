@@ -211,7 +211,7 @@ writeFileSync("public/index.html", home.replace(/<!-- compare -->[\s\S]*?<!-- \/
 ${G.map(([s, t]) => `<p><a href="/guides/${s}">${t}</a></p>`).join("\n")}
 <p><a href="/sounds-list">All ${count} sounds, with the peak of each file</a></p>
 <!-- /links -->`));
-writeFileSync("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/agent-check", "/agent-call-optimization", "/agent-check-sample", ...pages.map((p) => p.path)].map((p) => `<url><loc>${HOST}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
+writeFileSync("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/agent-check", "/agent-call-optimization", "/agent-check-sample", ...pages.map((p) => p.path), "/privacy", "/terms"].map((p) => `<url><loc>${HOST}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync("public/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${HOST}/sitemap.xml\nSitemap: ${HOST}/games/sitemap.xml\nSitemap: ${HOST}/3d-models/sitemap.xml\n`);
 writeFileSync("public/llms.txt", `# Video Sound Effects
 

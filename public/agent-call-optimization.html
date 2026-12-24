@@ -32,7 +32,7 @@ code{font:.88em var(--mono);overflow-wrap:anywhere}
 <li><b>Called</b><span>Returned a matching set of sounds</span><i>Passed</i></li>
 <li><b>Worked</b><span>The chat blocks audio from other sites</span><i class="lost">Silent</i></li>
 </ol>
-<p class="small">Our server logs showed only successful calls. We fixed it the same day by putting the sounds inside the game file.</p></div>
+<p class="small">Our server logs showed only successful calls. We fixed it the same day. By December 24, 21 Claude accounts had used the tool, with free directory listings and no ads or posts.</p></div>
 </div>
 
 <section><div class="two"><h2>Four gates, and how to test each</h2><div class="stack">
@@ -52,7 +52,7 @@ code{font:.88em var(--mono);overflow-wrap:anywhere}
 <li>Fix: accept the whole job in one call, give an example for every field, and list what you do not have instead of guessing</li></ul>
 <h3>4. Worked: did the user get something that runs?</h3>
 <p>This is the gate that server logs miss, and the one we missed. A successful response is not a finished job.</p>
-<ul><li>Test: run <code>npx get-mcp-found result</code> on one of your tools. It calls the tool, opens the files it returns and tells you which app would block them. On our own servers it found two more tools with the same fault</li>
+<ul><li>Test: <a href="/agent-check">test one of your tools in the full report</a>, or run <code>npx get-mcp-found result</code>. It calls the tool, opens the files it returns and tells you which app would block them. On our own servers it found two more tools with the same fault</li>
 <li>Then do a full job in every app your users use, then open the result yourself. Claude chats, Claude Code and Codex have different limits</li>
 <li>Fix: return what the app allows. On December 22, 2026, pages made in Claude chats could not load audio or models from other sites, but could load scripts from cdnjs, unpkg and npm files on jsDelivr</li></ul>
 </div></div></section>
@@ -65,7 +65,8 @@ code{font:.88em var(--mono);overflow-wrap:anywhere}
 </table></div></div></section>
 
 <section><div class="two"><h2>Do it yourself, free</h2><div class="stack">
-<p><code>get-mcp-found</code> is our open source test program for MCP server optimization. The first command checks your server against the published rules of the Claude and ChatGPT directories. The second shows who already holds a word in the official registry. The third calls one of your tools and checks that the result can be used in Claude chats, Claude Code and Codex. The fourth gives real jobs to Claude Code and Codex, on your own allowance.</p>
+<p>The quickest start is the <a href="/agent-check">online check</a>: enter the address of your MCP server and see at which gate you lose agents. The first look is free. An agent can run the same check through its own MCP server, <code>https://anvolworks.com/agent-check/mcp</code>.</p>
+<p><code>get-mcp-found</code> is our open source test program for MCP server optimization. The first command checks your server against the published rules of the Claude and ChatGPT directories. The second shows who already holds a word in the official registry. The third calls one of your tools and compares the result with the limits we measured in Claude chats, Claude Code and Codex. The fourth gives real jobs to Claude Code and Codex, on your own allowance.</p>
 <div class="code"><pre>npx get-mcp-found check https://example.com/mcp
 npx get-mcp-found shelf furniture
 npx get-mcp-found result https://example.com/mcp my_tool '{"query":"sofa"}'
@@ -77,7 +78,7 @@ npx get-mcp-found trial trial.json --without</pre></div>
 <h3>Is agent call optimization the same as AEO?</h3><p class='soft'>No. Answer engine optimization works on being named in an AI answer. Agent call optimization works on being called by an agent in the middle of a job, and on that call ending in something the user can use.</p><h3>Is it the same as agentic commerce optimization?</h3><p class='soft'>No. That is also shortened to ACO, and it is about shopping agents finding and buying products. This page is about tools, MCP servers, connectors and APIs.</p><h3>Can I pay to be picked?</h3><p class='soft'>We found no such option for tools in Claude or Codex. What you control is where you are listed, what your name and descriptions say, and whether the result works.</p><h3>Does an llms.txt file help?</h3><p class='soft'>It did little in our tests. Agents opened one in 1 of 56 recorded runs. Fix your tool names, descriptions and results first.</p>
 <p class="small">The numbers here come from small tests of our own tools in December 2026, from one run to a few dozen. Agents change often, so test your own case.</p>
 </div></div></section>
-<div class="last"><div><h2>Or have us test gates 1 and 2</h2><p>18 real runs on Claude Code and Codex, a report on whether they find and pick you, the new text, then 18 more runs. <a href="/agent-check-sample">Read a full sample report</a></p></div><div><a class="btn" href="/agent-check">See the $199 agent check</a></div></div>
+<div class="last"><div><h2>Check your own server now</h2><p>The first look is free. The full report with new text for your tools is $29, 18 real agent runs are $199, and we fix the server for $499. <a href="/agent-check-sample">Read a full sample report</a></p></div><div><a class="btn" href="/agent-check">Check my MCP server</a></div></div>
 </main>
-<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/agent-check">Agent check</a><a href="/sounds-list">All sounds</a><a href="https://github.com/ChrisWu132">GitHub</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Written by Anvol, Inc., who make the tools in the examples and sell the paid check. Not affiliated with Anthropic or OpenAI. Published December 22, 2026.</p></div></footer>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/agent-check">Agent check</a><a href="/sounds-list">All sounds</a><a href="https://github.com/ChrisWu132">GitHub</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Written by Anvol, Inc., who make the tools in the examples and sell the paid check. Not affiliated with Anthropic or OpenAI. Published December 22, 2026. Updated December 24, 2026.</p></div></footer>
 </html>
