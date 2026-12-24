@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.png">
+<link rel="canonical" href="https://anvolworks.com/guides/claude-not-calling-mcp-tool">
+<title>Claude not using your MCP server? Find the step that fails</title>
+<meta name="description" content="Connected, but Claude never calls your MCP tool? Five checks in order, with commands, and what 32 real Claude Code and Codex runs showed about descriptions.">
+<link rel="stylesheet" href="/site.css">
+<style>main{max-width:792px;margin:0 auto;padding:12px 16px 0}h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:28px 0 20px}
+h2{font-size:25px;line-height:1.25;margin:48px 0 10px}h3{margin:28px 0 8px}p{margin:0 0 14px;max-width:64ch}
+pre{margin:14px 0 18px;padding:15px 18px;background:var(--desk);color:#f0eadd;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 var(--mono)}code{font:.88em var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:14px 0 18px}th,td{text-align:left;padding:10px 16px 10px 0;border-top:1px solid var(--line);vertical-align:top}th{font-weight:500}.wide{overflow-x:auto}
+.takes{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin:12px 0 0}.takes div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:15px}.takes button{font:inherit;text-align:left;padding:8px 12px;min-height:44px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer}.takes button:hover{border-color:var(--key)}.takes button.on{background:var(--key);color:#fff}.takes small{grid-column:1/3;color:var(--soft)}
+.more{line-height:2}ul{margin:0 0 14px;padding-left:20px;max-width:64ch}li{margin-bottom:6px}.ask{margin:56px 0 28px;padding:24px;background:var(--card);border-radius:16px;box-shadow:0 0 0 1px var(--line)}.ask label{display:block;font-weight:500;font-size:20px;margin-bottom:12px}.ask div{display:flex;gap:10px}.ask input{flex:1;min-width:0;min-height:48px;padding:0 14px;border:0;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(37,34,28,.28);background:var(--bg);color:var(--ink);font:15px/1.4 var(--mono)}.ask p{margin:12px 0 0}@media(max-width:600px){.ask div{flex-direction:column}.ask input{flex:none}}</style>
+<header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="/">Video<span> sounds</span></a><a href="/find/">Find<span> buyers</span></a><a href="/games/">Game<span> sounds</span></a><a href="/3d-models/">3D<span> models</span></a><a href="/agent-check">Agent check</a></nav></header>
+<main>
+<h1>Claude not using your MCP server? Find the step that fails</h1><p>First find out whether Claude can see the tool. If it cannot, the setup is broken. If it can and still does not call it, Claude often believes it can do the job without you. The fix is different, so check in this order.</p>
+<div class="wide"><table><tr><th>Step</th><th>How to check</th><th>If it fails</th></tr>
+<tr><td>1. Connected</td><td><code>claude mcp list</code></td><td>The line says what is wrong: failed, needs authentication, or pending approval. A server from a project's <code>.mcp.json</code> waits until you run <code>claude</code> in that folder and approve it</td></tr>
+<tr><td>2. Listed</td><td><code>/mcp</code> in Claude Code, or <a href="/guides/test-mcp-server">curl with <code>tools/list</code></a></td><td>The server connects but offers no tools. Fix the server</td></tr>
+<tr><td>3. Found</td><td>Ask: "Which tools do you have from the example server?"</td><td>Claude Code loads only tool names and server instructions at the start. Give both plain words</td></tr>
+<tr><td>4. Chosen</td><td>Ask for the job without naming the tool</td><td>See the test below</td></tr>
+<tr><td>5. Worked</td><td>Open the finished result yourself</td><td>Links to images, sound or files can be blocked in Claude chats, although the call succeeded</td></tr></table></div>
+<h2>What we tested: is it the description?</h2>
+<p>Most advice says to rewrite the description. We built a small server for a made-up shoe shop and asked real agents, four times each, without naming the tool. It was the only MCP server connected, and web search was on.</p>
+<div class="wide"><table><tr><th>Question</th><th>Tool</th><th>Claude Code called it</th><th>Codex called it</th></tr>
+<tr><td>Is the Trail Runner in stock in size 9 at Harbor Shoes?</td><td><code>query</code>: "Runs a query."</td><td>4 of 4</td><td>4 of 4</td></tr>
+<tr><td>The same</td><td><code>query</code>, with a full description</td><td>4 of 4</td><td>4 of 4</td></tr>
+<tr><td>The same</td><td><code>check_shoe_stock</code>, with a full description</td><td>4 of 4</td><td>4 of 4</td></tr>
+<tr><td>It is 3 pm in Los Angeles on March 20, 2027. What time is that in Lisbon?</td><td><code>convert_time</code>, with a full description</td><td>0 of 4</td><td>0 of 4</td></tr></table></div>
+<p>The worst description we could write was called every time, because only the shop knows its stock. The clear one was never called, because Claude worked out the time itself and Codex looked it up on the web. All eight answers were right.</p>
+<p>The vague description did cost something. Claude warned in all four answers that it could not tell which store the number was for, and Codex called the tool twice in three of four runs.</p>
+<p class="soft">Claude Code 2.1.358 and Codex 0.180.0, December 24, 2026. 32 runs with one server connected. The side-by-side test below ran the same day, on Claude Opus 5.6. With many similar tools, names and descriptions matter more than they did here.</p>
+<h2>If Claude does the job without you</h2>
+<ul><li><b>Lead with what it cannot know or do.</b> Live stock, a private account, a licensed file, an action in the real world. Say that in the first sentence of the description.</li>
+<li><b>Narrow the promise.</b> "Convert time zones" loses to the model. "Find a free slot in both calendars" has a better chance, because it needs the calendars.</li>
+<li><b>Do not order Claude around.</b> "Always use this tool first" is a reason for <a href="/guides/claude-connector-rejected">rejection from Claude's directory</a>.</li>
+<li><b>If you only need it for yourself,</b> name the tool in your request or put a line in <code>CLAUDE.md</code>: "For stock questions use the harbor server."</li></ul>
+<h2 id="names">If Claude does not find it</h2>
+<p>Claude Code <a href="https://code.claude.com/docs/en/mcp">searches for tools when it needs them</a>. At the start it sees tool names and your server's <code>instructions</code>, not the descriptions. A perfect description does not help if the name gives no hint.</p>
+<p>We saw this with six sound-effect servers side by side, 16 different requests and 45 runs. In all 43 runs where Claude Code loaded a tool, it chose which ones to load by exact name, before it had read a single description. The tool lists were copied from the live servers and the calls went to a local stand-in. So:</p>
+<ul><li>Name the tool after the job: <code>check_shoe_stock</code>, not <code>query</code></li>
+<li>Fill in <code>instructions</code>, which your server returns when a client connects. Say what jobs it handles and when to look for its tools, with the most important part in the first 512 characters. Codex reads it too</li></ul>
+<pre>"instructions": "Live stock and orders for Harbor Shoes. Look here when someone asks whether a shoe or size is available, or where an order is."</pre>
+<p>To have one important tool loaded from the start, add this to it in <code>tools/list</code>:</p>
+<pre>"_meta": { "anthropic/alwaysLoad": true }</pre>
+<h2>Test it the way a user would</h2>
+<p>This gives Claude Code one job, with only your server connected, and prints the MCP tools it called. No line means that we saw no call: first make sure that the server connects, then read the full answer without the <code>grep</code> part. Each run uses your own Claude allowance.</p>
+<pre>echo '{"mcpServers":{"mine":{"type":"http","url":"https://example.com/mcp"}}}' > mcp.json
+
+claude -p "Write the job here, without naming the tool" \
+  --setting-sources "" --strict-mcp-config --mcp-config mcp.json \
+  --allowedTools "mcp__mine" --output-format stream-json --verbose \
+  &lt; /dev/null | grep -o '"name":"mcp__[^"]*"'</pre>
+<p>Run it at least three times. One run is a lead, not proof.</p>
+<h2>It works in Claude Code but not in a Claude chat</h2>
+<p>Then the fault may not be yours. There is <a href="https://github.com/anthropics/claude-ai-mcp/issues/476">an open report</a> of connectors that finish signing in while their tools never reach the model on claude.ai. Compare your server log: if <code>tools/list</code> arrives and <code>tools/call</code> never does, add your case there.</p>
+<form class="ask" onsubmit="event.preventDefault();location.href='/agent-check'+(new URLSearchParams(location.search).get('us')==='1'?'?us=1':'')+'#check='+encodeURIComponent(this.url.value.trim())"><label for="url">Check your server now</label><div><input id="url" type="url" required maxlength="500" placeholder="https://example.com/mcp" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Check it</button></div><p class="small">Free first look: how many problems, where, and the most urgent one with its fix. No sign-up. For remote servers. Leave out addresses with a key in them. The <a href="/agent-check#plans">full report</a> with every fix and new text for your tools is $29.</p></form>
+<h2>More for MCP servers</h2>
+<ul><li><a href="/guides/mcp-tool-description">MCP tool description: length limit, examples, best practices</a></li><li><a href="/guides/claude-connector-rejected">Claude connector directory submission: why it gets rejected</a></li><li><a href="/guides/codex-mcp-not-working">Codex MCP not working: tools not showing or calls cancelled</a></li><li><a href="/guides/test-mcp-server">How to test an MCP server: curl, online, and with real agents</a></li><li><a href="/agent-call-optimization">Agent call optimization: the four places where a tool call is lost</a></li></ul>
+<p class="soft">By Anvol, Inc. We make four small MCP servers and sell the check above. December 24, 2026.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude not using your MCP server? Find the step that fails","description":"Connected, but Claude never calls your MCP tool? Five checks in order, with commands, and what 32 real Claude Code and Codex runs showed about descriptions.","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Anvol, Inc."},"mainEntityOfPage":"https://anvolworks.com/guides/claude-not-calling-mcp-tool"}</script>
+</main>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/agent-check">Agent check</a><a href="/agent-check-sample">Sample</a><a href="https://github.com/ChrisWu132/get-mcp-found">GitHub</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. Not affiliated with Anthropic or OpenAI.</p></div></footer>
+</html>

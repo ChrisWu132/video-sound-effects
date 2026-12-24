@@ -17,6 +17,13 @@ Every file with its length and peak: https://anvolworks.com/library.json (files 
 ## Sounds
 - [All 273 sounds](https://anvolworks.com/sounds-list): play, download, length and peak of each file
 
+## For people who build MCP servers
+- [Claude not using your MCP server? Find the step that fails](https://anvolworks.com/guides/claude-not-calling-mcp-tool): Connected, but Claude never calls your MCP tool? Five checks in order, with commands, and what 32 real Claude Code and Codex runs showed about descriptions.
+- [MCP tool description: length limit, examples, best practices](https://anvolworks.com/guides/mcp-tool-description): How long an MCP tool description can be in Claude Code and Codex, tested. A pattern that works, three before and after examples, and what directories reject.
+- [Claude connector directory submission: why it gets rejected](https://anvolworks.com/guides/claude-connector-rejected): The reasons Anthropic gives for rejecting a connector, a check for each, what every portal status means, and what to do when a submission is stuck in review.
+- [Codex MCP not working: tools not showing or calls cancelled](https://anvolworks.com/guides/codex-mcp-not-working): Why Codex does not show or call your MCP tools: the cancelled call in codex exec, a silent typo, slow servers and sign-in. What we reproduced, with the fix for each.
+- [How to test an MCP server: curl, online, and with real agents](https://anvolworks.com/guides/test-mcp-server): Test a remote MCP server with three curl commands, what a 400, 401, 405 or 406 means, free online testers, and how to see whether an agent uses your tool.
+
 ## Other tools on this site, all free to use from an agent, no key
 - [Find Buyers](https://anvolworks.com/find/): finds people asking for a product like yours or leaving a rival, on Hacker News, Bluesky and Lemmy. MCP: https://anvolworks.com/find/mcp
 - [Game Sound Effects](https://anvolworks.com/games/): one matching set of CC0 sounds for a game. MCP: https://anvolworks.com/games/mcp

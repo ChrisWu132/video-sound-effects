@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.png">
+<link rel="canonical" href="https://anvolworks.com/guides/claude-connector-rejected">
+<title>Claude connector directory submission: why it gets rejected</title>
+<meta name="description" content="The reasons Anthropic gives for rejecting a connector, a check for each, what every portal status means, and what to do when a submission is stuck in review.">
+<link rel="stylesheet" href="/site.css">
+<style>main{max-width:792px;margin:0 auto;padding:12px 16px 0}h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:28px 0 20px}
+h2{font-size:25px;line-height:1.25;margin:48px 0 10px}h3{margin:28px 0 8px}p{margin:0 0 14px;max-width:64ch}
+pre{margin:14px 0 18px;padding:15px 18px;background:var(--desk);color:#f0eadd;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 var(--mono)}code{font:.88em var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:14px 0 18px}th,td{text-align:left;padding:10px 16px 10px 0;border-top:1px solid var(--line);vertical-align:top}th{font-weight:500}.wide{overflow-x:auto}
+.takes{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin:12px 0 0}.takes div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:15px}.takes button{font:inherit;text-align:left;padding:8px 12px;min-height:44px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer}.takes button:hover{border-color:var(--key)}.takes button.on{background:var(--key);color:#fff}.takes small{grid-column:1/3;color:var(--soft)}
+.more{line-height:2}ul{margin:0 0 14px;padding-left:20px;max-width:64ch}li{margin-bottom:6px}.ask{margin:56px 0 28px;padding:24px;background:var(--card);border-radius:16px;box-shadow:0 0 0 1px var(--line)}.ask label{display:block;font-weight:500;font-size:20px;margin-bottom:12px}.ask div{display:flex;gap:10px}.ask input{flex:1;min-width:0;min-height:48px;padding:0 14px;border:0;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(37,34,28,.28);background:var(--bg);color:var(--ink);font:15px/1.4 var(--mono)}.ask p{margin:12px 0 0}@media(max-width:600px){.ask div{flex-direction:column}.ask input{flex:none}}</style>
+<header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="/">Video<span> sounds</span></a><a href="/find/">Find<span> buyers</span></a><a href="/games/">Game<span> sounds</span></a><a href="/3d-models/">3D<span> models</span></a><a href="/agent-check">Agent check</a></nav></header>
+<main>
+<h1>Claude connector directory submission: why it gets rejected</h1><p>Most listed reasons are about your tools, not your idea: one tool that both reads and writes, a missing title or read-only hint, a description that gives Claude orders, or errors that explain nothing. You can fix all of these and resubmit. Two kinds of product are not accepted at all: moving money, and generating images, video or audio with AI models.</p>
+<h2>First, read the status</h2>
+<p>Open <a href="https://claude.ai/directory/manage">claude.ai/directory/manage</a>. Only some of these are waiting for you.</p>
+<div class="wide"><table><tr><th>Status</th><th>What it means</th><th>Your move</th></tr>
+<tr><td>Changes requested, Not approved</td><td>There is a note with the reason</td><td>Select View feedback, fix it, resubmit</td></tr>
+<tr><td>Approved</td><td>Passed, but not public yet</td><td>Press Publish. Easy to miss</td></tr>
+<tr><td>In review</td><td>Anthropic acts next</td><td>None. They email your primary contact, so check spam</td></tr>
+<tr><td>Draft</td><td>Nothing was sent</td><td>Finish the form</td></tr></table></div>
+<h2>The reasons, and how to check each</h2>
+<div class="wide"><table><tr><th>Reason</th><th>Fix</th></tr>
+<tr><td>One tool mixes safe and unsafe methods, such as <code>api_request</code> with a <code>method</code> input</td><td>Split it: one tool that reads, separate tools that create, update and delete. Explaining it in the description is not enough</td></tr>
+<tr><td>A tool has no <code>title</code>, or no <code>readOnlyHint</code> or <code>destructiveHint</code></td><td>Add them on your server. The portal reads the live tool list and flags these</td></tr>
+<tr><td>A tool name is over 64 characters</td><td>Shorten it</td></tr>
+<tr><td>The description orders Claude around, promotes something, or interferes with other tools</td><td>Describe the tool only. <a href="/guides/mcp-tool-description">Before and after examples</a></td></tr>
+<tr><td>The description does not match what the tool does</td><td>Call every tool and compare</td></tr>
+<tr><td>A free query or path input with no word on which API it is for</td><td>Name the API and link its documentation in the description</td></tr>
+<tr><td>"Internal Server Error" or "Bad Request" with no detail</td><td>Say what was wrong and what to send instead</td></tr>
+<tr><td>The API behind it is not yours</td><td>Use your own, or one you may legitimately pass on. The server's domain should match your service</td></tr>
+<tr><td>It collects chat content it does not need, or reads Claude's memory or the user's files</td><td>Remove it</td></tr></table></div>
+<p class="soft">From Anthropic's <a href="https://claude.com/docs/connectors/building/review-criteria">pre-submission checklist</a>, read on December 24, 2026. The full rules are in the <a href="https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy">directory policy</a>.</p>
+<h2>Check the tool rules in one command</h2>
+<pre>npx get-mcp-found check https://example.com/mcp --privacy https://example.com/privacy --icon https://example.com/icon.png</pre>
+<p>It covers titles, hints, name length, orders, sales talk, empty inputs, the privacy page and the icon. It cannot judge whether the API is yours or whether each tool really works. For that, call every tool once in the <a href="https://modelcontextprotocol.io/docs/tools/inspector">MCP Inspector</a> and once in a Claude chat.</p>
+<h2>Stuck in review</h2>
+<p>By default a scan approves a submission as a Community connector. Some go to a person, and Anthropic gives no fixed time for that. In <a href="https://github.com/anthropics/claude-ai-mcp/issues/1192">one open thread</a>, several developers report waiting since September or October 2026, with complete listings.</p>
+<ul><li>Write to <code>mcp-review@anthropic.com</code> with the listing's name, your organization and the status you see</li>
+<li>Do not edit an approved listing before you publish it. That sends it back to draft for another review</li>
+<li>Meanwhile, people can add your address as a custom connector. The difference: Claude <a href="https://claude.com/docs/connectors/building/directory-vs-custom">suggests connectors from its directory</a>, not custom ones</li></ul>
+<h2>Who can submit</h2>
+<p>Any paid Claude plan. Older guides say that you need a Team or Enterprise organization, but <a href="https://claude.com/docs/directory/publish">the current page</a> lists Pro and Max too. The server has to be remote and on https. A local server goes in as part of a plugin.</p>
+<h2>Our own four</h2>
+<p>We submitted four small servers this month, all without a sign-in, and all four are listed. Being listed did not mean that they worked: our sound tool passed, and <a href="/agent-call-optimization">played nothing in Claude chats</a> until we finished a job as a user and noticed.</p>
+<form class="ask" onsubmit="event.preventDefault();location.href='/agent-check'+(new URLSearchParams(location.search).get('us')==='1'?'?us=1':'')+'#check='+encodeURIComponent(this.url.value.trim())"><label for="url">Check your server now</label><div><input id="url" type="url" required maxlength="500" placeholder="https://example.com/mcp" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Check it</button></div><p class="small">Free first look: how many problems, where, and the most urgent one with its fix. No sign-up. For remote servers. Leave out addresses with a key in them. The <a href="/agent-check#plans">full report</a> with every fix and new text for your tools is $29.</p></form>
+<h2>More for MCP servers</h2>
+<ul><li><a href="/guides/claude-not-calling-mcp-tool">Claude not using your MCP server? Find the step that fails</a></li><li><a href="/guides/mcp-tool-description">MCP tool description: length limit, examples, best practices</a></li><li><a href="/guides/codex-mcp-not-working">Codex MCP not working: tools not showing or calls cancelled</a></li><li><a href="/guides/test-mcp-server">How to test an MCP server: curl, online, and with real agents</a></li><li><a href="/agent-call-optimization">Agent call optimization: the four places where a tool call is lost</a></li></ul>
+<p class="soft">By Anvol, Inc. We make four small MCP servers and sell the check above. December 24, 2026.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude connector directory submission: why it gets rejected","description":"The reasons Anthropic gives for rejecting a connector, a check for each, what every portal status means, and what to do when a submission is stuck in review.","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Anvol, Inc."},"mainEntityOfPage":"https://anvolworks.com/guides/claude-connector-rejected"}</script>
+</main>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/agent-check">Agent check</a><a href="/agent-check-sample">Sample</a><a href="https://github.com/ChrisWu132/get-mcp-found">GitHub</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. Not affiliated with Anthropic or OpenAI.</p></div></footer>
+</html>

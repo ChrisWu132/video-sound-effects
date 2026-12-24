@@ -1,6 +1,7 @@
 // Writes the page with every sound, the guides, the sitemap and llms.txt into public/. Run with `npm run page`.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { names, styles, takes } from "./src/library.js";
+import { MCP, MCP_DAY, checkBox } from "./guides-mcp.mjs";
 
 const HOST = "https://anvolworks.com", REPO = "https://github.com/ChrisWu132/video-sound-effects";
 const words = (s) => s.replace(/_/g, " "), cap = (s) => s[0].toUpperCase() + s.slice(1), esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -47,9 +48,11 @@ pre{margin:14px 0 18px;padding:15px 18px;background:var(--desk);color:#f0eadd;bo
 table{border-collapse:collapse;width:100%;font-size:16px;margin:14px 0 18px}th,td{text-align:left;padding:10px 16px 10px 0;border-top:1px solid var(--line);vertical-align:top}th{font-weight:500}.wide{overflow-x:auto}
 .takes{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin:12px 0 0}.takes div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:15px}.takes button{font:inherit;text-align:left;padding:8px 12px;min-height:44px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer}.takes button:hover{border-color:var(--key)}.takes button.on{background:var(--key);color:#fff}.takes small{grid-column:1/3;color:var(--soft)}
 .more{line-height:2}ul{margin:0 0 14px;padding-left:20px;max-width:64ch}li{margin-bottom:6px}`;
+const ASK = `.ask{margin:56px 0 28px;padding:24px;background:var(--card);border-radius:16px;box-shadow:0 0 0 1px var(--line)}.ask label{display:block;font-weight:500;font-size:20px;margin-bottom:12px}.ask div{display:flex;gap:10px}.ask input{flex:1;min-width:0;min-height:48px;padding:0 14px;border:0;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(37,34,28,.28);background:var(--bg);color:var(--ink);font:15px/1.4 var(--mono)}.ask p{margin:12px 0 0}@media(max-width:600px){.ask div{flex-direction:column}.ask input{flex:none}}`;
 const NAV = readFileSync("public/agent-call-optimization.html", "utf8").match(/<header class="wrap">.*<\/header>/)[0];
 const pages = [];
-function page(path, title, description, body) {
+const FOOT = `<nav aria-label="More"><a href="${REPO}">GitHub</a><a href="https://glama.ai/mcp/connectors/io.github.ChrisWu132/video-sound-effects">Glama</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. All our sounds are CC0: free for commercial videos, no credit needed. No account.</p>`;
+function page(path, title, description, body, css = CSS, foot = FOOT) {
   pages.push({ path, title, description });
   writeFileSync(`public${path}.html`, `<!doctype html>
 <html lang="en">
@@ -60,12 +63,12 @@ function page(path, title, description, body) {
 <title>${esc(title)}</title>
 <meta name="description" content="${description.replace(/"/g, "&quot;")}">
 <link rel="stylesheet" href="/site.css">
-<style>${CSS}</style>
+<style>${css}</style>
 ${NAV}
 <main>
 ${body}
 </main>
-<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="${REPO}">GitHub</a><a href="https://glama.ai/mcp/connectors/io.github.ChrisWu132/video-sound-effects">Glama</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. All our sounds are CC0: free for commercial videos, no credit needed. No account.</p></div></footer>
+<footer class="wrap"><div class="foot">${foot}</div></footer>
 </html>
 `);
 }
@@ -74,7 +77,7 @@ mkdirSync("public/guides", { recursive: true });
 const link = (n) => `<a href="/sounds-list#${n.replace(/_/g, "-")}">${ABOUT[n][0]}</a>`;
 const DAY = "2026-12-22", UPDATED = { "remotion-sound-effects": "2026-12-24", "ffmpeg-add-sound-effect-at-time": "2026-12-24" };
 const shown = (day) => new Date(day).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
-const article = (title, description, path, changed) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: title, description, datePublished: DAY, dateModified: changed, author: { "@type": "Organization", name: "Anvol, Inc." }, mainEntityOfPage: HOST + path })}</script>`;
+const article = (title, description, path, changed, made = DAY) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: title, description, datePublished: made, dateModified: changed, author: { "@type": "Organization", name: "Anvol, Inc." }, mainEntityOfPage: HOST + path })}</script>`;
 const by = (changed = DAY) => `<p class="soft">By Anvol, Inc., who make this library. ${changed === DAY ? "" : "Updated "}${shown(changed)}.</p>`;
 const five = Object.keys(styles).filter((s) => s !== "recorded");
 const span = (n) => { const h = five.flatMap((s) => takes(n, s)).map((t) => t.hit); return [Math.min(...h), Math.max(...h)]; };
@@ -244,12 +247,22 @@ for (const [slug, title, d, body] of G) page(`/guides/${slug}`, title, d, `<h1>$
 ${by(UPDATED[slug])}
 ${article(title, d, `/guides/${slug}`, UPDATED[slug] || DAY)}`);
 
+// The guides for people who build MCP servers: other reader, other footer, and the check instead of the sounds.
+for (const [slug, title, d, body] of MCP) page(`/guides/${slug}`, title, d, `<h1>${title}</h1>${body.trim()}
+${checkBox}
+<h2>More for MCP servers</h2>
+<ul>${MCP.filter((g) => g[0] !== slug).map(([s, t]) => `<li><a href="/guides/${s}">${t}</a></li>`).join("")}<li><a href="/agent-call-optimization">Agent call optimization: the four places where a tool call is lost</a></li></ul>
+<p class="soft">By Anvol, Inc. We make four small MCP servers and sell the check above. ${shown(MCP_DAY)}.</p>
+${article(title, d, `/guides/${slug}`, MCP_DAY, MCP_DAY)}`, CSS + ASK, `<nav aria-label="More"><a href="/agent-check">Agent check</a><a href="/agent-check-sample">Sample</a><a href="https://github.com/ChrisWu132/get-mcp-found">GitHub</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. Not affiliated with Anthropic or OpenAI.</p>`);
+
 // Home page links, so people and crawlers can reach every page.
 const home = readFileSync("public/index.html", "utf8");
 writeFileSync("public/index.html", home.replace(/<!-- compare -->[\s\S]*?<!-- \/compare -->/, () => `<!-- compare -->\n${first}\n<!-- /compare -->`).replace(/<!-- links -->[\s\S]*?<!-- \/links -->/, `<!-- links -->
 <h2>Guides</h2>
 ${G.map(([s, t]) => `<p><a href="/guides/${s}">${t}</a></p>`).join("\n")}
 <p><a href="/sounds-list">All ${count} sounds, with the peak of each file</a></p>
+<h2>For people who build MCP servers</h2>
+${MCP.map(([s, t]) => `<p><a href="/guides/${s}">${t}</a></p>`).join("\n")}
 <!-- /links -->`));
 writeFileSync("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/agent-check", "/agent-call-optimization", "/agent-check-sample", ...pages.map((p) => p.path), "/privacy", "/terms"].map((p) => `<url><loc>${HOST}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync("public/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${HOST}/sitemap.xml\nSitemap: ${HOST}/games/sitemap.xml\nSitemap: ${HOST}/3d-models/sitemap.xml\nSitemap: ${HOST}/find/sitemap.xml\n`);
@@ -264,9 +277,12 @@ MCP server (streamable HTTP, no key): ${HOST}/mcp
 Every file with its length and peak: ${HOST}/library.json (files are under ${HOST}/sounds/)
 
 ## Guides
-${pages.filter((p) => p.path.startsWith("/guides")).map((p) => `- [${p.title}](${HOST}${p.path}): ${p.description}`).join("\n")}
+${pages.filter((p) => p.path.startsWith("/guides") && !MCP.some(([s]) => p.path === `/guides/${s}`)).map((p) => `- [${p.title}](${HOST}${p.path}): ${p.description}`).join("\n")}
 
 ## Sounds
 - [All ${count} sounds](${HOST}/sounds-list): play, download, length and peak of each file
+
+## For people who build MCP servers
+${MCP.map(([s, t, d]) => `- [${t}](${HOST}/guides/${s}): ${d}`).join("\n")}
 ${others}`);
 console.log(`${pages.length} pages`);

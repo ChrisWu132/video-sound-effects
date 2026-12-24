@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.png">
+<link rel="canonical" href="https://anvolworks.com/guides/codex-mcp-not-working">
+<title>Codex MCP not working: tools not showing or calls cancelled</title>
+<meta name="description" content="Why Codex does not show or call your MCP tools: the cancelled call in codex exec, a silent typo, slow servers and sign-in. What we reproduced, with the fix for each.">
+<link rel="stylesheet" href="/site.css">
+<style>main{max-width:792px;margin:0 auto;padding:12px 16px 0}h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:28px 0 20px}
+h2{font-size:25px;line-height:1.25;margin:48px 0 10px}h3{margin:28px 0 8px}p{margin:0 0 14px;max-width:64ch}
+pre{margin:14px 0 18px;padding:15px 18px;background:var(--desk);color:#f0eadd;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 var(--mono)}code{font:.88em var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:14px 0 18px}th,td{text-align:left;padding:10px 16px 10px 0;border-top:1px solid var(--line);vertical-align:top}th{font-weight:500}.wide{overflow-x:auto}
+.takes{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin:12px 0 0}.takes div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:15px}.takes button{font:inherit;text-align:left;padding:8px 12px;min-height:44px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer}.takes button:hover{border-color:var(--key)}.takes button.on{background:var(--key);color:#fff}.takes small{grid-column:1/3;color:var(--soft)}
+.more{line-height:2}ul{margin:0 0 14px;padding-left:20px;max-width:64ch}li{margin-bottom:6px}.ask{margin:56px 0 28px;padding:24px;background:var(--card);border-radius:16px;box-shadow:0 0 0 1px var(--line)}.ask label{display:block;font-weight:500;font-size:20px;margin-bottom:12px}.ask div{display:flex;gap:10px}.ask input{flex:1;min-width:0;min-height:48px;padding:0 14px;border:0;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(37,34,28,.28);background:var(--bg);color:var(--ink);font:15px/1.4 var(--mono)}.ask p{margin:12px 0 0}@media(max-width:600px){.ask div{flex-direction:column}.ask input{flex:none}}</style>
+<header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="/">Video<span> sounds</span></a><a href="/find/">Find<span> buyers</span></a><a href="/games/">Game<span> sounds</span></a><a href="/3d-models/">3D<span> models</span></a><a href="/agent-check">Agent check</a></nav></header>
+<main>
+<h1>Codex MCP not working: tools not showing or calls cancelled</h1><p>If <code>codex exec</code> says "MCP tool call cancelled: interactive approval is unavailable in exec mode", the tool is not marked read-only and nobody is there to approve it. Add <code>readOnlyHint</code> on the server, or approve the server in your config. If the tools do not show at all, look for a wrong table name or a tool filter first. Codex reports neither.</p>
+<div class="wide"><table><tr><th>What you see</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>Call cancelled in <code>codex exec</code></td><td>The tool needs approval</td><td><a href="#cancelled">Two ways</a></td></tr>
+<tr><td>The server is missing from <code>codex mcp list</code></td><td>Wrong table name in <code>config.toml</code></td><td><a href="#config">Use <code>mcp_servers</code></a></td></tr>
+<tr><td>Listed and enabled, but no tools</td><td>It never started, or a filter hides them</td><td><a href="#list">Check it by hand</a></td></tr>
+<tr><td>Codex searches the web first</td><td>Your server starts slowly</td><td><a href="#slow">Make Codex wait</a></td></tr>
+<tr><td>Tools fail with a sign-in error</td><td>Not logged in</td><td><code>codex mcp login name</code></td></tr>
+<tr><td>Fine in the terminal, missing in the editor</td><td>The editor extension</td><td><a href="https://github.com/openai/codex/issues/6465">Open report</a>. Compare with the terminal first</td></tr></table></div>
+<h2 id="cancelled">The call is cancelled in codex exec</h2>
+<p>With a <code>title</code> and <code>readOnlyHint: true</code>, Codex called our test tool in all 12 runs. Without these annotations the call was cancelled in our one run, and Codex told the user that the lookup was "unavailable".</p>
+<p>If it is your server and the tool only reads, say so:</p>
+<pre>"annotations": { "title": "Check shoe stock", "readOnlyHint": true }</pre>
+<p>If it is someone else's server, approve it in <code>~/.codex/config.toml</code>. This worked in our test:</p>
+<pre>[mcp_servers.shop]
+url = "https://example.com/mcp"
+default_tools_approval_mode = "approve"</pre>
+<p>That lets every tool of this server run without asking, including ones that change or delete things. To allow just one:</p>
+<pre>[mcp_servers.shop.tools.check_shoe_stock]
+approval_mode = "approve"</pre>
+<h2 id="config">The server is not in the list</h2>
+<p>The table is called <code>mcp_servers</code>. We wrote <code>[mcpServers.two]</code>, the spelling other apps use, and Codex ignored it without a word. Let Codex write it for you:</p>
+<pre>codex mcp add shop --url https://example.com/mcp
+codex mcp add shop -- npx -y your-package</pre>
+<p>A project's own <code>.codex/config.toml</code> counts only in folders you have marked as trusted.</p>
+<h2 id="list">It is "enabled" but has no tools</h2>
+<p><code>codex mcp list</code> reads your config. It does not test the connection. We added a command that does not exist, and it was still shown as enabled. Use <code>/mcp</code> inside Codex to see active servers, and test the server on its own:</p>
+<pre>npx -y @modelcontextprotocol/inspector --cli https://example.com/mcp --transport http --method tools/list</pre>
+<p>If that prints your tools, look at <code>enabled_tools</code> and <code>disabled_tools</code> in the config. With one wrong name in <code>enabled_tools</code>, our tool disappeared, Codex gave no warning and searched the web instead.</p>
+<h2 id="slow">Codex starts without your server</h2>
+<p>By default Codex waits about one second for optional servers before it starts work. Our test server needed five. Codex searched the web first and called the tool only later. This line at the top of <code>config.toml</code>, above any table, made it wait:</p>
+<pre>mcp_optional_startup_grace_ms = 0</pre>
+<p>Codex then waits up to each server's <code>startup_timeout_sec</code>. The <a href="https://developers.openai.com/codex/mcp">documentation</a> has both settings.</p>
+<h2>It shows, but Codex does not choose it</h2>
+<p>Then it is not a setup problem. Codex skips a tool when it can do the job another way: see <a href="/guides/claude-not-calling-mcp-tool">what 32 runs showed</a>.</p>
+<p class="soft">Tested with codex-cli 0.180.0 on macOS, December 24, 2026. The cancelled call, the approved server, the wrong filter and the slow start are one run each. The per-tool setting and the sign-in command are from the documentation; we did not run them.</p>
+<form class="ask" onsubmit="event.preventDefault();location.href='/agent-check'+(new URLSearchParams(location.search).get('us')==='1'?'?us=1':'')+'#check='+encodeURIComponent(this.url.value.trim())"><label for="url">Check your server now</label><div><input id="url" type="url" required maxlength="500" placeholder="https://example.com/mcp" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Check it</button></div><p class="small">Free first look: how many problems, where, and the most urgent one with its fix. No sign-up. For remote servers. Leave out addresses with a key in them. The <a href="/agent-check#plans">full report</a> with every fix and new text for your tools is $29.</p></form>
+<h2>More for MCP servers</h2>
+<ul><li><a href="/guides/claude-not-calling-mcp-tool">Claude not using your MCP server? Find the step that fails</a></li><li><a href="/guides/mcp-tool-description">MCP tool description: length limit, examples, best practices</a></li><li><a href="/guides/claude-connector-rejected">Claude connector directory submission: why it gets rejected</a></li><li><a href="/guides/test-mcp-server">How to test an MCP server: curl, online, and with real agents</a></li><li><a href="/agent-call-optimization">Agent call optimization: the four places where a tool call is lost</a></li></ul>
+<p class="soft">By Anvol, Inc. We make four small MCP servers and sell the check above. December 24, 2026.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Codex MCP not working: tools not showing or calls cancelled","description":"Why Codex does not show or call your MCP tools: the cancelled call in codex exec, a silent typo, slow servers and sign-in. What we reproduced, with the fix for each.","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Organization","name":"Anvol, Inc."},"mainEntityOfPage":"https://anvolworks.com/guides/codex-mcp-not-working"}</script>
+</main>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/agent-check">Agent check</a><a href="/agent-check-sample">Sample</a><a href="https://github.com/ChrisWu132/get-mcp-found">GitHub</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. Not affiliated with Anthropic or OpenAI.</p></div></footer>
+</html>
