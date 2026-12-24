@@ -82,7 +82,7 @@ const sec = (x) => x.toFixed(2);
 const late = names.filter((n) => span(n)[1] >= 0.05 && five.every((s) => takes(n, s)[0]?.style === s)), count = names.reduce((k, n) => k + Object.keys(styles).reduce((m, s) => m + takes(n, s).filter((t) => t.style === s).length, 0), 0);
 const peaks = `<div class="wide"><table><tr><th>Sound</th><th>Start it this many seconds before the cut</th></tr>${late.map((n) => { const [a, b] = span(n); return `<tr><td>${link(n)}</td><td>${sec(a)} to ${sec(b)}</td></tr>`; }).join("")}</table></div>`;
 
-page("/sounds-list", `${count} free sound effects for video, with the peak of each file`, `Play and download ${count} CC0 sound effects for video: whoosh, pop, riser, boom, click, typing, logo and more, in matching styles. Every file lists its length and the moment it is loudest.`,
+page("/sounds-list", `${count} free sound effects for video, with the peak of each file`, `${count} CC0 sound effects for video: whoosh, pop, riser, click, typing, logo and more, in matching styles. Play, download, and see the peak of each file.`,
   `<h1>Free sound effects for video, with the peak of each one</h1>
 <p>${count} MP3 files, ${names.length} kinds of sound. All CC0: use them in commercial videos without credit. Each file lists its length and its peak, the moment inside the file that should meet the cut.</p>
 ${by()}
