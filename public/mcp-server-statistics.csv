@@ -1,0 +1,15 @@
+measure,random companies,companies in the top million sites
+companies looked at,1170,1100
+website looks like it sells a paid product,618,568
+of those: needs a sign-in (skipped),332,367
+of those: did not connect or returned an error,2,1
+of those: empty tool list,1,0
+of those: tools read (base for the rows below),283,200
+at least one tool without a title,54,16
+at least one tool without a read-only or destructive hint,27,11
+either of the two above,56,22
+no server instructions,61,16
+at least one input without a description,110,81
+anyOf / oneOf / allOf at the top level of an input schema,4,6
+more than 50 tools,11,21
+median number of tools,6,8

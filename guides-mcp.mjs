@@ -5,7 +5,7 @@ const table = (head, rows) => `<div class="wide"><table><tr>${head.map((h) => `<
 
 export const MCP_DAY = "2026-12-24";
 // The address goes into the part after #, which browsers do not send to any server.
-export const checkBox = `<form class="ask" onsubmit="event.preventDefault();location.href='/agent-check'+(new URLSearchParams(location.search).get('us')==='1'?'?us=1':'')+'#check='+encodeURIComponent(this.url.value.trim())"><label for="url">Check your server now</label><div><input id="url" type="url" required maxlength="500" placeholder="https://example.com/mcp" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Check it</button></div><p class="small">Free first look: how many problems, where, and the most urgent one with its fix. No sign-up. For remote servers. Leave out addresses with a key in them. The <a href="/agent-check#plans">full report</a> with every fix and new text for your tools is $29.</p></form>`;
+export const checkBox = `<form class="ask" onsubmit="event.preventDefault();location.href='/agent-check'+(new URLSearchParams(location.search).get('us')==='1'?'?us=1':'')+'#check='+encodeURIComponent(this.url.value.trim())"><label for="url">Check your server now</label><div><input id="url" type="url" required maxlength="500" placeholder="https://example.com/mcp" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Check it</button></div><p class="small">Free first look: how many problems, where, and the most urgent one with its fix. No sign-up. For remote servers. Leave out addresses with a key in them. The <a href="/agent-check#plans">full report</a> with the fix for each and new text for your tools is $29.</p></form>`;
 
 export const MCP = [
 ["claude-not-calling-mcp-tool", "Claude not using your MCP server? Find the step that fails", "Connected, but Claude never calls your MCP tool? Five checks in order, with commands, and what 32 real Claude Code and Codex runs showed about descriptions.", `
@@ -213,4 +213,32 @@ ${table(["Tool", "Good for"], [
 ["<a href=\"https://mcpplaygroundonline.com/mcp-test-server\">MCP Playground</a>", "Calling tools by hand and chatting with many models. It also rates descriptions"],
 ["<a href=\"/agent-check\">Agent check</a>, ours", "Why agents do not use it: directory rules, descriptions, registry listing. Free first look; the full report is $29"]])}
 <p class="soft">We ran the curl and Inspector commands on December 24, 2026 against our own servers and the public ones of Context7, DeepWiki, Cloudflare, Exa and Hugging Face. We read the pages of the two other testers and did not compare their results.</p>`],
+["mcp-server-statistics", "MCP server statistics: what live company servers leave out", "We scanned the public MCP servers of 2,270 companies on December 24, 2026. How many need a sign-in, lack instructions or titles, or leave inputs unexplained.", `
+<p>We drew companies with a paid product at random. Of those whose MCP server can be read without a sign-in, one in five has a tool without the title or the read-only or destructive hint that Claude's directory asks for. About as many send no server instructions, the text that Claude Code shows an agent first. Four in ten leave at least one input unexplained.</p>
+${table(["Found in the server", "Random companies (283 read)", "Companies with a top-million website (200 read)"], [
+["At least one input without a description", "110 (39%)", "81 (41%)"],
+["No server instructions", "61 (22%)", "16 (8%)"],
+["A tool without a title, or without a read-only or destructive hint", "56 (20%)", "22 (11%)"],
+["More than 50 tools", "11 (4%)", "21 (11%)"],
+["<code>anyOf</code>, <code>oneOf</code> or <code>allOf</code> at the top of an input schema", "4 (1%)", "6 (3%)"],
+["Median number of tools", "6", "8"]])}
+<p>December 24, 2026. The groups were drawn in different ways, so do not add them up. <a href="/mcp-server-statistics.csv" download>Download the totals (CSV)</a></p>
+<h2>More than half need a sign-in</h2>
+<p>Of the companies whose website looks like it sells something, 332 of 618 in the random group (54%) and 367 of 568 in the top-million group (65%) let nobody see their tools without an account. We skipped them. Every percentage in the table is about servers that anyone can read.</p>
+<h2>What the numbers suggest</h2>
+<ul><li><b>Inputs are the common gap,</b> in small and large companies alike. It is also a quick one to close: one line and an example each. <a href="/guides/mcp-tool-description">How to write them</a></li>
+<li><b>Well-known companies do better on instructions and titles,</b> and not on inputs.</li>
+<li><b>Missing instructions matter most in Claude Code.</b> It shows an agent only tool names and that text before the agent decides what to load. <a href="/guides/claude-not-calling-mcp-tool#names">What we saw in 45 runs</a></li></ul>
+<h2>What they do not show</h2>
+<p>We did not measure whether agents use these servers less. A missing title is a gap, not proof of a lost user. In <a href="/guides/claude-not-calling-mcp-tool">our own small test</a>, even a very poor description was used when nobody else had the answer.</p>
+<h2>How we did it</h2>
+<ul><li><b>Source:</b> the official MCP registry, 38,065 remote servers in their latest version. We kept those with a website of their own and a recent update. We left out servers on shared hosting domains such as GitHub or Vercel, and publishers with three or more servers.</li>
+<li><b>Random group:</b> 1,170 companies, drawn from those updated in the last 30 days.</li>
+<li><b>Top-million group:</b> 1,100 other companies, updated in the last 60 days, whose domain is in the Tranco list of the million most popular sites.</li>
+<li><b>Scan:</b> a program looked for prices on the home page, then connected once and read the tool list. It called no tools.</li></ul>
+<h2>Limits</h2>
+<ul><li>"Sells something" is a program's guess from prices or a pricing link on the home page. We did not check each company by hand.</li>
+<li>Servers that are not in the official registry are missing.</li>
+<li>One scan on one day. Three servers did not answer or returned an error, and one had an empty tool list.</li>
+<li>We name no company. If you want to know about your own server, check it below.</li></ul>`],
 ];
