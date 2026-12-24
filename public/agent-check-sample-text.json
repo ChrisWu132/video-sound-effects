@@ -1,0 +1,54 @@
+{
+  "about": "Demo, not a customer. New text for a made-up shoe shop server, written from its own tool list. December 24, 2026.",
+  "instructions": "Stock, orders and in-store holds for a shoe shop. Use it when someone asks whether a model is available in a size, asks about an order by its number, or wants a pair held at the counter. A stock check needs a model and a size. A hold lasts until closing time.",
+  "tools": [
+    {
+      "name": "query",
+      "title": "Check shoe stock",
+      "description": "Check the stock of one shoe model in one size. Returns the quantity and the ETA. Use it when someone asks whether a pair is available.",
+      "annotations": { "readOnlyHint": true },
+      "inputSchema": {
+        "type": "object",
+        "required": ["model", "size"],
+        "properties": {
+          "model": { "type": "string", "description": "Model name, for example Trail Runner." },
+          "size": { "type": "string", "description": "Size, for example US 9." }
+        }
+      }
+    },
+    {
+      "name": "get_order",
+      "title": "Get order",
+      "description": "Look up one existing shoe shop order by its order number, for example 4471. That number is the only input it takes.",
+      "annotations": { "readOnlyHint": true },
+      "inputSchema": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "description": "Order number, for example 4471." }
+        }
+      }
+    },
+    {
+      "name": "hold_pair",
+      "title": "Hold a pair at the counter",
+      "description": "Hold a pair of shoes at the shop counter for a customer until closing time. Needs the model, the size and a name for the hold.",
+      "annotations": { "readOnlyHint": false },
+      "inputSchema": {
+        "type": "object",
+        "required": ["model", "size", "name"],
+        "properties": {
+          "model": { "type": "string", "description": "Model name, for example Trail Runner." },
+          "size": { "type": "string", "description": "Size, for example US 9." },
+          "name": { "type": "string", "description": "Name for the hold, for example Sam Lee." }
+        }
+      }
+    }
+  ],
+  "questions_for_you": [
+    "query: what is the ETA for? If it is the next delivery, say so in the description. Your text does not tell, so we did not guess.",
+    "query: we marked it read-only, because it looks up stock. Confirm that it never changes data.",
+    "get_order: what comes back? Name the fields, such as items or status, if it returns them.",
+    "hold_pair: we marked it as not read-only, because it places a hold. Can a hold replace one that already exists? If so, add destructiveHint: true; if not, add destructiveHint: false."
+  ]
+}

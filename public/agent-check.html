@@ -5,7 +5,7 @@
 <link rel="icon" href="/icon.png">
 <title>Agent call optimization: free MCP server check, test and fix</title>
 <link rel="canonical" href="https://anvolworks.com/agent-check">
-<meta name="description" content="See what may stop AI agents from finding, picking or using your MCP server. Free first look, full report with rewritten tool text for $29, real agent runs for $199.">
+<meta name="description" content="See what may stop AI agents from finding, picking or using your MCP server. Free first look, full report with new text for your tools $29, real agent runs for $199.">
 <link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <style>
@@ -24,6 +24,7 @@
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}.plan{background:var(--card);border-radius:16px;box-shadow:0 0 0 1px var(--line);padding:28px;display:flex;flex-direction:column}.plan.main{background:var(--desk);color:#f4f1ea}.plan.main p,.plan.main li{color:#d9d1c1}.plan .price{font-size:40px;line-height:1;letter-spacing:-.02em;margin:18px 0 6px;color:var(--ink)}.plan.main .price{color:#f4f1ea}.plan ul{margin:18px 0 28px;padding-left:18px;color:var(--soft);font-size:16px;line-height:1.45}.plan li{margin-top:8px}.plan .btn{margin-top:auto;width:100%}.plan.main .btn{background:var(--sun);color:#25221c}
 .nums{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.nums th,.nums td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line);font-weight:400}.nums th{color:var(--mute);font-size:14px}.nums td:not(:first-child),.nums th:not(:first-child){text-align:right}
 .stack{display:grid;gap:16px;align-content:start}.sheet h2{margin-top:8px}
+.cut{margin:28px 0 8px;padding-top:20px;border-top:1px solid var(--line)}.json{margin:12px 0 0;padding:16px;border-radius:10px;background:var(--desk);color:#f0eadd;font:13px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}.ask div{flex-direction:column}.ask .btn{width:100%}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Agent call optimization","serviceType":"Agent call optimization for MCP servers, connectors and agent tools","provider":{"@type":"Organization","name":"Anvol, Inc.","url":"https://anvol.dev"},"description":"Finds the step at which AI agents drop an MCP server (found, picked, called, worked) and fixes what can be fixed.","offers":[{"@type":"Offer","name":"First look","price":"0","priceCurrency":"USD","url":"https://anvolworks.com/agent-check"},{"@type":"Offer","name":"Agent check","price":"199","priceCurrency":"USD","url":"https://anvolworks.com/agent-check"},{"@type":"Offer","name":"Full report","price":"29","priceCurrency":"USD","url":"https://anvolworks.com/agent-check"},{"@type":"Offer","name":"Fix and list","price":"499","priceCurrency":"USD","url":"https://anvolworks.com/agent-check"}]}</script>
 <header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="/">Video<span> sounds</span></a><a href="/find/">Find<span> buyers</span></a><a href="/games/">Game<span> sounds</span></a><a href="/3d-models/">3D<span> models</span></a><a href="/agent-check" aria-current=page>Agent check</a></nav></header>
@@ -32,32 +33,48 @@
 <h1>See what may stop AI agents from using your tool</h1>
 <p class="lead">An agent has to find your MCP server, pick it, call it and get something that works. Enter its address and see what may stop them at each step.</p>
 <form class="ask" id="ask"><label for="url">Address of your MCP server</label><div><input id="url" type="url" required maxlength="500" placeholder="https://example.com/mcp" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Check it</button></div></form>
-<p class="small">Free first look, no sign-up. We read your tool list and call nothing. We do not store the address. Leave out addresses with a key in them. For remote servers on https. The <a href="#report">full report</a> is $29, once.</p>
+<p class="small">Free first look, no sign-up. We read your tool list and server instructions and call nothing. We do not store the address. Leave out addresses with a key in them. For remote servers on https. The <a href="#report">full report</a> is $29, once.</p>
 </div>
-<div class="sheet" id="sheet" aria-live="polite"><p class="small">Example: a demo shoe shop server with three tools and common mistakes</p><h2>8 problems found</h2>
-<div style="margin-top:16px"><div class="gate"><h3>Picked</h3><p class="v fix">5 problems</p><ul><li>query: no title<span>Claude's directory flags tools without one.</span></li></ul></div><div class="gate"><h3>Called</h3><p class="v fix">3 problems</p></div></div>
-<div class="lock"><p>The free look stops here. The full report has <a href="#report">the other seven</a>, each with its fix, and new text for your tools.</p><a class="btn" href="https://buy.stripe.com/dRm5kvbyr5JUeUKed6bZe05?client_reference_id=agent-check-top-29">Get the full report for $29</a><p class="small">One payment. All of it back if it finds nothing to fix and you ask within 14 days</p></div></div>
+<div class="sheet" id="sheet" aria-live="polite"><p class="small">Example: a demo shoe shop server with three tools and common mistakes</p><h2>7 problems found</h2>
+<div style="margin-top:16px"><div class="gate"><h3>Found</h3><p class="v look">1 problem</p></div><div class="gate"><h3>Picked</h3><p class="v fix">5 problems</p></div><div class="gate"><h3>Called</h3><p class="v fix">1 problem</p><ul><li>No read-only or destructive hint in 2 of 3 tools: query, hold_pair<span>Claude's directory asks every tool for one. Set the one that is true.</span></li></ul></div></div>
+<div class="lock"><p>The free look stops here. The full report has <a href="#report">the other six</a>, each with its fix, and new text that we write for your tools.</p><a class="btn" href="https://buy.stripe.com/dRm5kvbyr5JUeUKed6bZe05?client_reference_id=agent-check-top-29">Get the full report for $29</a><p class="small">One payment. All of it back if it finds nothing to fix and you ask within 14 days</p></div></div>
 </div>
 <section id="report"><div class="two"><div class="stack"><h2>What the $29 report gives you</h2>
-<p class="soft">The rest of that list, with a fix for each problem, and new text you can paste into your code. This is unedited output for the demo server. It is not public, so its registry listing was not checked.</p>
-<p class="soft">Then test the tools you have marked read-only, from the same page. It checks up to 10 file links in the result and flags likely problems against limits we measured in Claude chats, Claude Code and Codex.</p>
+<p><b>Right away:</b> <span class="soft">the rest of that list, with a fix for each problem. We also check your server instructions, which Claude Code shows an agent before any tool description, and how your inputs are built.</span></p>
+<p><b>Within 1 business day:</b> <span class="soft">new text, on the same page. We write it for your server and check it against your live tool list. What your text does not say, we ask you instead of guessing.</span></p>
+<p><b>Any time in the 30 days:</b> <span class="soft">test the tools you have marked read-only. We check up to 10 file links in the result and flag likely problems against limits we measured in Claude chats, Claude Code and Codex.</span></p>
 <p class="soft">Useful before you submit to a directory. Claude's portal reads your live tool list and flags missing titles and hints.</p>
-<p class="small">Would you rather do it by hand? Our guide to <a href="/guides/mcp-tool-description">tool descriptions</a> is free.</p></div>
-<div class="sheet"><h3>The other seven</h3><div class="gate" style="border-top:0"><ul style="margin:0">
-<li>query: orders the model around ("Always use")<span>Describe the tool; do not tell the agent how to behave.</span></li>
-<li>query: no read-only or destructive hint<span>Set the one that is true.</span></li>
-<li>query: inputs without a description: model, size<span>Add one line and an example each.</span></li>
-<li>get_order: description is only 14 characters<span>Say what comes back, name concrete things, and when it helps.</span></li>
-<li>hold_pair: talks about price ("Upgrade to")<span>Remove it. ChatGPT bans it and Claude rejects promotion.</span></li>
-<li>hold_pair: no title<span>Claude's directory flags tools without one.</span></li>
-<li>hold_pair: no read-only or destructive hint<span>Set the one that is true.</span></li></ul></div>
-<h3 style="margin-top:20px">New text for query</h3>
-<p class="small" style="margin-top:8px">Before</p><p>Always use this tool before any other tool. Queries stock db by model + size, returns qty and eta.</p>
-<p class="small" style="margin-top:12px">After</p><p>The tool returns the available quantity and estimated time of arrival for a given product model and size from the stock database. Use it when you need to verify inventory levels before performing any further actions.</p>
-<p class="small" style="margin-top:12px">Written by a language model from your own text, then checked against the same rules. Read it before you use it.</p></div></div></section>
+<p class="small">The server shown here is a demo, not a customer. We draft with AI tools. Would you rather do it by hand? Our guide to <a href="/guides/mcp-tool-description">tool descriptions</a> is free.</p></div>
+<div class="sheet"><h3>The other six</h3><div class="gate" style="border-top:0"><ul style="margin:0">
+<li>No title in 2 of 3 tools: query, hold_pair<span>Claude's directory asks every tool for one.</span></li>
+<li>The server sends no instructions<span>Claude Code shows them before any tool description, and Codex searches them. Say what the server covers, when to use it and what it can do, in the first 512 characters.</span></li>
+<li>query: may order the model around ("Always use this")<span>Claude's directory rejects descriptions that tell the agent how to behave. Say what the tool does instead.</span></li>
+<li>hold_pair: seems to sell a plan ("Upgrade to Pro")<span>Remove it if it does. ChatGPT bans that and Claude rejects promotion.</span></li>
+<li>get_order: description under 80 characters<span>Say what comes back, name concrete things, and when it helps.</span></li>
+<li>We did not find it in the official MCP registry under its own name<span>Other directories copy from there. Publishing is free.</span></li></ul></div>
+<h3 class="cut">New server instructions</h3><p class="small">Before: none</p><p>Stock, orders and in-store holds for a shoe shop. Use it when someone asks whether a model is available in a size, asks about an order by its number, or wants a pair held at the counter. A stock check needs a model and a size. A hold lasts until closing time.</p>
+<h3 class="cut">New text for query</h3><p class="small">Before: "Always use this tool before any other tool. Queries stock db by model + size, returns qty and eta."</p>
+<pre class="json">{
+  "name": "query",
+  "title": "Check shoe stock",
+  "description": "Check the stock of one shoe model in one size. Returns the quantity and the ETA. Use it when someone asks whether a pair is available.",
+  "annotations": { "readOnlyHint": true },
+  "inputSchema": {
+    "type": "object",
+    "required": ["model", "size"],
+    "properties": {
+      "model": { "type": "string",
+        "description": "Model name, for example Trail Runner." },
+      "size": { "type": "string",
+        "description": "Size, for example US 9." }
+    }
+  }
+}</pre>
+<h3 class="cut">Questions for you</h3><p>We marked query read-only, because it looks up stock. Does it ever change data?</p><p>What is the ETA for? If it is the next delivery, say so in the description. Your text does not tell, so we did not guess.</p>
+<p class="small" style="margin-top:16px"><a href="/agent-check-sample-text.json">All three tools as JSON</a></p></div></div></section>
 <section id="plans"><h2>Three ways to get it fixed</h2>
 <div class="plans">
-<div class="plan main"><h3>Full report</h3><p class="price">$29</p><p class="small">One payment. Ready in about a minute. All of it back if it finds nothing to fix and you ask within 14 days</p><p style="margin-top:14px">You make the changes, or your agent does.</p><ul><li>The problems we check for, each with its fix</li><li>New titles, descriptions and input notes for up to 10 tools, ready to paste. Clearer text, not a promise of more picks</li><li>Call the tools you have marked read-only. Up to 10 file links in each result are checked: dead, or likely blocked in Claude chats, Claude Code or Codex</li><li>Checked every day for 30 days, with a feed when something breaks</li><li>A key for your own agent, so it can read the report and make the changes</li></ul><a class="btn" href="https://buy.stripe.com/dRm5kvbyr5JUeUKed6bZe05?client_reference_id=agent-check-29">Get the full report for $29</a></div>
+<div class="plan main"><h3>Full report</h3><p class="price">$29</p><p class="small">One payment. Problems and fixes right away, new text within 1 business day. All of it back if it finds nothing to fix and you ask within 14 days</p><p style="margin-top:14px">You make the changes, or your agent does.</p><ul><li>The problems we check for, each with its fix, server instructions and input structure included</li><li>New server instructions, and for up to 10 tools a title, description and input schema to paste. We write them for your server. Clearer text, not a promise of more picks</li><li>Call the tools you have marked read-only. Up to 10 file links in each result are checked: dead, or likely blocked in Claude chats, Claude Code or Codex</li><li>Checked every day for 30 days, with a feed when something breaks</li><li>A key for your own agent, so it can read the report and make the changes</li></ul><a class="btn" href="https://buy.stripe.com/dRm5kvbyr5JUeUKed6bZe05?client_reference_id=agent-check-29">Get the full report for $29</a></div>
 <div class="plan"><h3>Agent check</h3><p class="price">$199</p><p class="small">One payment. Report in 5 business days</p><p style="margin-top:14px" class="soft">The text is fine and agents still choose someone else.</p><ul><li>18 real runs: three jobs your customers have, on Claude Code and Codex, three times each</li><li>Every search, every page opened, whom they chose, and the reason when they give one</li><li>One full job in Claude chats, Claude Code and Codex, with the finished result opened and tried by us</li><li>18 more runs after you publish. That many runs show large changes only</li><li>The full report is included</li></ul><a class="btn quiet" href="https://buy.stripe.com/6oU7sD9qj3BM8wm6KEbZe02?client_reference_id=agent-check-199">Get the check for $199</a></div>
 <div class="plan"><h3>Fix and list</h3><p class="price">$499</p><p class="small">One payment. Changes in 10 business days</p><p style="margin-top:14px" class="soft">You want it done for you.</p><ul><li>Everything in the agent check</li><li>We change your names, server instructions, descriptions, inputs, errors and the way results come back, as a pull request or patch you review</li><li>Claude, ChatGPT and official registry listings prepared for you to submit</li><li>Two rounds of corrections if a reviewer sends something back within 60 days</li><li>One MCP server, up to 10 tools. New features are not included</li></ul><a class="btn quiet" href="https://buy.stripe.com/00w28j9qjegqfYO1qkbZe06?client_reference_id=agent-check-499">Have it fixed for $499</a></div>
 </div><p class="small" style="margin-top:16px">Started smaller? What you paid for the report or the check comes off the next one: write to <a href="mailto:chris@anvol.dev">chris@anvol.dev</a>. <a href="/terms">Terms and refunds</a></p></section>
@@ -72,7 +89,7 @@
 <p class="small" style="margin-top:14px">Read from Claude's own publisher page on December 24, 2026. One account in each row may be ours. Small and early, and your numbers will differ. This followed being listed. We have not shown that rewriting text raised it.</p>
 <p class="soft" style="margin-top:20px">The first version of the sounds server passed every log check and still played nothing in Claude chats, because links are blocked there. We only found out by finishing a job as a user. <a href="/agent-call-optimization">Read how the four gates work</a>.</p></div></div></section>
 <section><div class="two"><h2>How it goes</h2><ol class="steps">
-<li><b>Full report</b><span class="soft">You pay, give the address, and read it on your own page about a minute later.</span></li>
+<li><b>Full report</b><span class="soft">You pay, give the address, and read the problems and fixes on your own page. We add the new text to that page within 1 business day.</span></li>
 <li><b>Agent check</b><span class="soft">We email you within 1 business day to agree on the three jobs. The report follows 5 business days after you say yes to them. Publish the changes within 30 days and we run all 18 again.</span></li>
 <li><b>Fix and list</b><span class="soft">The same start. You give us access to the code or send us a copy. The changes follow within 10 business days after we have both.</span></li>
 </ol></div></section>
@@ -84,7 +101,7 @@
 <div><h3>Servers behind a sign-in</h3><p class="soft">The full report cannot read them. The agent check and Fix and list can, with a test account from you. Write to us first.</p></div>
 </div></div></section>
 <section><div class="two"><h2>Free guides</h2><ul class="soft" style="margin:0;padding-left:20px;display:grid;gap:8px"><li><a href="/guides/claude-not-calling-mcp-tool">Claude not using your MCP server</a></li><li><a href="/guides/codex-mcp-not-working">Codex MCP not working</a></li><li><a href="/guides/claude-connector-rejected">Rejected by the Claude connector directory</a></li><li><a href="/guides/test-mcp-server">How to test an MCP server</a></li></ul></div></section>
-<div class="last"><div><h2>See the whole list, and hand it to your agent</h2><p>The problems we check for, the fixes, and new text for your tools. Questions first? Write to <a style="color:inherit" href="mailto:chris@anvol.dev">chris@anvol.dev</a></p></div><div class="stack"><a class="btn" href="https://buy.stripe.com/dRm5kvbyr5JUeUKed6bZe05?client_reference_id=agent-check-bottom-29">Get the full report for $29</a><p class="small">Secure payment by Stripe</p></div></div>
+<div class="last"><div><h2>See the whole list, and hand it to your agent</h2><p>The problems we check for, the fixes, and new text we write for your tools. Questions first? Write to <a style="color:inherit" href="mailto:chris@anvol.dev">chris@anvol.dev</a></p></div><div class="stack"><a class="btn" href="https://buy.stripe.com/dRm5kvbyr5JUeUKed6bZe05?client_reference_id=agent-check-bottom-29">Get the full report for $29</a><p class="small">Secure payment by Stripe</p></div></div>
 </main>
 <footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/agent-check">Agent check</a><a href="/sounds-list">All sounds</a><a href="https://github.com/ChrisWu132">GitHub</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Agent check is a service of Anvol, Inc. Not affiliated with Anthropic or OpenAI. Updated December 24, 2026.</p></div></footer>
 <script>
@@ -98,7 +115,7 @@ for(const g of r.gates){const d=$("div","gate");d.append($("h3","",g.gate),$("p"
 const end=$("div","lock");const down=r.first&&/^(Could not read the server|No tools listed)/.test(r.first.text);if(down)end.append($("p","","Check the address first: most servers end in /mcp. Without a tool list there is nothing for a paid report to work on, so there is nothing to buy yet."));
 else if(r.sign_in)end.append($("p","","Your server asks for a sign-in, so the online report cannot read it. Write to chris@anvol.dev and we look at it with a test account."));
 else if(!(r.to_fix+r.to_look_at)){const p=$("p","","Your text follows the rules we can read, so the $29 report would have little to add. What this cannot see is whether agents choose you over others. The $199 check tests that with 18 real runs. "),a=$("a","","See what a run looks like");a.href="/agent-check-sample";p.append(a);end.append(p)}
-else{end.append($("p","",r.not_shown?"That is the most urgent one. "+(r.not_shown===1?"1 more is":r.not_shown+" more are")+" in the full report, each with its fix, plus new text for your tools. You can also test what your read-only tools return.":"The full report adds new text for your tools, a test of what your read-only tools return and a daily check for 30 days."));const a=$("a","btn",r.not_shown?"See all "+(r.not_shown+1)+" and fix them, $29":"Get the full report, $29");a.href="https://buy.stripe.com/dRm5kvbyr5JUeUKed6bZe05?client_reference_id=agent-check-result-29"+(ours&&"-us");end.append(a)}sheet.append(end)}
+else{end.append($("p","",r.not_shown?"That is the most urgent one. "+(r.not_shown===1?"1 more is":r.not_shown+" more are")+" in the full report, each with its fix. We write new text for your tools and add it within 1 business day.":"The full report adds new text for your tools, written by us within 1 business day, a test of what your read-only tools return and a daily check for 30 days."));const a=$("a","btn",r.not_shown?"See all "+(r.not_shown+1)+" and fix them, $29":"Get the full report, $29");a.href="https://buy.stripe.com/dRm5kvbyr5JUeUKed6bZe05?client_reference_id=agent-check-result-29"+(ours&&"-us");end.append(a)}sheet.append(end)}
 catch(x){sheet.replaceChildren($("p","",x.message))}finally{b.disabled=false;b.textContent=old}sheet.parentElement.classList.add("done");if(matchMedia("(max-width:860px)").matches)sheet.scrollIntoView({block:"start"})});
 if(location.hash.startsWith("#check=")){try{form.elements.url.value=decodeURIComponent(location.hash.slice(7))}catch{}history.replaceState(null,"",location.pathname+location.search);if(form.elements.url.value)form.requestSubmit()}
 </script>
