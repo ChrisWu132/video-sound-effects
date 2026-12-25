@@ -15,7 +15,7 @@ table{border-collapse:collapse;width:100%;font-size:16px;margin:14px 0 18px;font
 ul{margin:0 0 14px;padding-left:20px;max-width:64ch}li{margin-bottom:6px}
 .box{margin:48px 0 0;padding:24px;background:var(--card);border-radius:16px;box-shadow:0 0 0 1px var(--line)}.box h2{margin:0 0 8px}.box p:last-child{margin:0}
 .box label{display:block;font-weight:500;margin:16px 0 8px}.box textarea{display:block;width:100%;min-height:112px;padding:12px 14px;border:0;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(37,34,28,.28);background:var(--bg);color:var(--ink);font:15px/1.5 var(--mono);resize:vertical}.box .go{margin:12px 0 14px}
-#out:not(:empty){margin-top:22px}#out ul{list-style:none;padding:0;margin:12px 0 0;max-width:none}#out li{display:grid;grid-template-columns:210px minmax(0,1fr);gap:2px 20px;padding:12px 0;margin:0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}#out li b{font-weight:500}#out li span{overflow-wrap:anywhere;color:var(--soft)}#out li.no span{color:var(--key)}
+#out:not(:empty){margin-top:22px}#out ul{list-style:none;padding:0;margin:12px 0 0;max-width:none}#out li{display:grid;grid-template-columns:210px minmax(0,1fr);gap:2px 20px;padding:12px 0;margin:0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}#out li b{font-weight:500}#out li span{overflow-wrap:anywhere;color:var(--soft)}#out li.no span{color:var(--key)}#out li small{display:block;font-size:14px;color:var(--mute)}
 @media(max-width:600px){#out li{grid-template-columns:minmax(0,1fr)}.box{padding:20px}.box .btn{width:100%}.copy .btn{width:auto}table.runs{font-size:15px}th,td{padding-right:10px}}</style>
 <header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="/">Video<span> sounds</span></a><a href="/find/">Find<span> buyers</span></a><a href="/games/">Game<span> sounds</span></a><a href="/3d-models/">3D<span> models</span></a><a href="/agent-check">Agent check</a></nav></header>
 <main>
@@ -38,7 +38,7 @@ ul{margin:0 0 14px;padding-left:20px;max-width:64ch}li{margin-bottom:6px}
 <p>Paste what your tool returns when the free plan runs out. The check looks for four things the agent can pass on, and drafts what is missing.</p>
 <label for="msg">Your message, as text or JSON</label><textarea id="msg" maxlength="5000" placeholder="Free quota used up." spellcheck="false" autocomplete="off"></textarea>
 <button class="btn go" id="go" type="button">Check it</button>
-<p class="small">It runs in your browser, by rules, without an AI model. What you paste is not sent or stored. It reads English only, and it can miss a point that you put in an unusual way.</p>
+<p class="small">It runs in your browser, by rules, without an AI model. What you paste is not sent or stored. It reads English only. It shows what it found, and you judge whether that is right.</p>
 <div id="out" aria-live="polite"></div></div>
 
 <h2>What we tested</h2>
@@ -84,9 +84,9 @@ const copy=(b,text)=>navigator.clipboard.writeText(text).then(()=>{b.textContent
 document.querySelectorAll("[data-copy]").forEach((b)=>b.addEventListener("click",()=>copy(b,document.getElementById(b.dataset.copy).textContent)));
 document.getElementById("go").addEventListener("click",()=>{const r=limitCheck(msg.value);
 if(r.empty||r.unread){out.replaceChildren(el("p","",r.empty?"Paste your message first.":"We could not read English text in this."));return}
-const list=el("ul");for(const i of r.items){const li=el("li",i.ok?"":"no");li.append(el("b","",i.name),el("span","",i.ok?"Found: "+i.found:i.tell));list.append(li)}
-out.replaceChildren(el("h3","",r.missing?`${r.missing} of 4 not found`:"All four are there"),list);
-if(!r.draft){out.append(el("p","soft","This reads words, not truth. Check that the numbers and the link are right."));return}
+const list=el("ul");for(const i of r.items){const li=el("li",i.state);const s=el("span","",i.state==="yes"?"Found: "+i.found:i[i.state]);if(i.state==="yes")s.append(el("small","",i.ask));li.append(el("b","",i.name),s);list.append(li)}
+out.replaceChildren(el("h3","",r.title),list);
+if(!r.draft){out.append(el("p","soft","The check sees words, not what they mean. Answer the questions above yourself."));return}
 const head=el("div","copy"),b=el("button","btn quiet","Copy");b.type="button";head.append(el("h3","",r.draft.json?"Add this to your message":"A draft to finish"),b);b.addEventListener("click",()=>copy(b,r.draft.text));
 out.append(head,el("pre","",r.draft.text),el("p","small","Fill in what is in brackets. We do not know your numbers, so we left them open."))
 out.lastChild.style.marginTop="12px"});
