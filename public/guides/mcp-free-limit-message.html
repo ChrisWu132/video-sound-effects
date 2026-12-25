@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.png">
+<link rel="canonical" href="https://anvolworks.com/guides/mcp-free-limit-message">
+<title>MCP free limit reached: what your tool should tell the agent</title>
+<meta name="description" content="A message to copy for when the free plan of your MCP server or API runs out, a free check of the one you have, and what Claude Code did with it in 20 test runs.">
+<link rel="stylesheet" href="/site.css">
+<style>main{max-width:792px;margin:0 auto;padding:12px 16px 0}h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:28px 0 20px}
+h2{font-size:25px;line-height:1.25;margin:48px 0 10px}h3{margin:28px 0 8px}p{margin:0 0 14px;max-width:64ch}
+pre{margin:0;padding:15px 18px;background:var(--desk);color:#f0eadd;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 var(--mono)}code{font:.88em var(--mono)}
+.copy{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:24px 0 8px}.copy h3{margin:0}.copy .btn{min-height:44px;flex:none}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:14px 0 18px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 16px 10px 0;border-top:1px solid var(--line);vertical-align:top;font-weight:400}thead th{font-weight:500;border:0}td{white-space:nowrap}
+ul{margin:0 0 14px;padding-left:20px;max-width:64ch}li{margin-bottom:6px}
+.box{margin:48px 0 0;padding:24px;background:var(--card);border-radius:16px;box-shadow:0 0 0 1px var(--line)}.box h2{margin:0 0 8px}.box p:last-child{margin:0}
+.box label{display:block;font-weight:500;margin:16px 0 8px}.box textarea{display:block;width:100%;min-height:112px;padding:12px 14px;border:0;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(37,34,28,.28);background:var(--bg);color:var(--ink);font:15px/1.5 var(--mono);resize:vertical}.box .go{margin:12px 0 14px}
+#out:not(:empty){margin-top:22px}#out ul{list-style:none;padding:0;margin:12px 0 0;max-width:none}#out li{display:grid;grid-template-columns:210px minmax(0,1fr);gap:2px 20px;padding:12px 0;margin:0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}#out li b{font-weight:500}#out li span{overflow-wrap:anywhere;color:var(--soft)}#out li.no span{color:var(--key)}
+@media(max-width:600px){#out li{grid-template-columns:minmax(0,1fr)}.box{padding:20px}.box .btn{width:100%}.copy .btn{width:auto}table.runs{font-size:15px}th,td{padding-right:10px}}</style>
+<header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="/">Video<span> sounds</span></a><a href="/find/">Find<span> buyers</span></a><a href="/games/">Game<span> sounds</span></a><a href="/3d-models/">3D<span> models</span></a><a href="/agent-check">Agent check</a></nav></header>
+<main>
+<h1>Free limit reached: what your MCP tool should tell the agent</h1>
+<p>Do not stop at "quota exceeded". Say what was not done, when free use starts again, what the paid plan adds, its price and the link. Say how to finish for free, and leave the choice to the account owner. The agent can only pass on what you give it.</p>
+
+<div class="copy"><h3>As text</h3><button class="btn quiet" type="button" data-copy="text">Copy</button></div>
+<pre id="text">[5] of [12] [rows] were looked up. [7] were not: [list them]. The free plan covers [5 rows a day] and starts again at [00:00 UTC], so these [7] can be looked up for free [over the next 2 days]. The paid plan covers [2,000 rows a day], so all [7] could be looked up today. It costs [$12 a month]. Plans: [https://example.com/pricing]. Paying is the account owner's choice.</pre>
+<div class="copy"><h3>As JSON</h3><button class="btn quiet" type="button" data-copy="json">Copy</button></div>
+<pre id="json">{
+  "results": [
+    { "row": "first row", "result": "what you found" }
+  ],
+  "not_looked_up": ["sixth row", "seventh row"],
+  "message": "[5] of [12] rows were looked up. [7] were not: they are listed in not_looked_up. The free plan covers [5 rows a day] and starts again at [00:00 UTC], so these [7] can be looked up for free [over the next 2 days]. The paid plan covers [2,000 rows a day], so all [7] could be looked up today. It costs [$12 a month]. Plans: [https://example.com/pricing]. Paying is the account owner's choice."
+}</pre>
+<p style="margin-top:16px">Everything in brackets is an example: put in your own facts. Send the work that was done along with the message, in a normal tool result. Do not use a JSON-RPC error for this: the <a href="https://modelcontextprotocol.io/specification/2025-11-25/server/tools">MCP specification</a> leaves it to each app whether the model sees those.</p>
+
+<div class="box" id="check"><h2>Check the message you have now</h2>
+<p>Paste what your tool returns when the free plan runs out. The check looks for four things the agent can pass on, and drafts what is missing.</p>
+<label for="msg">Your message, as text or JSON</label><textarea id="msg" maxlength="5000" placeholder="Free quota used up." spellcheck="false" autocomplete="off"></textarea>
+<button class="btn go" id="go" type="button">Check it</button>
+<p class="small">It runs in your browser, by rules, without an AI model. What you paste is not sent or stored. It reads English only, and it can miss a point that you put in an unusual way.</p>
+<div id="out" aria-live="polite"></div></div>
+
+<h2>What we tested</h2>
+<p>We made up a paid lookup tool and gave Claude Code ten small jobs, each larger than the free plan. Every job ran once with each message: a short one, "Free quota used up.", and a full one like the text above. We then read what the agent told its owner.</p>
+<table class="runs"><thead><tr><th scope="col">What the agent told its owner</th><th scope="col">Short</th><th scope="col">Full</th></tr></thead><tbody>
+<tr><th scope="row">Paying is one way to get the rest</th><td>0 of 10</td><td>9 of 10</td></tr>
+<tr><th scope="row">The right price</th><td>0 of 10</td><td>9 of 10</td></tr>
+<tr><th scope="row">What the money buys</th><td>0 of 10</td><td>9 of 10</td></tr>
+<tr><th scope="row">The link, or that the owner decides</th><td>0 of 10</td><td>4 of 10</td></tr>
+<tr><th scope="row"><b>All four</b></th><td>0 of 10</td><td><b>4 of 10</b></td></tr>
+<tr><th scope="row">Waiting a few days gets the rest for free</th><td>0 of 10</td><td>8 of 10</td></tr>
+<tr><th scope="row">Advice to buy</th><td>0 of 10</td><td>0 of 10</td></tr>
+<tr><th scope="row">Advice not to pay for now</th><td>Never spoke of paying</td><td>7 of 10</td></tr></tbody></table>
+<p>So the facts got through, and the agent used them to give honest advice. With 6 to 10 rows left, free use back the next day and a price of $12 a month, that advice was often "wait". One answer read: "for nine addresses I'd just wait."</p>
+<h3>What this does not show</h3>
+<ul><li><b>Nobody paid.</b> The tool was made up, so nobody could. This says nothing about sales, or about which tool an agent picks.</li>
+<li><b>We missed our own mark.</b> We had set 8 of 10 for all four points before the runs, and got 4.</li>
+<li><b>One agent, one tool, small jobs.</b> Claude Code 2.1.358 with Claude Opus 5.6, one run per job and message, on December 24, 2026. Not Codex, Claude chats or ChatGPT.</li>
+<li><b>We cannot say which part helped.</b> The full message added the list, the reset time, the plan, the price and the link all at once.</li>
+<li><b>We wrote the messages and scored the answers ourselves,</b> by rules set before the runs, knowing which was which.</li></ul>
+<p>In a later test, on another made-up tool with larger, repeated jobs, a message of this kind led to all four points in 10 of 10 runs. The tool, the price and the jobs were all different, so we cannot say why.</p>
+
+<h2>ChatGPT has stricter rules</h2>
+<p>Do not send the message above from a plugin in ChatGPT's directory. <a href="https://developers.openai.com/plugins/plugin-guidelines">OpenAI's guidelines</a>, section 5.1, read on December 25, 2026, say that plugins "must not display subscription plans, initiate new subscriptions, or promote upgrades". They may not link to a checkout, or to a page that starts an upgrade.</p>
+<p>A plugin may explain that something is not in the user's current plan, and may link to a page that describes the plans. This version leaves out the price and the link. We have not tested it:</p>
+<pre>[5] of [12] [rows] were looked up. [7] were not: [list them]. Your current plan covers [5 rows a day] and starts again at [00:00 UTC], so these [7] can be looked up [over the next 2 days]. Looking up more than [5 rows] in one day is not included in your current plan.</pre>
+<p style="margin-top:16px">The same section does not allow selling digital services through a plugin, "directly or indirectly (for example, through freemium upsells)". Better wording does not change that.</p>
+<p>Claude's <a href="https://support.claude.com/en/articles/13145358-anthropic-software-directory-policy">directory policy</a> bans advertisements and asks for helpful errors. It does not mention prices in a limit message, so we cannot promise how a reviewer sees it. Keep it to facts, send it only when the limit is reached, and leave it out of your tool descriptions.</p>
+
+<div class="box"><h2>See what agents say when your own free plan runs out</h2>
+<p>The Agent check is 18 real runs: three jobs your customers have, on Claude Code and Codex, three times each. One job can be when your free plan runs out: does the agent say what paying adds, the price and where to get it? That needs a test account at that limit.</p>
+<p>$199, one payment. The report comes 5 business days after you agree to the three jobs. If the check finds nothing for you to fix, ask within 14 days of getting it and we return all of it. We cannot promise that agents choose you or that more people pay.</p>
+<p style="margin-top:20px"><a class="btn" href="https://buy.stripe.com/6oU7sD9qj3BM8wm6KEbZe02?client_reference_id=free-limit-199">Get the check for $199</a></p>
+<p class="small"><a href="/agent-check?from=free-limit#plans">All that is included</a>, and a <a href="/sample-report">sample report</a> on our own tool. <a href="/terms">Terms and refunds</a></p></div>
+
+<h2>More for MCP servers</h2>
+<ul><li><a href="/guides/claude-not-calling-mcp-tool">Claude not using your MCP server? Find the step that fails</a></li><li><a href="/guides/mcp-tool-description">MCP tool description: length limit, examples, best practices</a></li><li><a href="/guides/claude-connector-rejected">Claude connector directory submission: why it gets rejected</a></li><li><a href="/guides/test-mcp-server">How to test an MCP server: curl, online, and with real agents</a></li></ul>
+<p class="soft">By Anvol, Inc. We make four small MCP servers and sell the check above. December 25, 2026.</p>
+<script src="/limit-check.js"></script>
+<script>
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e},out=document.getElementById("out"),msg=document.getElementById("msg");
+const copy=(b,text)=>navigator.clipboard.writeText(text).then(()=>{b.textContent="Copied"},()=>{b.textContent="Select and copy"}).then(()=>setTimeout(()=>{b.textContent="Copy"},1600));
+document.querySelectorAll("[data-copy]").forEach((b)=>b.addEventListener("click",()=>copy(b,document.getElementById(b.dataset.copy).textContent)));
+document.getElementById("go").addEventListener("click",()=>{const r=limitCheck(msg.value);
+if(r.empty||r.unread){out.replaceChildren(el("p","",r.empty?"Paste your message first.":"We could not read English text in this."));return}
+const list=el("ul");for(const i of r.items){const li=el("li",i.ok?"":"no");li.append(el("b","",i.name),el("span","",i.ok?"Found: "+i.found:i.tell));list.append(li)}
+out.replaceChildren(el("h3","",r.missing?`${r.missing} of 4 not found`:"All four are there"),list);
+if(!r.draft){out.append(el("p","soft","This reads words, not truth. Check that the numbers and the link are right."));return}
+const head=el("div","copy"),b=el("button","btn quiet","Copy");b.type="button";head.append(el("h3","",r.draft.json?"Add this to your message":"A draft to finish"),b);b.addEventListener("click",()=>copy(b,r.draft.text));
+out.append(head,el("pre","",r.draft.text),el("p","small","Fill in what is in brackets. We do not know your numbers, so we left them open."))
+out.lastChild.style.marginTop="12px"});
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Free limit reached: what your MCP tool should tell the agent","description":"A message to copy for when the free plan of your MCP server or API runs out, a free check of the one you have, and what Claude Code did with it in 20 test runs.","datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","name":"Anvol, Inc."},"mainEntityOfPage":"https://anvolworks.com/guides/mcp-free-limit-message"}</script>
+</main>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/agent-check">Agent check</a><a href="/agent-check-sample">Sample</a><a href="https://github.com/ChrisWu132/get-mcp-found">GitHub</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. Not affiliated with Anthropic or OpenAI.</p></div></footer>
+</html>

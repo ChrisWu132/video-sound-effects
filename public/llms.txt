@@ -24,6 +24,7 @@ Every file with its length and peak: https://anvolworks.com/library.json (files 
 - [Codex MCP not working: tools not showing or calls cancelled](https://anvolworks.com/guides/codex-mcp-not-working): Why Codex does not show or call your MCP tools: the cancelled call in codex exec, a silent typo, slow servers and sign-in. What we reproduced, with the fix for each.
 - [How to test an MCP server: curl, online, and with real agents](https://anvolworks.com/guides/test-mcp-server): Test a remote MCP server with three curl commands, what a 400, 401, 405 or 406 means, free online testers, and how to see whether an agent uses your tool.
 - [MCP server statistics: what live company servers leave out](https://anvolworks.com/guides/mcp-server-statistics): We scanned the public MCP servers of 2,270 companies on December 24, 2026. How many need a sign-in, lack instructions or titles, or leave inputs unexplained.
+- [MCP free limit reached: what your tool should tell the agent](https://anvolworks.com/guides/mcp-free-limit-message): A message to copy for when the free plan of your MCP server or API runs out, a free check of the one you have, and what Claude Code did with it in 20 test runs.
 
 ## Other tools on this site, all free to use from an agent, no key
 - [Find Buyers](https://anvolworks.com/find/): finds people asking for a product like yours or leaving a rival, on Hacker News, Bluesky and Lemmy. MCP: https://anvolworks.com/find/mcp
