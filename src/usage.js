@@ -15,8 +15,9 @@ export function rows(req, server, msg, res, now = Date.now(), env) {
   if (msg.method !== "tools/call" || !res?.result) return [];
   if (res.result.isError) return [row(agent, "error")];
   const missing = res.result.structuredContent?.missing || [];
+  const offer = /[?&]from=mcp/.test(res.result.content?.[0]?.text) ? [row(agent, "offer")] : []; // the answer named something paid
   const slot = new Date(now).toISOString().slice(11, 15) + "0"; // ten-minute slot, so calls for one game count as one visit
-  return [row(agent, `call:${msg.params.name}`), row(agent, `slot:${slot}`), ...missing.slice(0, 20).map((m) => row(agent, `missing:${short(m.asked ?? m, 40)}`))];
+  return [row(agent, `call:${msg.params.name}`), row(agent, `slot:${slot}`), ...offer, ...missing.slice(0, 20).map((m) => row(agent, `missing:${short(m.asked ?? m, 40)}`))];
 }
 
 const day = (now) => new Date(now).toISOString().slice(0, 10);
@@ -41,6 +42,7 @@ export function page(res, req, env) {
   if (!/^text\/html/.test(res.headers.get("content-type") || "")) return res;
   const ours = mine(req, env), out = new Response(res.body, res);
   out.headers.delete("etag"); if (ours) out.headers.set("x-ours", "1");
-  const script = `<script>for(const t of["mousedown","click"])addEventListener(t,(e)=>{const a=e.button!==2&&e.target.closest?.('a[href*="client_reference_id="]');if(a&&!/-(us|web)$/.test(a.href))a.href+="${ours ? "-us" : "-web"}"},true)</script>`;
+  // ?from=mcp: the visitor came from the link in a tool's answer, so the mark gets "-mcp" too.
+  const script = `<script>for(const t of["mousedown","click"])addEventListener(t,(e)=>{const a=e.button!==2&&e.target.closest?.('a[href*="client_reference_id="]');if(a&&/[?&]from=mcp\\b/.test(location.search)&&!/-mcp(-us|-web)?$/.test(a.href))a.href=a.href.replace(/(-us|-web)?$/,"-mcp$1");if(a&&!/-(us|web)$/.test(a.href))a.href+="${ours ? "-us" : "-web"}"},true)</script>`;
   return new HTMLRewriter().onDocument({ end(e) { e.append(script, { html: true }); } }).transform(out);
 }
