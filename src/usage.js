@@ -1,10 +1,13 @@
 // Daily counts, one row per day, program and tool. No IP address, no request text except names of things we lack.
-// Add ?us=1 to the server URL for our own tests, so they are counted apart from strangers.
+// Is this one of us? Either ?us=1, or the address is ours. Ours is in the secret OUR_ADDRESS (numbers.mjs in our private repo keeps it up to date).
+// The visitor's address is only compared, never kept. IPv6: the first half is the home network, the rest changes by itself.
+const net = (ip) => { const [a, b] = ip.split("::").map((s) => s.split(":").filter(Boolean)); return (b ? [...a, ...Array(Math.max(0, 8 - a.length - b.length)).fill("0"), ...b] : a).slice(0, 4).join(":"); };
+export const mine = (req, env) => +(new URL(req.url).searchParams.has("us") || (env?.OUR_ADDRESS || "").split(" ").filter(Boolean).map(net).includes(net(req.headers.get("cf-connecting-ip") || "none")));
 const ADD = "INSERT INTO usage (day, server, ours, client, what, n) VALUES (?1, ?2, ?3, ?4, ?5, 1) ON CONFLICT DO UPDATE SET n = n + 1";
 const short = (s, len) => String(s || "unknown").toLowerCase().trim().slice(0, len);
 
-export function rows(req, server, msg, res, now = Date.now()) {
-  const ours = new URL(req.url).searchParams.has("us") ? 1 : 0;
+export function rows(req, server, msg, res, now = Date.now(), env) {
+  const ours = mine(req, env);
   // Everyone who added the tool from Claude's directory calls as "Claude-User"; the second header says from which app: ClaudeCode, Cowork or ClaudeAI.
   const agent = [(req.headers.get("user-agent") || "").split(/[\/\s]/)[0], req.headers.get("x-anthropic-client")].filter(Boolean).join(":");
   const row = (client, what) => [day(now), server, ours, short(client, 40), what];
@@ -20,14 +23,24 @@ const day = (now) => new Date(now).toISOString().slice(0, 10);
 const save = (env, ctx, all) => {
   if (env.USAGE && all.length) ctx.waitUntil(env.USAGE.batch(all.map((r) => env.USAGE.prepare(ADD).bind(...r))).catch((e) => console.error(String(e))));
 }
-export const count = (env, ctx, ...args) => save(env, ctx, rows(...args));
+export const count = (env, ctx, req, server, msg, res) => save(env, ctx, rows(req, server, msg, res, Date.now(), env));
 
 // A sound file really fetched: the proof that a call was of use. Our own pages (they send a Referer from this site) are left out.
 export function fetched(env, ctx, req, server, res, now = Date.now()) {
   if (req.method !== "GET" || !res.ok || /^https:\/\/(www\.|games\.)?anvolworks\.com\//.test(req.headers.get("referer") || "")) return;
-  const ours = new URL(req.url).searchParams.has("us") ? 1 : 0;
+  const ours = mine(req, env);
   save(env, ctx, [[day(now), server, ours, short((req.headers.get("user-agent") || "").split(/[\/\s]/)[0], 40), "file"]]);
 }
 
 // A person looked at the page for their set, or downloaded from it.
-export const opened = (env, ctx, req, server, what, now = Date.now()) => save(env, ctx, [[day(now), server, new URL(req.url).searchParams.has("us") ? 1 : 0, short((req.headers.get("user-agent") || "").split(/[\/\s]/)[0], 40), what]]);
+export const opened = (env, ctx, req, server, what, now = Date.now()) => save(env, ctx, [[day(now), server, mine(req, env), short((req.headers.get("user-agent") || "").split(/[\/\s]/)[0], 40), what]]);
+
+// Payment links clicked on our pages say who clicked: "-us" is one of us, "-web" is anyone else. A link with neither was not clicked on a page.
+// x-ours is for numbers.mjs, which checks that our address is still right. No etag, or a browser would keep the page it got on another network.
+export function page(res, req, env) {
+  if (!/^text\/html/.test(res.headers.get("content-type") || "")) return res;
+  const ours = mine(req, env), out = new Response(res.body, res);
+  out.headers.delete("etag"); if (ours) out.headers.set("x-ours", "1");
+  const script = `<script>for(const t of["mousedown","click"])addEventListener(t,(e)=>{const a=e.button!==2&&e.target.closest?.('a[href*="client_reference_id="]');if(a&&!/-(us|web)$/.test(a.href))a.href+="${ours ? "-us" : "-web"}"},true)</script>`;
+  return new HTMLRewriter().onDocument({ end(e) { e.append(script, { html: true }); } }).transform(out);
+}

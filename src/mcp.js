@@ -1,5 +1,5 @@
 // Minimal stateless MCP server over streamable HTTP. No dependencies.
-import { count, fetched } from "./usage.js";
+import { count, fetched, page as told } from "./usage.js";
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET, POST, OPTIONS" };
 export const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true };
@@ -56,7 +56,7 @@ export const server = ({ info, instructions, tools }) => ({
     if (url.pathname !== "/mcp") {
       const page = await env.ASSETS.fetch(new Request(url, req));
       if (url.pathname.endsWith(".mp3")) fetched(env, ctx, req, "video-sound-effects", page);
-      return page;
+      return told(page, req, env);
     }
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     if (req.method !== "POST") return new Response("Use POST (MCP streamable HTTP).", { status: 405, headers: { ...CORS, allow: "POST, OPTIONS" } });
