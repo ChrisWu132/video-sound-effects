@@ -17,14 +17,16 @@
 
   // A sentence that says free use comes back, and a time in the same sentence.
   const MONTH = "(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*", UNIT = "(?:s|m|h|d|sec(?:ond)?s?|min(?:ute)?s?|hours?|hrs?|days?|weeks?|months?)";
-  const TIME = re(`\\d{1,2}:\\d{2}|\\b\\d{1,2} ?[ap]\\.?m\\b|\\b(?:midnight|noon|tomorrow|tonight)\\b|\\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\\b|\\b(?:in|after|for|within|wait|another) (?:about |another |the next )?(?:\\d[\\d.]*|an?|a few|${WORDS}) ?${UNIT}\\b|\\d{4}-\\d{2}-\\d{2}|\\b${MONTH}\\.? \\d{1,2}\\b|\\b\\d{1,2} ${MONTH}\\b|\\b(?:\\d{1,2}(?:st|nd|rd|th)|first) (?:day )?(?:of|every|each)\\b|\\b(?:next|new|coming) (?:hour|day|week|month|billing)|\\b(?:start|end) of (?:the|each|every) `);
+  const TIME = re(`\\d{1,2}:\\d{2}|\\b\\d{1,2} ?[ap]\\.?m\\b|\\b(?:midnight|noon|tomorrow|tonight)\\b|\\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\\b|\\b(?:in|after|for|within|wait|another) (?:about |another |the next )?(?:\\d[\\d.]* ?|(?:an?|a few|${WORDS}) )${UNIT}\\b|\\d{4}-\\d{2}-\\d{2}|\\b${MONTH}\\.? \\d{1,2}\\b|\\b\\d{1,2} ${MONTH}\\b|\\b(?:\\d{1,2}(?:st|nd|rd|th)|first) (?:day )?(?:of|every|each)\\b|\\b(?:next|new|coming) (?:hour|day|week|month|billing)|\\b(?:start|end) of (?:the|each|every) `);
+  // Any other time, date or length of time: it may be the answer, so we say that we are not sure.
+  const WHEN = re(`${TIME.source}|(?:\\d ?|\\b(?:an?|few|${WORDS}) )${UNIT}\\b|\\b(?:next|new|each|every) (?:${UNIT}|cycle|period)\\b|\\b${MONTH}\\.? \\d|\\b\\d{1,2}(?:st|nd|rd|th)\\b|\\btoday\\b|\\b1[6-9]\\d{8}(?:\\d{3})?\\b`);
   const BACK = /\b(?:resets?|renews?|refresh(?:es)?|refills?|replenish(?:es|ed)?|restored?|returns?|again|back|regain|retry|wait|next|new|available|more|until|starts?)\b/i;
   const NEVER = /\bone[- ](?:time|off)\b|\b(?:not|n't|never) (?:reset|renew|refresh|refill|start again|come back)(?= *(?:[.!,;")]|$))/i;
   const reset = (t) => {
     const key = t.match(/"(?:retry_?-?after|resets?|next_reset|renews?)[^"]*"\s*:\s*"?\d[^",}\s]*/i); if (key) return { state: "yes", found: key[0] };
     const says = t.split(/(?<=[.!?;])\s+|\n|","/), yes = says.find((s) => NEVER.test(s) || (BACK.test(s) && TIME.test(s) && !/(?:not|n't|never) (?:reset|renew|refresh)/i.test(s)));
     if (yes) return { state: "yes", found: yes.trim() };
-    return { state: says.some((s) => /(?<!not |n't |never )\b(?:resets?|renews?|refresh(?:es)?|refills?)\b/i.test(s)) ? "unsure" : "no" };
+    return { state: WHEN.test(t) || says.some((s) => /(?<!not |n't |never )\b(?:resets?|renews?|refresh(?:es)?|refills?)\b/i.test(s)) ? "unsure" : "no" };
   };
 
   // "7 were not checked", "the rest was skipped", "5 of 12 rows were done", a list called not_looked_up. Anything else with a number or an item in it: we cannot tell.
@@ -50,7 +52,7 @@
       { key: "left", name: "What is not done", ...left(t), ask: "Does your message name what is missing?", no: "We did not see it. Give the number, and name the items.", unsure: "Not sure. Look for yourself: does it say what was not done?" },
       { key: "price", name: "The price", ...list(prices(t)), ask: "Is this what the paid plan costs?", no: "We did not see one. Say what the paid plan costs, and for how long." },
       { key: "link", name: "A link to the plans", ...list(links(t)), ask: "Is this the page with your plans?", no: "We did not see one. Give the full address of the page with your plans." },
-      { key: "reset", name: "When free use starts again", ...reset(t), ask: "Is the day, the time and the time zone clear?", no: "We did not see it. Say when free use starts again, or that it does not.", unsure: "It says that free use comes back. Look for yourself: does it say when?" },
+      { key: "reset", name: "When free use starts again", ...reset(t), ask: "Is the day, the time and the time zone clear?", no: "We did not see it. Say when free use starts again, or that it does not.", unsure: "Not sure. Look for yourself: does it say when free use starts again?" },
     ];
     const count = (s) => items.filter((i) => i.state === s).length, title = [["yes", "found"], ["no", "not found"], ["unsure", "not sure"]].filter(([s]) => count(s)).map(([s, w]) => `${count(s)} ${w}`).join(", ");
     return { items, title, draft: draft(t, items) };
