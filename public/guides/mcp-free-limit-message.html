@@ -35,7 +35,7 @@ ul{margin:0 0 14px;padding-left:20px;max-width:64ch}li{margin-bottom:6px}
 <p style="margin-top:16px">Everything in brackets is an example: put in your own facts. Send the work that was done along with the message, in a normal tool result. Do not use a JSON-RPC error for this: the <a href="https://modelcontextprotocol.io/specification/2025-11-25/server/tools">MCP specification</a> leaves it to each app whether the model sees those.</p>
 
 <div class="box" id="check"><h2>Check the message you have now</h2>
-<p>Paste what your tool returns when the free plan runs out. The check looks for four things the agent can pass on, and drafts what is missing.</p>
+<p>Paste what your tool returns when the free plan runs out. The check looks for a price and a link to your plans. For the other two points, what was not done and when free use starts again, it shows what it finds or asks you to look yourself. You also get a draft with blanks to fill in.</p>
 <label for="msg">Your message, as text or JSON</label><textarea id="msg" maxlength="5000" placeholder="Free quota used up." spellcheck="false" autocomplete="off"></textarea>
 <button class="btn go" id="go" type="button">Check it</button>
 <p class="small">It runs in your browser, by rules, without an AI model. What you paste is not sent or stored. It reads English only. It shows what it found, and you judge whether that is right.</p>
@@ -88,7 +88,7 @@ const list=el("ul");for(const i of r.items){const li=el("li",i.state);const s=el
 out.replaceChildren(el("h3","",r.title),list);
 if(!r.draft){out.append(el("p","soft","The check sees words, not what they mean. Answer the questions above yourself."));return}
 const head=el("div","copy"),b=el("button","btn quiet","Copy");b.type="button";head.append(el("h3","",r.draft.json?"Add this to your message":"A draft to finish"),b);b.addEventListener("click",()=>copy(b,r.draft.text));
-out.append(head,el("pre","",r.draft.text),el("p","small","Fill in what is in brackets. We do not know your numbers, so we left them open."))
+out.append(head,el("pre","",r.draft.text),el("p","small","Fill in what is in brackets: we do not know your numbers. Delete any sentence that repeats what your message already says."))
 out.lastChild.style.marginTop="12px"});
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Free limit reached: what your MCP tool should tell the agent","description":"A message to copy for when the free plan of your MCP server or API runs out, a free check of the one you have, and what Claude Code did with it in 20 test runs.","datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","name":"Anvol, Inc."},"mainEntityOfPage":"https://anvolworks.com/guides/mcp-free-limit-message"}</script>

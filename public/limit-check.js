@@ -1,5 +1,6 @@
 // The check on /guides/mcp-free-limit-message: does a "free limit reached" answer say the four things an agent can pass on?
-// It shows what it found and leaves the judging to the reader. Each point is "yes", "no" or "unsure".
+// It shows what it found and leaves the judging to the reader. Only the price and the link can be "no": the other two
+// can be put in too many ways, so when we do not find them we ask the reader to "look".
 // It runs in the browser, by rules. Nothing that is pasted here is sent or stored. English only. Tests: test/limit-check.test.mjs
 (() => {
   const WORDS = "one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|hundred|thousand";
@@ -18,19 +19,16 @@
   // A sentence that says free use comes back, and a time in the same sentence.
   const MONTH = "(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*", UNIT = "(?:s|m|h|d|sec(?:ond)?s?|min(?:ute)?s?|hours?|hrs?|days?|weeks?|months?)";
   const TIME = re(`\\d{1,2}:\\d{2}|\\b\\d{1,2} ?[ap]\\.?m\\b|\\b(?:midnight|noon|tomorrow|tonight)\\b|\\b(?:mon|tues|wednes|thurs|fri|satur|sun)day\\b|\\b(?:in|after|for|within|wait|another) (?:about |another |the next )?(?:\\d[\\d.]* ?|(?:an?|a few|${WORDS}) )${UNIT}\\b|\\d{4}-\\d{2}-\\d{2}|\\b${MONTH}\\.? \\d{1,2}\\b|\\b\\d{1,2} ${MONTH}\\b|\\b(?:\\d{1,2}(?:st|nd|rd|th)|first) (?:day )?(?:of|every|each)\\b|\\b(?:next|new|coming) (?:hour|day|week|month|billing)|\\b(?:start|end) of (?:the|each|every) `);
-  // Any other time, date or length of time: it may be the answer, so we say that we are not sure.
-  const WHEN = re(`${TIME.source}|(?:\\d ?|\\b(?:an?|few|${WORDS}) )${UNIT}\\b|\\b(?:next|new|each|every) (?:${UNIT}|cycle|period)\\b|\\b${MONTH}\\.? \\d|\\b\\d{1,2}(?:st|nd|rd|th)\\b|\\btoday\\b|\\b1[6-9]\\d{8}(?:\\d{3})?\\b`);
   const BACK = /\b(?:resets?|renews?|refresh(?:es)?|refills?|replenish(?:es|ed)?|restored?|returns?|again|back|regain|retry|wait|next|new|available|more|until|starts?)\b/i;
   const NEVER = /\bone[- ](?:time|off)\b|\b(?:not|n't|never) (?:reset|renew|refresh|refill|start again|come back)(?= *(?:[.!,;")]|$))/i;
   const reset = (t) => {
     const key = t.match(/"(?:retry_?-?after|resets?|next_reset|renews?)[^"]*"\s*:\s*"?\d[^",}\s]*/i); if (key) return { state: "yes", found: key[0] };
     const says = t.split(/(?<=[.!?;])\s+|\n|","/), yes = says.find((s) => NEVER.test(s) || (BACK.test(s) && TIME.test(s) && !/(?:not|n't|never) (?:reset|renew|refresh)/i.test(s)));
     if (yes) return { state: "yes", found: yes.trim() };
-    return { state: WHEN.test(t) || says.some((s) => /(?<!not |n't |never )\b(?:resets?|renews?|refresh(?:es)?|refills?)\b/i.test(s)) ? "unsure" : "no" };
+    return { state: "look" };
   };
 
-  // "7 were not checked", "the rest was skipped", "5 of 12 rows were done", a list called not_looked_up. Anything else with a number or an item in it: we cannot tell.
-  const ITEM = /\b(?:rows?|items?|results?|records?|files?|pages?|contacts?|leads?|emails?|names?|images?|documents?|urls?|domains?|compan(?:y|ies)|jobs?|entr(?:y|ies)|lines?|rest|remaining|others?|some|part(?:ly|ial)?|nothing|only|first|last|not)\b/i;
+  // "7 were not checked", "the rest was skipped", "5 of 12 rows were done", a list called not_looked_up.
   const LEFT = [
     re(`(?:(?<![$€£\\d,.])\\b(?:\\d[\\d,]*|${WORDS})|\\b(?:rest|others?|remaining|these|those))(?: (?!not\\b)[a-z]+){0,3} (?:(?:was|were|is|are|have|has)(?: been| still)? (?:not(?! enough)|skipped|locked|left out|missing|waiting)|(?:was|were|are|have)n't|could(?: not|n't) be)\\b`),
     re(`\\b\\d[\\d,]* ?(?:(?:out )?of|/) ?(?:the |your )?\\d[\\d,]* [a-z]+ (?:was|were) (?:only )?[a-z]+(?:ed|un|ne|nt)\\b`),
@@ -38,9 +36,7 @@
     /"(?:not_|un(?:processed|finished|checked)|remaining_(?:rows|items|results)|skipped|still_locked)\w*"\s*:\s*(?:\[\s*[^\]\s]|[1-9]|"[^"]+")/i,
   ];
   const left = (t) => {
-    const m = LEFT.map((r) => t.match(r)).find(Boolean); if (m) return { state: "yes", found: m[0] };
-    const rest = t.replace(LINK, " ").replace(MONEY, " ").replace(re(TIME.source, "gi"), " ").replace(/\b[45]\d\d\b/g, " ");
-    return { state: ITEM.test(rest) || re(`\\d|\\b(?:${WORDS})\\b`).test(rest) ? "unsure" : "no" };
+    const m = LEFT.map((r) => t.match(r)).find(Boolean); return m ? { state: "yes", found: m[0] } : { state: "look" };
   };
   const list = (found) => (found.length ? { state: "yes", found: [...new Set(found)].slice(0, 5).join(", ") } : { state: "no" });
 
@@ -49,16 +45,16 @@
     if (!t) return { empty: true };
     if (!/[a-z]{3}/i.test(t)) return { unread: true };
     const items = [
-      { key: "left", name: "What is not done", ...left(t), ask: "Does your message name what is missing?", no: "We did not see it. Give the number, and name the items.", unsure: "Not sure. Look for yourself: does it say what was not done?" },
+      { key: "left", name: "What is not done", ...left(t), ask: "Does your message name what is missing?", look: "Look for yourself: is it clear what was not done? Give the number, and name the items." },
       { key: "price", name: "The price", ...list(prices(t)), ask: "Is this what the paid plan costs?", no: "We did not see one. Say what the paid plan costs, and for how long." },
       { key: "link", name: "A link to the plans", ...list(links(t)), ask: "Is this the page with your plans?", no: "We did not see one. Give the full address of the page with your plans." },
-      { key: "reset", name: "When free use starts again", ...reset(t), ask: "Is the day, the time and the time zone clear?", no: "We did not see it. Say when free use starts again, or that it does not.", unsure: "Not sure. Look for yourself: does it say when free use starts again?" },
+      { key: "reset", name: "When free use starts again", ...reset(t), ask: "Is the day, the time and the time zone clear?", look: "Look for yourself: is it clear when? Give the day, the time and the time zone, or say that free use does not come back." },
     ];
-    const count = (s) => items.filter((i) => i.state === s).length, title = [["yes", "found"], ["no", "not found"], ["unsure", "not sure"]].filter(([s]) => count(s)).map(([s, w]) => `${count(s)} ${w}`).join(", ");
+    const count = (s) => items.filter((i) => i.state === s).length, title = [["yes", "found"], ["no", "not found"], ["look", "to check yourself"]].filter(([s]) => count(s)).map(([s, w]) => `${count(s)} ${w}`).join(", ");
     return { items, title, draft: draft(t, items) };
   }
 
-  // The pasted words stay as they are. What we did not see is added with blanks: we do not know the numbers and do not guess them.
+  // The pasted words stay as they are. What we did not find is added with blanks: we do not know the numbers and do not guess them.
   const ADD = {
     left: "[HOW MANY] of [HOW MANY] [ITEMS] were done. These were not: [LIST THEM].",
     reset: "The free plan covers [HOW MUCH] and starts again at [DATE, TIME AND TIME ZONE], so the rest can be done for free [BY WHEN].",
@@ -66,7 +62,7 @@
     link: "Plans: [FULL LINK TO YOUR PLANS PAGE].",
   };
   function draft(t, items) {
-    const gone = Object.keys(ADD).filter((k) => items.find((i) => i.key === k).state === "no");
+    const gone = Object.keys(ADD).filter((k) => items.find((i) => i.key === k).state !== "yes");
     if (!gone.length) return;
     const own = /\b(?:owner|up to you|your choice|you decide)\b/i.test(t) ? [] : ["Paying is the account owner's choice."], add = [...gone.map((k) => ADD[k]), ...own].join(" ");
     return /^[[{]/.test(t) ? { json: true, text: add } : { text: `${t}${/[.!?]$/.test(t) ? "" : "."} ${add}` };
