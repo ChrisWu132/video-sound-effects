@@ -264,7 +264,7 @@ ${G.map(([s, t]) => `<p><a href="/guides/${s}">${t}</a></p>`).join("\n")}
 <h2>For people who build MCP servers</h2>
 ${MCP.map(([s, t]) => `<p><a href="/guides/${s}">${t}</a></p>`).join("\n")}
 <!-- /links -->`));
-writeFileSync("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/agent-check", "/agent-call-optimization", "/agent-check-sample", "/get-listed", "/get-listed-sample", ...pages.map((p) => p.path), "/privacy", "/terms"].map((p) => `<url><loc>${HOST}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
+writeFileSync("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/agent-check", "/agent-call-optimization", "/agent-check-sample", "/get-listed", "/get-listed-sample", ...pages.map((p) => p.path), "/guides/mcp-free-limit-message", "/guides/aeo-vs-geo-vs-seo-vs-aco", "/privacy", "/terms", "/sample-report", "/what-agents-pick/paper-search"].map((p) => `<url><loc>${HOST}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync("public/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${HOST}/sitemap.xml\nSitemap: ${HOST}/games/sitemap.xml\nSitemap: ${HOST}/3d-models/sitemap.xml\nSitemap: ${HOST}/find/sitemap.xml\n`);
 const others = readFileSync("public/llms.txt", "utf8").match(/\n## Other tools[\s\S]*/)[0]; // written by hand in the file itself
 writeFileSync("public/llms.txt", `# Video Sound Effects
@@ -284,5 +284,7 @@ ${pages.filter((p) => p.path.startsWith("/guides") && !MCP.some(([s]) => p.path 
 
 ## For people who build MCP servers
 ${MCP.map(([s, t, d]) => `- [${t}](${HOST}/guides/${s}): ${d}`).join("\n")}
+- [MCP free limit reached: what your tool should tell the agent](${HOST}/guides/mcp-free-limit-message): A message to copy for when the free plan of your MCP server or API runs out, a free check of the one you have, and what Claude Code did with it in 20 test runs.
+- [AEO vs GEO vs SEO vs ACO: what is the difference?](${HOST}/guides/aeo-vs-geo-vs-seo-vs-aco): AEO and GEO get you named in an AI answer. ACO is about an AI agent using your tool and finishing the job. A comparison table, test results, and which to do first.
 ${others}`);
 console.log(`${pages.length} pages`);
