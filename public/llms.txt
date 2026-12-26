@@ -25,6 +25,7 @@ Every file with its length and peak: https://anvolworks.com/library.json (files 
 - [How to test an MCP server: curl, online, and with real agents](https://anvolworks.com/guides/test-mcp-server): Test a remote MCP server with three curl commands, what a 400, 401, 405 or 406 means, free online testers, and how to see whether an agent uses your tool.
 - [MCP server statistics: what live company servers leave out](https://anvolworks.com/guides/mcp-server-statistics): We scanned the public MCP servers of 2,270 companies on December 24, 2026. How many need a sign-in, lack instructions or titles, or leave inputs unexplained.
 - [MCP free limit reached: what your tool should tell the agent](https://anvolworks.com/guides/mcp-free-limit-message): A message to copy for when the free plan of your MCP server or API runs out, a free check of the one you have, and what Claude Code did with it in 20 test runs.
+- [AEO vs GEO vs SEO vs ACO: what is the difference?](https://anvolworks.com/guides/aeo-vs-geo-vs-seo-vs-aco): AEO and GEO get you named in an AI answer. ACO is about an AI agent using your tool and finishing the job. A comparison table, test results, and which to do first.
 
 ## Other tools on this site, all free to use from an agent, no key
 - [Find Buyers](https://anvolworks.com/find/): finds people asking for a product like yours or leaving a rival, on Hacker News, Bluesky and Lemmy. MCP: https://anvolworks.com/find/mcp
