@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fetched, rows } from "../src/usage.js";
+import { fetched, read, rows } from "../src/usage.js";
 
 const req = (q = "") => new Request("https://x.test/mcp" + q, { headers: { "user-agent": "claude-code/2.1 (cli)" } });
 const NOW = Date.parse("2026-12-22T19:37:02Z");
@@ -30,4 +30,20 @@ test("a fetched file counts unless our own page asked for it", () => {
   const get = (headers) => fetched(env, ctx, new Request("https://x.test/sounds/a.mp3", { headers }), "s", new Response("x"), NOW);
   get({ "user-agent": "curl/8" }); get({ "user-agent": "Mozilla/5.0", referer: "https://anvolworks.com/games/" });
   assert.deepEqual(saved, [["2026-12-22", "s", 0, "curl", "file"]]);
+});
+
+test("an opened page counts by who opened it, and a broken count does not stop the page", () => {
+  const saved = [], env = { USAGE: { prepare: () => ({ bind: (...r) => r }), batch: async (all) => saved.push(...all) } }, ctx = { waitUntil() {} };
+  const open = (path, ua, { method = "GET", status = 200, dest } = {}) => { saved.length = 0; read(env, ctx, new Request("https://x.test" + path, { method, headers: { "user-agent": ua, ...(dest && { "sec-fetch-dest": dest }) } }), "s", new Response(null, { status }), NOW); return saved.map((r) => r.slice(2)); };
+  const chrome = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36", document = { dest: "document" };
+  assert.deepEqual(open("/agent-check", chrome, document), [[0, "mozilla", "page:open:agent-check"]]);
+  assert.deepEqual(open("/agent-check?us=1", chrome, document), [[1, "mozilla", "page:open:agent-check"]]);
+  assert.deepEqual(open("/guides/mcp-free-limit-message", "Mozilla/5.0 (Linux; Android 9; CUBOT_X19) Chrome/120", document), [[0, "mozilla", "page:open:guides/mcp-free-limit-message"]]);
+  for (const [ua, client] of [[chrome, "browser-claim"], ["curl/8.7", "curl"], ["", "other"], ["alice@example.org/1", "other"], ["203.0.113.9", "other"], ["Mozilla/5.0 (compatible; alice@example.org-bot)", "bot:other"], ["Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", "bot:googlebot"], [chrome + " (Applebot/0.1; +http://www.apple.com/go/applebot)", "bot:applebot"], ["facebookexternalhit/1.1", "bot:facebookexternalhit"], ["Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ChatGPT-User/1.0; +https://openai.com/bot)", "chatgpt-user"]])
+    assert.equal(open("/get-listed", ua)[0][1], client);
+  for (const [path, more] of [["/agent-check", { method: "HEAD" }], ["/agent-check", { status: 404 }], ["/", {}], ["/agent-check/report", {}]]) assert.deepEqual(open(path, chrome, { ...document, ...more }), []);
+  for (const more of [{ "sec-purpose": "prefetch;prerender" }, { purpose: "Prefetch" }, { "user-agent": chrome + " ".repeat(400) + "Googlebot/2.1" }]) {
+    saved.length = 0; read(env, ctx, new Request("https://x.test/agent-check", { headers: { "user-agent": chrome, "sec-fetch-dest": "document", ...more } }), "s", new Response("x"), NOW); assert.equal(saved[0][3], "browser-claim");
+  }
+  env.USAGE.prepare = () => { throw new Error("no database"); }; open("/agent-check", chrome, document);
 });

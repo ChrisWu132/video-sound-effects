@@ -36,6 +36,30 @@ export function fetched(env, ctx, req, server, res, now = Date.now()) {
 // A person looked at the page for their set, or downloaded from it.
 export const opened = (env, ctx, req, server, what, now = Date.now()) => save(env, ctx, [[day(now), server, mine(req, env), short((req.headers.get("user-agent") || "").split(/[\/\s]/)[0], 40), what]]);
 
+// Someone opened one of these pages. Kept: the day, the page, and one word from the fixed lists below, never the visitor's own text.
+// "mozilla" is a real browser. "browser-claim" only says it is one (real browsers also send Sec-Fetch-Dest), or loaded the page ahead of a click that may never come.
+const OPENS = /^\/(agent-check|agent-check-sample|get-listed|guides\/mcp-free-limit-message|what-agents-pick\/paper-search)$/;
+const ASSISTANT = /(claude|chatgpt|perplexity|mistralai)-user/; // opens the page because a person asked
+const CRAWLER = /googlebot|google-inspectiontool|googleother|bingbot|bingpreview|duckduckbot|yandex|baiduspider|applebot|petalbot|bytespider|amazonbot|gptbot|oai-searchbot|claudebot|claude-searchbot|perplexitybot|ccbot|meta-externalagent|facebookexternalhit|telegrambot|twitterbot|linkedinbot|slackbot|discordbot|redditbot|ahrefsbot|semrushbot|mj12bot|dotbot|dataforseobot|glama|smithery|uptimerobot|headlesschrome|lighthouse/;
+const ROBOT = /(?<!cu)bot|crawl|spider|slurp|preview|compatible; (?!msie)|^whatsapp/; // Cubot is a phone
+const PROGRAM = /^(curl|wget|node|undici|axios|python-requests|python-urllib|python-httpx|python|go-http-client|okhttp|java|ruby|php|claude-code|codex|cursor)\b/;
+function program(req) {
+  const full = req.headers.get("user-agent") || "", ua = full.slice(0, 400).toLowerCase(), known = ua.match(ASSISTANT)?.[0];
+  if (known) return known;
+  const crawler = ua.match(CRAWLER)?.[0];
+  if (crawler || ROBOT.test(ua)) return "bot:" + (crawler || "other");
+  if (!ua.startsWith("mozilla/")) return ua.match(PROGRAM)?.[0] || "other";
+  const ahead = /prefetch|prerender|preview/i.test(`${req.headers.get("sec-purpose")} ${req.headers.get("purpose")}`);
+  return full.length <= 400 && !ahead && req.headers.get("sec-fetch-dest") === "document" ? "mozilla" : "browser-claim";
+}
+// Counting must never stop the page.
+export function read(env, ctx, req, server, res, now = Date.now()) {
+  try {
+    const name = new URL(req.url).pathname.match(OPENS)?.[1];
+    if (name && req.method === "GET" && res.status === 200) save(env, ctx, [[day(now), server, mine(req, env), short(program(req), 40), `page:open:${name}`]]);
+  } catch (e) { console.error(String(e)); }
+}
+
 // Payment links clicked on our pages say who clicked: "-us" is one of us, "-web" is anyone else. A link with neither was not clicked on a page.
 // x-ours is for numbers.mjs, which checks that our address is still right. No etag, or a browser would keep the page it got on another network.
 export function page(res, req, env) {
