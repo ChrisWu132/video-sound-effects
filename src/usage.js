@@ -50,7 +50,8 @@ function program(req) {
   if (crawler || ROBOT.test(ua)) return "bot:" + (crawler || "other");
   if (!ua.startsWith("mozilla/")) return ua.match(PROGRAM)?.[0] || "other";
   const ahead = /prefetch|prerender|preview/i.test(`${req.headers.get("sec-purpose")} ${req.headers.get("purpose")}`);
-  return full.length <= 400 && !ahead && req.headers.get("sec-fetch-dest") === "document" ? "mozilla" : "browser-claim";
+  const to = req.headers.get("sec-fetch-dest");
+  return full.length <= 400 && !ahead && (to === "document" || (to === "empty" && req.headers.get("sec-fetch-site") === "same-origin")) ? "mozilla" : "browser-claim"; // "empty" is what our own page sends, see step()
 }
 // Counting must never stop the page.
 export function read(env, ctx, req, server, res, now = Date.now()) {
@@ -60,13 +61,26 @@ export function read(env, ctx, req, server, res, now = Date.now()) {
   } catch (e) { console.error(String(e)); }
 }
 
+// How far a visitor got on one of these pages. The page's script sends it, so a program that only fetches the page is missing here even when it looks like a browser.
+// ran: the script ran. hand: first touch, key or scroll. button: a payment button was on the screen. pay: it was clicked. check: a check was started. The rest is how the check ended; offer means with a payment button.
+const STEP = /^(ran|hand|button|pay|check|offer|nothing|down|sign-in|unsure|error)$/;
+export async function step(env, ctx, req, server, now = Date.now()) {
+  try {
+    const [path, what] = (await req.text()).slice(0, 200).split(" "), name = path.match(OPENS)?.[1];
+    if (name && STEP.test(what)) save(env, ctx, [[day(now), server, mine(req, env), short(program(req), 40), `page:step:${name}:${what}`]]);
+  } catch (e) { console.error(String(e)); }
+  return new Response(null, { status: 204 });
+}
+
 // Payment links clicked on our pages say who clicked: "-us" is one of us, "-web" is anyone else. A link with neither was not clicked on a page.
 // x-ours is for numbers.mjs, which checks that our address is still right. No etag, or a browser would keep the page it got on another network.
+const STEPS = `;{const tell=(w)=>navigator.sendBeacon("/step"+(/[?&]us=1\\b/.test(location.search)?"?us=1":""),location.pathname+" "+w),hand=["pointerdown","keydown","wheel","touchmove"],moved=()=>{hand.forEach((t)=>removeEventListener(t,moved,true));tell("hand")};tell("ran");hand.forEach((t)=>addEventListener(t,moved,{capture:true,passive:true}));
+addEventListener("click",(e)=>{if(e.target.closest?.('a[href*="buy.stripe.com"]'))tell("pay")},true);const io=new IntersectionObserver((l)=>{if(l.some((e)=>e.isIntersecting)){io.disconnect();tell("button")}});document.querySelectorAll('a[href*="buy.stripe.com"]').forEach((a)=>io.observe(a))}`;
 export function page(res, req, env) {
   if (!/^text\/html/.test(res.headers.get("content-type") || "")) return res;
   const ours = mine(req, env), out = new Response(res.body, res);
   out.headers.delete("etag"); if (ours) out.headers.set("x-ours", "1");
   // ?from=mcp: the visitor came from the link in a tool's answer, so the mark gets "-mcp" too.
-  const script = `<script>for(const t of["mousedown","click"])addEventListener(t,(e)=>{const a=e.button!==2&&e.target.closest?.('a[href*="client_reference_id="]');if(a&&/[?&]from=mcp\\b/.test(location.search)&&!/-mcp(-us|-web)?$/.test(a.href))a.href=a.href.replace(/(-us|-web)?$/,"-mcp$1");if(a&&!/-(us|web)$/.test(a.href))a.href+="${ours ? "-us" : "-web"}"},true)</script>`;
+  const script = `<script>for(const t of["mousedown","click"])addEventListener(t,(e)=>{const a=e.button!==2&&e.target.closest?.('a[href*="client_reference_id="]');if(a&&/[?&]from=mcp\\b/.test(location.search)&&!/-mcp(-us|-web)?$/.test(a.href))a.href=a.href.replace(/(-us|-web)?$/,"-mcp$1");if(a&&!/-(us|web)$/.test(a.href))a.href+="${ours ? "-us" : "-web"}"},true)${OPENS.test(new URL(req.url).pathname) ? STEPS : ""}</script>`;
   return new HTMLRewriter().onDocument({ end(e) { e.append(script, { html: true }); } }).transform(out);
 }

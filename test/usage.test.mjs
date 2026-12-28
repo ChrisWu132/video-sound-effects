@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fetched, read, rows } from "../src/usage.js";
+import { fetched, read, rows, step } from "../src/usage.js";
 
 const req = (q = "") => new Request("https://x.test/mcp" + q, { headers: { "user-agent": "claude-code/2.1 (cli)" } });
 const NOW = Date.parse("2026-12-22T19:37:02Z");
@@ -47,4 +47,12 @@ test("an opened page counts by who opened it, and a broken count does not stop t
     saved.length = 0; read(env, ctx, new Request("https://x.test/agent-check", { headers: { "user-agent": chrome, "sec-fetch-dest": "document", ...more } }), "s", new Response("x"), NOW); assert.equal(saved[0][3], "browser-claim");
   }
   env.USAGE.prepare = () => { throw new Error("no database"); }; open("/agent-check", chrome, document);
+});
+
+test("how far a visitor got is counted in our own words only", async () => {
+  const saved = [], env = { USAGE: { prepare: () => ({ bind: (...r) => r }), batch: async (all) => saved.push(...all) } }, ctx = { waitUntil() {} };
+  const send = async (body, q = "") => { saved.length = 0; await step(env, ctx, new Request("https://x.test/step" + q, { method: "POST", body, headers: { "user-agent": "Mozilla/5.0 Chrome/143", "sec-fetch-dest": "empty", "sec-fetch-site": "same-origin" } }), "s", NOW); return saved.map((r) => r.slice(2)); };
+  assert.deepEqual(await send("/get-listed offer"), [[0, "mozilla", "page:step:get-listed:offer"]]);
+  assert.deepEqual(await send("/agent-check ran", "?us=1"), [[1, "mozilla", "page:step:agent-check:ran"]]);
+  for (const bad of ["", "/get-listed", "/get-listed https://secret.example/mcp", "/nothing ran", "ran"]) assert.deepEqual(await send(bad), []);
 });
