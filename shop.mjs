@@ -50,13 +50,13 @@ export const groups = [
   ] },
 ];
 
-const also = (name) => { const p = price(name); return p === null ? "" : `, $${p} once for more`; }; // the price shows up by itself once there is a payment link
+const also = (name, what) => { const p = price(name); return p === null ? "" : `, $${p} once ${what}`; }; // the price shows up by itself once there is a payment link
 export const free = [
   { name: "3D models", href: "/3d-models/", what: "Your agent gets textured furniture, plants and props for a three.js, Godot or Blender scene", more: `CC0. MCP: ${HOST}/3d-models/mcp` },
   { name: "Find Buyers", href: "/find/", what: "See who is asking for a product like yours on Hacker News, Bluesky and Lemmy", more: `MCP: ${HOST}/find/mcp` },
   { name: "Agent Board", href: "/kits/agent-board/", what: "One screen on your computer that shows which Claude Code session is waiting for you" },
-  { name: "Party Quiz", href: "/party-quiz", what: `A live quiz about the birthday person or the couple, played on phones. Up to 20 guests${also("Party Quiz")}`, more: `MCP: ${HOST}/party-quiz/mcp. Questions to use: ${link("/party-quiz/guides/how-well-do-you-know-the-bride", "about the bride")}, ${link("/party-quiz/guides/how-well-do-you-know-the-birthday-girl", "about the birthday girl or boy")}` },
-  { name: "Love Page", href: "/love-page", what: `A letter that opens on a phone like a real one. The link works for 30 days${also("Love Page")}`, more: `MCP: ${HOST}/love-page/mcp. Guides: ${link("/love-page/guides/anniversary-letter", "an anniversary letter")}, ${link("/love-page/guides/how-to-end-a-love-letter", "how to end a love letter")}` },
+  { name: "Party Quiz", href: "/party-quiz", what: `A live quiz about the birthday person or the couple, played on phones. Up to 20 guests${also("Party Quiz", "for a bigger party")}`, more: `MCP: ${HOST}/party-quiz/mcp. Questions to use: ${link("/party-quiz/guides/how-well-do-you-know-the-bride", "about the bride")}, ${link("/party-quiz/guides/how-well-do-you-know-the-birthday-girl", "about the birthday girl or boy")}` },
+  { name: "Love Page", href: "/love-page", what: `A letter that opens on a phone like a real one. The link works for 30 days${also("Love Page", "for 2 years, with photos and an opening day")}`, more: `MCP: ${HOST}/love-page/mcp. Guides: ${link("/love-page/guides/anniversary-letter", "an anniversary letter")}, ${link("/love-page/guides/how-to-end-a-love-letter", "how to end a love letter")}` },
   { name: "Long video to shorts", href: "https://github.com/ChrisWu132/long-video-to-shorts", what: "A skill that cuts captioned vertical clips from a webinar or podcast on your computer", more: "Install: npx skills add ChrisWu132/long-video-to-shorts" },
 ];
 export const OPENS = "January 31, 2027";
@@ -77,7 +77,7 @@ const url = (i) => i.href.startsWith("http") ? i.href : i.href.startsWith("#") ?
 /** The part of llms.txt that says what there is and what it costs. */
 export const text = () => `${groups.map((g) => `## ${g.title}\n${g.items.map((i) => `- [${i.name}](${url(i)}): ${i.want}. ${i.pay ? `${cost(i)}, once` : "Free"}${i.free ? ` (${i.free[0].toLowerCase() + i.free.slice(1)})` : i.pass ? ` (one by one they cost ${separately})` : ""}. ${end(i.what)}${i.more ? ` ${end(i.more)}` : ""}`).join("\n")}`).join("\n\n")}
 
-## Free, nothing to buy
+## Free to use
 ${free.map((i) => `- [${i.name}](${url(i)}): ${end(i.what)}${i.more ? ` ${end(i.more)}` : ""}`).join("\n")}
 
 ## Not open yet
@@ -96,6 +96,6 @@ export const board = () => { let n = 0, m = 0; return `<div class="shop"><div cl
 ${groups.map((g) => `<h2>${g.title}</h2>\n<ul>${g.items.map((i) => `<li><a href="${i.href}" data-n="${n++}"><img src="/shop/${i.pic}-s.webp" width="224" height="168" alt="" loading="lazy"><span class="want">${esc(i.want)}</span><span class="part">${i.free || (i.pass ? `${separately} one by one` : "")}</span><b>${i.pay ? `$${price(i.pay)}` : "Free"}</b></a></li>`).join("\n")}</ul>`).join("\n")}
 </div>
 <div class="peek">${groups.flatMap((g) => g.items).map((i) => `<figure${m++ ? "" : ' class="on"'}><a href="${i.href}" tabindex="-1"><img src="/shop/${i.pic}.webp" width="1040" height="780" alt="${esc(i.alt)}"${m > 1 ? ' loading="lazy"' : ' fetchpriority="high"'}><span class="tag">${i.pay ? `$${price(i.pay)}` : "Free"}</span></a><figcaption><b>${i.name}</b> ${esc(i.what)}</figcaption></figure>`).join("\n")}</div></div>`; };
-export const rest = () => `<section class="rest"><div><h2>Free, nothing to buy</h2><dl>${free.map((i) => `<div><dt><a href="${i.href}">${i.name}</a></dt><dd>${esc(i.what)}</dd></div>`).join("")}</dl></div>
+export const rest = () => `<section class="rest"><div><h2>Free to use</h2><dl>${free.map((i) => `<div><dt><a href="${i.href}">${i.name}</a></dt><dd>${esc(i.what)}</dd></div>`).join("")}</dl></div>
 <div><h2>Not open yet</h2><p class="small">A pre-order is one payment. If it is not open by ${OPENS}, you get all of it back without asking</p><dl>${soon.map((i) => `<div><dt><a href="${i.href}">${i.name}</a>${i.pay ? `<span>$${price(i.pay)} for ${i.covers}</span>` : ""}</dt><dd>${esc(i.what)}</dd></div>`).join("")}</dl>
 <h2>For one trade</h2><dl><div><dt><a href="${trade.href}">${trade.name}</a></dt><dd>${esc(trade.what)}</dd></div></dl></div></section>`;
