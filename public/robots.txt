@@ -5,3 +5,4 @@ Sitemap: https://anvolworks.com/sitemap.xml
 Sitemap: https://anvolworks.com/games/sitemap.xml
 Sitemap: https://anvolworks.com/3d-models/sitemap.xml
 Sitemap: https://anvolworks.com/find/sitemap.xml
+Sitemap: https://anvolworks.com/kits/sitemap.xml
