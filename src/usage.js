@@ -43,14 +43,14 @@ const ASSISTANT = /(claude|chatgpt|perplexity|mistralai)-user/; // opens the pag
 const CRAWLER = /googlebot|google-inspectiontool|googleother|bingbot|bingpreview|duckduckbot|yandex|baiduspider|applebot|petalbot|bytespider|amazonbot|gptbot|oai-searchbot|claudebot|claude-searchbot|perplexitybot|ccbot|meta-externalagent|facebookexternalhit|telegrambot|twitterbot|linkedinbot|slackbot|discordbot|redditbot|ahrefsbot|semrushbot|mj12bot|dotbot|dataforseobot|glama|smithery|uptimerobot|headlesschrome|lighthouse/;
 const ROBOT = /(?<!cu)bot|crawl|spider|slurp|preview|compatible; (?!msie)|^whatsapp/; // Cubot is a phone
 const PROGRAM = /^(curl|wget|node|undici|axios|python-requests|python-urllib|python-httpx|python|go-http-client|okhttp|java|ruby|php|claude-code|codex|cursor)\b/;
-function program(req, dest = "document") {
+function program(req) {
   const full = req.headers.get("user-agent") || "", ua = full.slice(0, 400).toLowerCase(), known = ua.match(ASSISTANT)?.[0];
   if (known) return known;
   const crawler = ua.match(CRAWLER)?.[0];
   if (crawler || ROBOT.test(ua)) return "bot:" + (crawler || "other");
   if (!ua.startsWith("mozilla/")) return ua.match(PROGRAM)?.[0] || "other";
   const ahead = /prefetch|prerender|preview/i.test(`${req.headers.get("sec-purpose")} ${req.headers.get("purpose")}`);
-  return full.length <= 400 && !ahead && req.headers.get("sec-fetch-dest") === dest ? "mozilla" : "browser-claim";
+  return full.length <= 400 && !ahead && req.headers.get("sec-fetch-dest") === "document" ? "mozilla" : "browser-claim";
 }
 // Counting must never stop the page.
 export function read(env, ctx, req, server, res, now = Date.now()) {
@@ -58,14 +58,6 @@ export function read(env, ctx, req, server, res, now = Date.now()) {
     const name = new URL(req.url).pathname.match(OPENS)?.[1];
     if (name && req.method === "GET" && res.status === 200) save(env, ctx, [[day(now), server, mine(req, env), short(program(req), 40), `page:open:${name}`]]);
   } catch (e) { console.error(String(e)); }
-}
-
-// Someone clicked "Email me when it opens" on a page of a product that is not open yet. The page only says that it was clicked; the email itself never passes here.
-export function clicked(env, ctx, req, server, now = Date.now()) {
-  const name = req.method === "POST" && new URL(req.url).pathname.match(/^\/((?:client-posts|letters|screens|app-words)\/notify)$/)?.[1];
-  if (!name) return false;
-  try { save(env, ctx, [[day(now), server, mine(req, env), short(program(req, "empty"), 40), `page:open:${name}`]]); } catch (e) { console.error(String(e)); }
-  return true;
 }
 
 // Payment links clicked on our pages say who clicked: "-us" is one of us, "-web" is anyone else. A link with neither was not clicked on a page.

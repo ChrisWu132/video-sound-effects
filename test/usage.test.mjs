@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { clicked, fetched, read, rows } from "../src/usage.js";
+import { fetched, read, rows } from "../src/usage.js";
 
 const req = (q = "") => new Request("https://x.test/mcp" + q, { headers: { "user-agent": "claude-code/2.1 (cli)" } });
 const NOW = Date.parse("2026-12-22T19:37:02Z");
@@ -47,12 +47,4 @@ test("an opened page counts by who opened it, and a broken count does not stop t
     saved.length = 0; read(env, ctx, new Request("https://x.test/agent-check", { headers: { "user-agent": chrome, "sec-fetch-dest": "document", ...more } }), "s", new Response("x"), NOW); assert.equal(saved[0][3], "browser-claim");
   }
   env.USAGE.prepare = () => { throw new Error("no database"); }; open("/agent-check", chrome, document);
-});
-
-test("a click on Email me when it opens counts per product, and only a sent click", () => {
-  const saved = [], env = { USAGE: { prepare: () => ({ bind: (...r) => r }), batch: async (all) => saved.push(...all) } }, ctx = { waitUntil() {} };
-  const click = (path, method = "POST", dest = "empty") => clicked(env, ctx, new Request("https://x.test" + path, { method, headers: { "user-agent": "Mozilla/5.0 Chrome/143.0.0.0", "sec-fetch-dest": dest } }), "s", NOW);
-  assert.ok(click("/client-posts/notify") && click("/letters/notify?us=1") && click("/letters/notify", "POST", "document") && click("/screens/notify") && click("/app-words/notify"));
-  assert.deepEqual(saved.map((r) => r.slice(2)), [[0, "mozilla", "page:open:client-posts/notify"], [1, "mozilla", "page:open:letters/notify"], [0, "browser-claim", "page:open:letters/notify"], [0, "mozilla", "page:open:screens/notify"], [0, "mozilla", "page:open:app-words/notify"]]);
-  assert.ok(!click("/letters/notify", "GET") && !click("/letters", "POST") && !click("/games/notify")); assert.equal(saved.length, 5);
 });
