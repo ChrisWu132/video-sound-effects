@@ -14,6 +14,7 @@ p{margin:0}.lead{font-size:19px;line-height:1.55;color:var(--soft);max-width:34e
 a{color:var(--key);text-underline-offset:3px;text-decoration-thickness:1px}
 section{padding:96px 0 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font:500 16px/1 "Instrument Sans",sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--key);color:#fff;transition:background-color .15s var(--ease),transform .15s var(--ease)}.btn:hover{background:#8c2f21}.btn:active{transform:scale(.98)}
+.pre{display:grid;gap:12px;justify-items:start;padding:20px 22px;background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line);font-size:16px;line-height:1.5}.pre b{font-weight:600}.pre .btn{margin-top:4px}
 .btn.quiet{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.btn.quiet:hover{background:var(--raise)}
 :focus-visible{outline:2px solid var(--key);outline-offset:3px}
 .code{display:flex;align-items:center;gap:12px;background:var(--desk);color:#f0eadd;border-radius:10px;padding:0 6px 0 18px;min-height:52px;font:14px/1.5 var(--mono);min-width:0}
