@@ -1,0 +1,242 @@
+Add this screen to my Expo app. Follow the guide, rewrite the text for what my app does, and tell me what you changed.
+
+=== GUIDE ===
+# PressedPlant (free)
+
+Onboarding for a plant, bird, nature, food or journal app. One long page to scroll instead of cards to swipe. A plant grows from flower to root beside the text, printed like a cyanotype.
+
+Install: `npx expo install react-native-svg react-native-safe-area-context expo-font @expo-google-fonts/newsreader`
+
+```tsx
+<PressedPlant
+  onStart={async () => { await Camera.requestCameraPermissionsAsync(); router.replace('/scan'); }}
+  onSkip={() => router.replace('/')}
+/>
+```
+
+Change:
+1. The four blocks of text in the page. Keep four, and keep them in this order: what it does, how to do it well, how far to trust it, what stays.
+2. The sample result (91% and 6%). It is invented. Show a real result from your app, and keep the warning if a mistake can hurt someone.
+3. The button text and the line under it. It says the phone asks about the camera next. If you ask for something else, say that.
+
+Keep: the stem runs on the right of text 1, 2 and 4 and on the left of text 3 (`s.right`). If you move a block to the other side, change `stops` in `drawPlant` too.
+
+Colors: `BLUE` and `PAPER`. `RAW` is the pale coating before the print develops. The drawing follows the height of the text by itself.
+
+=== FILE: PressedPlant.tsx ===
+// Pressed Plant: onboarding for a plant, bird, nature or journal app.
+// One long page instead of swiped cards. A single plant runs from the flower at the top to the root at the bottom, printed like a cyanotype.
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AccessibilityInfo, Animated, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useFonts } from 'expo-font';
+import { Newsreader_400Regular } from '@expo-google-fonts/newsreader/400Regular';
+import { Newsreader_400Regular_Italic } from '@expo-google-fonts/newsreader/400Regular_Italic';
+import { Newsreader_500Medium } from '@expo-google-fonts/newsreader/500Medium';
+
+type Props = {
+  /** Called when the person taps the main button. Ask for camera access here. */
+  onStart: () => void;
+  /** Called by "Look around first". */
+  onSkip: () => void;
+};
+
+const BLUE = '#12406b', PAPER = '#eef3f4', PALE = '#c3d6e2', RAW = '#a9b184';
+// Room for each part of the plant, in points. The text sits in the gaps between leaves.
+const PART = { flower: 344, leaf: 232, root: 316 };
+
+export default function PressedPlant({ onStart, onSkip }: Props) {
+  const inset = useSafeAreaInsets();
+  const [ready, failed] = useFonts({ Newsreader_400Regular, Newsreader_400Regular_Italic, Newsreader_500Medium });
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  const [marks, setMarks] = useState<Record<string, [number, number]>>({}); // top and bottom of each block
+  const print = useRef(new Animated.Value(0)).current;
+  const shown = ready || !!failed;
+
+  // The print develops once: from the pale coating to blue. No motion if the phone asks for less.
+  useEffect(() => {
+    if (!shown) return;
+    let live = true;
+    AccessibilityInfo.isReduceMotionEnabled().then((still) => {
+      if (live) Animated.timing(print, { toValue: 1, duration: still ? 0 : 1400, delay: still ? 0 : 200, useNativeDriver: true }).start();
+    });
+    return () => { live = false; };
+  }, [shown, print]);
+
+  const mark = (name: string) => (e: { nativeEvent: { layout: { y: number; height: number } } }) => {
+    const { y, height } = e.nativeEvent.layout;
+    setMarks((m) => (m[name]?.[0] === y && m[name][1] === y + height ? m : { ...m, [name]: [y, y + height] }));
+  };
+  const plant = useMemo(
+    () => (size.w && Object.keys(marks).length === 6 ? drawPlant(size.w, size.h, marks) : null),
+    [size, marks],
+  );
+  if (!shown) return <View style={{ flex: 1, backgroundColor: BLUE }} />;
+
+  return (
+    <View style={{ flex: 1, backgroundColor: BLUE }}>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <View style={{ paddingTop: inset.top + 8, paddingBottom: 8 }} onLayout={(e) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
+          {plant ? (
+            <Svg width={size.w} height={size.h} style={StyleSheet.absoluteFill} pointerEvents="none" accessible={false}>
+              <Path d={plant.soft} fill={PAPER} opacity={0.42} />
+              <Path d={plant.solid} fill={PAPER} opacity={0.94} />
+              <Path d={plant.lines} stroke={PAPER} strokeWidth={1.4} strokeLinecap="round" fill="none" opacity={0.94} />
+              <Path d={plant.veins} stroke={BLUE} strokeWidth={0.8} fill="none" opacity={0.7} />
+            </Svg>
+          ) : null}
+
+          <View onLayout={mark('flower')} style={{ height: PART.flower }} />
+          <View onLayout={mark('text1')} style={s.text}>
+            <Text accessibilityRole="header" maxFontSizeMultiplier={1.3} style={s.title}>Name the plants you walk past</Text>
+            <Text style={s.body}>Photograph a leaf or a flower and we look it up. Scroll down the stem.</Text>
+          </View>
+
+          <View style={{ height: PART.leaf }} />
+          <View onLayout={mark('text2')} style={s.text}>
+            <Text accessibilityRole="header" style={s.head}>One leaf, up close</Text>
+            <Text style={s.body}>Fill the frame with a single leaf. It tells us more than the whole bush does.</Text>
+          </View>
+
+          <View style={{ height: PART.leaf }} />
+          <View onLayout={mark('text3')} style={[s.text, s.right]}>
+            <Text accessibilityRole="header" style={s.head}>We say how sure we are</Text>
+            <View style={s.guess}><Text style={s.latin}>Anthriscus sylvestris</Text><Text style={s.share}>91%</Text></View>
+            <Text style={s.small}>Cow parsley</Text>
+            <View style={s.guess}><Text style={s.latin}>Conium maculatum</Text><Text style={s.share}>6%</Text></View>
+            <Text style={s.small}>Hemlock, which is poisonous</Text>
+            <Text style={[s.body, { marginTop: 16 }]}>Lookalikes happen. Never eat a plant because an app named it.</Text>
+          </View>
+
+          <View style={{ height: PART.leaf }} />
+          <View onLayout={mark('text4')} style={s.text}>
+            <Text accessibilityRole="header" style={s.head}>Every find is kept</Text>
+            <Text style={s.body}>With the day, the place and your photo, so you can find that hedge again in spring.</Text>
+          </View>
+
+          <View onLayout={mark('root')} style={{ height: PART.root }} />
+        </View>
+      </ScrollView>
+      <View style={[s.end, { paddingBottom: inset.bottom + 4 }]}>
+        <Pressable accessibilityRole="button" onPress={onStart} style={({ pressed }) => [s.button, pressed && { opacity: 0.8 }]}>
+          <Text maxFontSizeMultiplier={1.3} style={s.buttonText}>Photograph my first plant</Text>
+        </Pressable>
+        <Pressable accessibilityRole="button" onPress={onSkip} style={s.later}><Text style={s.link}>Look around first</Text></Pressable>
+      </View>
+      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: RAW, opacity: print.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }) }]} />
+    </View>
+  );
+}
+
+// ---- The drawing. Same numbers in, same plant out. ----
+const f = (n: number) => n.toFixed(1);
+const wave = (i: number) => Math.sin(i * 12.9898) * 0.5 + Math.sin(i * 4.137) * 0.5; // -1 to 1, repeatable
+
+/** A pointed leaflet from (x, y), `len` long, turned to `a`. */
+function blade(x: number, y: number, a: number, len: number, wide: number) {
+  const at = (l: number, w: number) => `${f(x + Math.cos(a) * l - Math.sin(a) * w)} ${f(y + Math.sin(a) * l + Math.cos(a) * w)}`;
+  return `M${at(0, 0)}C${at(len * 0.25, wide)} ${at(len * 0.65, wide * 0.8)} ${at(len, 0)}C${at(len * 0.65, -wide * 0.8)} ${at(len * 0.25, -wide)} ${at(0, 0)}Z`;
+}
+/** A fern-like leaf: a curved rib with cut leaflets, longest a third of the way up. */
+function frond(x: number, y: number, a: number, len: number, bend: number, seed: number) {
+  let solid = '', soft = '', lines = `M${f(x)} ${f(y)}`, px = x, py = y;
+  const n = Math.max(9, Math.round(len / 20));
+  for (let i = 1; i <= n; i++) {
+    const t = i / n, dir = a + bend * t;
+    px += Math.cos(dir) * (len / n); py += Math.sin(dir) * (len / n);
+    lines += `L${f(px)} ${f(py)}`;
+    if (i < 3) continue;
+    const l = len * 0.37 * Math.pow(Math.sin(Math.PI * Math.pow(1 - t * 0.94, 1.7)), 0.8) + 5;
+    for (const side of [-1, 1]) {
+      const out = dir + side * (1.12 - t * 0.3) + wave(seed + i * side) * 0.07;
+      const k = Math.max(2, Math.round(l / 8.5));
+      for (let j = 1; j <= k; j++) {
+        const u = (j - 0.4) / k, bx = px + Math.cos(out) * l * u, by = py + Math.sin(out) * l * u;
+        const small = Math.min(10.5, l * 0.26) * (1 - u * 0.55) + 2;
+        for (const q of [-1, 1]) solid += blade(bx, by, out + q * 0.8, small, small * 0.23);
+      }
+      solid += blade(px, py, out, l * 1.05, 1.3);
+      soft += blade(px, py, out, l * 0.92, Math.min(9, l * 0.15));
+    }
+  }
+  return { solid: solid + blade(px, py, a + bend, 12, 2.4), soft, lines };
+}
+function drawPlant(w: number, h: number, m: Record<string, [number, number]>) {
+  let solid = '', soft = '', lines = '', veins = '';
+  const top = m.flower[0] + 186, bottom = m.root[0] + 108;
+  // The stem runs beside each block of text and only crosses the page where the leaves are.
+  const R = 0.9, L = 0.1;
+  const stops: [number, number][] = [
+    [top, 0.5], [m.text1[0] - 4, R], [m.text1[1], R + 0.02], [m.text2[0], R], [m.text2[1] - 24, R],
+    [m.text3[0] + 40, L], [m.text3[1] - 40, L], [m.text4[0] + 24, R], [m.text4[1] - 36, R], [bottom, 0.5],
+  ];
+  const stem = (y: number) => {
+    for (let i = 1; i < stops.length; i++) if (y <= stops[i][0]) {
+      const [y0, x0] = stops[i - 1], [y1, x1] = stops[i], t = Math.max(0, (y - y0) / (y1 - y0)), e = t * t * (3 - 2 * t);
+      return w * (x0 + (x1 - x0) * e);
+    }
+    return w * 0.5;
+  };
+  // Drawn as a line of growing width, so it stays even where it crosses the page.
+  let left = '', right = '';
+  for (let y = top; y <= bottom; y += 6) {
+    const t = (y - top) / (bottom - top), half = 1.5 + t * 3.2;
+    const dx = stem(y + 3) - stem(y - 3), k = 6 / Math.hypot(dx, 6), ox = half * k, oy = (half * k * dx) / 6;
+    left += `${left ? 'L' : 'M'}${f(stem(y) - ox)} ${f(y + oy)}`; right = `L${f(stem(y) + ox)} ${f(y - oy)}` + right;
+  }
+  solid += `${left}${right}Z`;
+
+  // Flower head: rays, each ending in a small cluster.
+  const cx = stem(top), rays = 15, reach = Math.min(142, w * 0.36);
+  for (let i = 0; i < rays; i++) {
+    const a = -Math.PI / 2 + ((i - (rays - 1) / 2) / rays) * 2.75, r = reach + wave(i) * 16;
+    const ex = cx + Math.cos(a) * r * 1.02, ey = top + Math.sin(a) * r;
+    lines += `M${f(cx)} ${f(top)}Q${f(cx + Math.cos(a) * r * 0.42)} ${f(top + Math.sin(a) * r * 0.72)} ${f(ex)} ${f(ey)}`;
+    for (let j = 0; j < 11; j++) {
+      const b = a + ((j - 5) / 11) * 2.9, q = 19 + wave(i * 7 + j) * 4, fx = ex + Math.cos(b) * q, fy = ey + Math.sin(b) * q;
+      lines += `M${f(ex)} ${f(ey)}L${f(fx)} ${f(fy)}`;
+      for (let p = 0; p < 5; p++) solid += blade(fx, fy, b + (p * Math.PI * 2) / 5, 5.2, 2.1);
+    }
+  }
+  for (let i = 0; i < 5; i++) solid += blade(cx, top, Math.PI / 2 + (i - 2) * 0.62, 24, 2.6);
+
+  const add = (p: { solid: string; soft: string; lines: string }) => { solid += p.solid; soft += p.soft; lines += p.lines; };
+  const big = Math.min(w * 0.74, 320);
+  // The leaves fill the gaps between the texts.
+  const y1 = m.text1[1] + 128, y2 = m.text2[1] + 92, y3 = m.text3[1] + 146;
+  add(frond(stem(y1), y1, Math.PI + 0.1, big, -0.2, 1));
+  add(frond(stem(y2), y2, Math.PI - 0.22, big * 0.72, 0.5, 2));
+  add(frond(stem(y2 + 46), y2 + 46, 0.16, big * 0.56, -0.5, 42));
+  add(frond(stem(y3), y3, -0.5, big * 0.6, 0.35, 3));
+  add(frond(stem(y3 - 52), y3 - 52, -0.95, big * 0.4, 0.5, 43));
+
+  // Root: one tap root and hair roots.
+  const rx = stem(bottom), ry = bottom - 6;
+  solid += `M${f(rx - 6)} ${f(ry)}C${f(rx - 20)} ${f(ry + 26)} ${f(rx - 12)} ${f(ry + 84)} ${f(rx + 10)} ${f(ry + 188)}C${f(rx + 8)} ${f(ry + 96)} ${f(rx + 22)} ${f(ry + 28)} ${f(rx + 6)} ${f(ry)}Z`;
+  for (let i = 0; i < 26; i++) {
+    const side = i % 2 ? 1 : -1, y = ry + 16 + i * 5.6, l = (96 - i * 2.4) * (0.7 + 0.3 * wave(i + 3)), x = rx + (i / 26) * 6;
+    lines += `M${f(x)} ${f(y)}q${f(side * l * 0.5)} ${f(4 + wave(i) * 10)} ${f(side * l)} ${f(26 + wave(i * 3) * 22)}`;
+    if (l > 48) lines += `M${f(x + side * l * 0.5)} ${f(y + 9)}q${f(side * 12)} ${f(12)} ${f(side * 16)} ${f(30)}`;
+  }
+  for (let i = 0; i < 7; i++) veins += `M${f(rx - 9)} ${f(ry + 18 + i * 13)}q8 3 ${f(17 - i)} 0`;
+
+  return { solid, soft, lines, veins };
+}
+
+const s = StyleSheet.create({
+  text: { marginLeft: 24, width: '74%' },
+  right: { marginLeft: '20%' },
+  title: { fontFamily: 'Newsreader_400Regular', fontSize: 38, lineHeight: 41, letterSpacing: -0.8, color: PAPER },
+  head: { fontFamily: 'Newsreader_400Regular', fontSize: 28, lineHeight: 32, letterSpacing: -0.3, color: PAPER },
+  body: { fontFamily: 'Newsreader_400Regular', fontSize: 18, lineHeight: 26, color: PAPER, marginTop: 12 },
+  guess: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: PALE, marginTop: 12, paddingTop: 12 },
+  latin: { fontFamily: 'Newsreader_400Regular_Italic', fontSize: 20, lineHeight: 24, color: PAPER },
+  share: { fontFamily: 'Newsreader_500Medium', fontSize: 20, lineHeight: 24, color: PAPER, fontVariant: ['tabular-nums'] },
+  small: { fontFamily: 'Newsreader_400Regular', fontSize: 16, lineHeight: 22, color: PALE },
+  end: { paddingHorizontal: 24, paddingTop: 12, backgroundColor: BLUE, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: PALE },
+  button: { minHeight: 56, backgroundColor: PAPER, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, borderRadius: 2 },
+  buttonText: { fontFamily: 'Newsreader_500Medium', fontSize: 20, color: BLUE },
+  later: { minHeight: 48, alignItems: 'center', justifyContent: 'center', marginTop: 4 },
+  link: { fontFamily: 'Newsreader_400Regular', fontSize: 17, color: PAPER },
+});

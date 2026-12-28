@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.png">
+<title>Apple rejected my paywall: free trial shown over the price</title>
+<meta name="description" content="What to change when Apple says your free trial is shown more clearly than the billed amount (guideline 3.1.2), with a prompt for your AI agent.">
+<link rel="canonical" href="https://anvolworks.com/screens/guides/trial-more-prominent-than-price">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/screens/screens.css">
+<header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="https://anvolworks.com/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="/screens">App screens</a><a href="/screens#free">Free ones</a><a href="/screens#buy">Price</a></nav></header>
+<main class="wrap text"><h1>Apple says my free trial is shown more clearly than the price. What do I change?</h1><p class="small by">By Anvol, Inc., which sells the screens on this site. December 27, 2026.</p>
+<p>Make the full amount that will be charged the largest price on the screen. Put the free trial and any price per month below it, in smaller text. Then look at your button: if it says "Start free trial", change it to "Continue".</p>
+<h2>What Apple is objecting to</h2><p>The message comes under guideline 3.1.2. One developer <a href="https://community.revenuecat.com/general-questions-7/rejected-due-to-guideline-3-1-2-business-payments-subscriptions-4775">posted it in full</a> in 2024:</p>
+<blockquote>Your auto-renewable subscription promotes the free trial or introductory period for your subscription more clearly and conspicuously than the billed amount.</blockquote>
+<p>Apple then lists what it looks at: the font, size, color and location of the billed amount. So bold text alone may not be enough. That developer already had the price in bold. The button said "Continue with free trial". They changed it to "Continue" and were approved.</p>
+<p>Reviewers do not all judge alike. In the same thread, another developer got the message after months of approvals, pointed to Apple's own example, and was approved without a change. If your screen already follows the rule, answer in App Store Connect before you rebuild it.</p>
+<h2>What to change</h2><div class="wide"><table class="stack"><thead><tr><th scope="col">Part of the screen</th><th scope="col">Risky</th><th scope="col">Safer</th></tr></thead><tbody>
+<tr><td>Largest text</td><td data-l="Before:">Try it free for 7 days</td><td data-l="After:">$59.99 a year</td></tr>
+<tr><td>Next line, smaller</td><td data-l="Before:">then $59.99/year, in grey</td><td data-l="After:">Nothing to pay until January 4</td></tr>
+<tr><td>Yearly plan</td><td data-l="Before:">$5.00 a month, billed yearly</td><td data-l="After:">$59.99 a year, with $5.00 a month in small print</td></tr>
+<tr><td>Button</td><td data-l="Before:">Start free trial</td><td data-l="After:">Continue</td></tr>
+<tr><td>Under the button</td><td data-l="Before:">Cancel anytime</td><td data-l="After:">Free for 7 days, then $59.99 every year until you cancel, and where to cancel</td></tr></tbody></table></div>
+<p>Apple's page on subscriptions says it directly: the amount billed <a href="https://developer.apple.com/app-store/subscriptions/">must be the most prominent pricing element</a>, and a trial must state how long it lasts and what it costs afterwards. Google Play has the same idea. It lists yearly plans that <a href="https://support.google.com/googleplay/android-developer/answer/9900533">show the monthly cost most prominently</a> as a violation.</p>
+<h2>An example</h2><div class="pair"><figure><img src="/screens/shots/TrialCalendar.jpg" width="330" height="714" alt="Paywall with $59.99 a year as the largest text above the free days"><figcaption>With a trial. The price is the largest text, and the calendar shows when it is charged</figcaption></figure><figure><img src="/screens/shots/LimitReached.jpg" width="330" height="714" alt="Paywall with $3.99 as the largest number"><figcaption>Without a trial. The price per month of the yearly plan stays small</figcaption></figure></div>
+<p>These two are ours. They follow the rule as we read it, but no app with them has been through review yet.</p>
+<h2>Let your agent fix it</h2><p>Paste this into Claude Code or Cursor, in the project of your app:</p><div class="code"><pre>Apple rejected my paywall under guideline 3.1.2: the free trial is more prominent than the billed amount. Change the paywall so that:
+1. The full price per billing period is the largest text on the screen, with its period next to it.
+2. The free trial and any price per month are below it and clearly smaller.
+3. The button says "Continue" while a trial is selected.
+4. Under the button, visible without scrolling: how long the trial lasts, the price after it, that it renews until cancelled, and where to cancel.
+5. The trial only shows if the store says this person can get it.
+Show me the screen before and after.</pre><button type="button" data-near>Copy</button></div>
+<h2>Before you send it again</h2><ul><li>Check every plan on the screen, not only the first one. The text changes when people switch.</li><li>Check a small iPhone and large text. A price that fits on yours can slide off there.</li><li>Tell the reviewer in one sentence what you changed.</li></ul>
+<div class="end"><p>If you would rather start from a screen that is built this way: <a href="/screens#free">Limit Reached is free</a>. Trial Calendar will be in the <a href="/screens#buy">set of 8 for $49</a>, which opens soon.</p></div></main>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/screens">App screens</a><a href="/screens/guides/trial-more-prominent-than-price">Trial shown larger than the price</a><a href="/screens/guides/terms-link-missing">Terms link missing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. Not affiliated with Apple, Google, Expo, Anthropic, Cursor, RevenueCat, Appllama or Software Mansion. App reviewers decide about your app, not we. Updated December 27, 2026.</p></div></footer>
+<script>for(const b of document.querySelectorAll("[data-near]"))b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent="Copied"}catch{b.textContent="Could not copy"}setTimeout(()=>b.textContent="Copy",1500)})</script>
+</html>

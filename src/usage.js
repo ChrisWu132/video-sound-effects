@@ -38,7 +38,7 @@ export const opened = (env, ctx, req, server, what, now = Date.now()) => save(en
 
 // Someone opened one of these pages. Kept: the day, the page, and one word from the fixed lists below, never the visitor's own text.
 // "mozilla" is a real browser. "browser-claim" only says it is one (real browsers also send Sec-Fetch-Dest), or loaded the page ahead of a click that may never come.
-const OPENS = /^\/(agent-check|agent-check-sample|get-listed|guides\/mcp-free-limit-message|what-agents-pick\/paper-search|(?:client-posts|letters)(?:\/guides\/[\w-]+)?|letters\/(?:rules|sample-order))$/;
+const OPENS = /^\/(agent-check|agent-check-sample|get-listed|guides\/mcp-free-limit-message|what-agents-pick\/paper-search|(?:client-posts|letters|screens)(?:\/guides\/[\w-]+)?|letters\/(?:rules|sample-order))$/;
 const ASSISTANT = /(claude|chatgpt|perplexity|mistralai)-user/; // opens the page because a person asked
 const CRAWLER = /googlebot|google-inspectiontool|googleother|bingbot|bingpreview|duckduckbot|yandex|baiduspider|applebot|petalbot|bytespider|amazonbot|gptbot|oai-searchbot|claudebot|claude-searchbot|perplexitybot|ccbot|meta-externalagent|facebookexternalhit|telegrambot|twitterbot|linkedinbot|slackbot|discordbot|redditbot|ahrefsbot|semrushbot|mj12bot|dotbot|dataforseobot|glama|smithery|uptimerobot|headlesschrome|lighthouse/;
 const ROBOT = /(?<!cu)bot|crawl|spider|slurp|preview|compatible; (?!msie)|^whatsapp/; // Cubot is a phone
@@ -62,7 +62,7 @@ export function read(env, ctx, req, server, res, now = Date.now()) {
 
 // Someone clicked "Email me when it opens" on a page of a product that is not open yet. The page only says that it was clicked; the email itself never passes here.
 export function clicked(env, ctx, req, server, now = Date.now()) {
-  const name = req.method === "POST" && new URL(req.url).pathname.match(/^\/((?:client-posts|letters)\/notify)$/)?.[1];
+  const name = req.method === "POST" && new URL(req.url).pathname.match(/^\/((?:client-posts|letters|screens)\/notify)$/)?.[1];
   if (!name) return false;
   try { save(env, ctx, [[day(now), server, mine(req, env), short(program(req, "empty"), 40), `page:open:${name}`]]); } catch (e) { console.error(String(e)); }
   return true;
