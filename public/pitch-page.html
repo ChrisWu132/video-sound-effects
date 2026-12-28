@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.png">
+<title>Send a local shop its sample website, with an "I want it" button</title>
+<link rel="canonical" href="https://anvolworks.com/pitch-page">
+<meta name="description" content="You built the website first. Send it to the shop owner as a sample with your price on top. They press I want it and pay your deposit on your own Stripe page. 3 shops at a time free, then $29 a month. Opening soon.">
+<link rel="stylesheet" href="/site.css">
+<style>.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"say toy" "sees toy" "box toy";grid-template-rows:auto auto 1fr;gap:22px 56px;padding-top:16px}.say{grid-area:say}.toy{grid-area:toy}.sees{grid-area:sees}.leave{grid-area:box}
+.hero h1{font-size:clamp(34px,3.5vw,46px)}.hero .lead{margin-top:14px;font-size:18px}.deal{font-size:18px;line-height:1.45;font-weight:500;margin-top:14px}
+.toy iframe{display:block;width:100%;height:min(720px,calc(100vh - 160px));min-height:580px;border:0;border-radius:12px;box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(37,34,28,.12);background:var(--card)}.you{margin-bottom:10px;font-size:16px;color:var(--soft)}.you b{color:var(--ink);font-weight:600}
+.sees{padding:14px 20px;background:var(--desk);color:#f0eadd;border-radius:12px}.sees h2{font-size:15px;line-height:1.4;letter-spacing:0;color:#c9bfac;font-weight:400}.sees #time{font-size:19px;line-height:1.35;font-variant-numeric:tabular-nums}.sees dl{margin:10px 0 0}.sees dl div{display:grid;grid-template-columns:6.5em minmax(0,1fr);padding:6px 0;border-top:1px solid rgba(240,234,221,.16);font-size:15px;line-height:1.4}.sees dt{color:#c9bfac}.sees dd{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.sees ol{margin:0;padding:0;list-style:none}.sees li{padding:6px 0;border-top:1px solid rgba(240,234,221,.16);font-size:15px;line-height:1.4;color:var(--sun);overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:.7fr 1.3fr;gap:32px 72px}.two>*{min-width:0}.steps{list-style:none;margin:0;padding:0}.steps li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;padding:20px 0;border-top:1px solid var(--line)}.steps li:last-child{border-bottom:1px solid var(--line)}.steps b{font-weight:500}
+.stack{display:grid;gap:16px;align-content:start;justify-items:start}.price{font-size:56px;line-height:1;letter-spacing:-.03em}.list{margin:0;padding-left:20px;display:grid;gap:10px}.list b{font-weight:600}
+.plain{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}.plain h3{margin-bottom:6px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"say" "toy" "sees" "box";grid-template-rows:none;gap:18px;padding-top:4px}.hero h1{font-size:30px}.hero .lead{font-size:17px;margin-top:10px}.deal{font-size:17px;margin-top:10px}.toy iframe{height:min(600px,74vh);min-height:460px}.two,.plain{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:760px){.top .logo{width:auto}.top{gap:18px}}</style>
+<header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="https://anvolworks.com/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="#price">Price</a><a href="/pitch-page/guides/sell-a-website-to-a-local-business">Guide</a></nav></header>
+<main class="wrap">
+<div class="hero">
+<div class="say"><h1>You built the shop a website. Now let the owner say yes</h1>
+<p class="lead">Send it as a sample with your price on top. They press “I&nbsp;want&nbsp;it” and pay your deposit, on your own Stripe page.</p>
+<p class="deal">Not open yet. 3 shops at a time will be free, more will be $29 a month.</p></div>
+<div class="toy"><p class="you"><b>You are the plumber.</b> Sam sent you this link. Scroll, then answer.</p><iframe src="/pitch-page/demo/" title="A sample website as the shop owner sees it"></iframe></div>
+<section class="sees" aria-label="What Sam sees"><h2>What Sam sees</h2><p id="time">Not opened yet</p><dl><div><dt>Looking at</dt><dd id="at">Nothing yet</dd></div><div><dt>Longest at</dt><dd id="long">Nothing yet</dd></div></dl><ol id="log" aria-live="polite"></ol></section>
+<div class="leave"><link rel="stylesheet" href="/notify/box.css"><form class="mail" method="post" action="/notify"><input type="hidden" name="product" value="pitch-page"><input type="hidden" name="kind" value="opens"><p class="why">This is not open yet. Leave your email and hear when it is</p><p class="wrong" role="alert"></p><div class="row"><input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" aria-label="Your email" value=""><button class="btn">Email me when it opens</button></div><p class="trap" aria-hidden="true"><input name="leave_empty" tabindex="-1" autocomplete="off" aria-label="Leave this empty"></p><p class="small">One email on the day it opens. After that, only when we make something similar, at most once a month. Stop any time. We never pass it on. <a href="/privacy#email">What we keep</a></p></form><script src="/notify/box.js" defer></script></div>
+</div>
+
+<section><div class="two"><h2>How it will work</h2><ol class="steps">
+<li><b>You make the page</b><span class="soft">With Claude or anything else that gives you an HTML file. No page yet? There is a <a href="/kits/local-shop-pages/">free one for plumbers</a>.</span></li>
+<li><b>You ask for the link</b><span class="soft">Add our address to Claude once. Then say “put this online so the shop can say yes”. Claude asks for your price, what it covers and your payment link.</span></li>
+<li><b>You send it yourself</b><span class="soft">One link, no login for the owner. The bar on top always says it is a sample, not live, and who made it.</span></li>
+<li><b>You see what they did</b><span class="soft">How often they opened it, where they stopped, whether they pressed “I want it”, and what they want changed. You change the page, the link stays.</span></li>
+</ol></div></section>
+
+<section id="price"><div class="two"><div class="stack"><h2>Price</h2><p class="price">$29</p><p class="soft">a month, when you have more than 3 shops looking at the same time. Up to 3, it is free.</p><link rel="stylesheet" href="/notify/box.css"><form class="mail" method="post" action="/notify"><input type="hidden" name="product" value="pitch-page"><input type="hidden" name="kind" value="opens"><p class="why">This is not open yet. Leave your email and hear when it is</p><p class="wrong" role="alert"></p><div class="row"><input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" aria-label="Your email" value=""><button class="btn">Email me when it opens</button></div><p class="trap" aria-hidden="true"><input name="leave_empty" tabindex="-1" autocomplete="off" aria-label="Leave this empty"></p><p class="small">One email on the day it opens. After that, only when we make something similar, at most once a month. Stop any time. We never pass it on. <a href="/privacy#email">What we keep</a></p></form><script src="/notify/box.js" defer></script></div>
+<div class="stack"><ul class="list"><li><b>Everything is in the free one.</b> You pay only for more shops at once</li><li><b>Each link is open for 30 days.</b> Then it closes and its place is free again</li><li><b>The deposit is yours.</b> It goes straight to your own Stripe account. We never hold it and take no share</li><li><b>No Stripe?</b> The owner can still say yes, and gets your phone or email</li></ul>
+<p class="soft">Finding shops, building the page and hosting the finished site are not part of it. If you want one service for building, hosting and billing the shop, <a href="https://hatchflip.com/guides/sell-websites-to-local-businesses">Hatchflip</a> starts at $19 a month, read on December 27, 2026.</p></div></div></section>
+
+<section><div class="two"><h2>Good manners, built in</h2><div class="plain">
+<div><h3>One shop at a time</h3><p class="soft">Ask first: “I made a sample of a website for your shop. May I send you the link?” It will not send to a list, and Claude is told not to either.</p></div>
+<div><h3>It never looks official</h3><p class="soft">The bar cannot be closed or styled away, and search engines are told to skip the page.</p></div>
+<div><h3>The owner can end it</h3><p class="soft">One button deletes the page at once. After that you cannot publish for that shop again.</p></div>
+<div><h3>Only what is true</h3><p class="soft">No made-up reviews, licence numbers or prices. Use the shop's logo and photos when the shop has agreed. A photo on Google Maps belongs to whoever took it.</p></div>
+</div></div></section>
+
+<section><div class="two"><h2>What you should know first</h2><div class="plain">
+<div><h3>It is not open yet</h3><p class="soft">We have no customers and no reviews. It works in tests on our own computer. If enough people leave their email, we open it.</p></div>
+<div><h3>We will not see the payment</h3><p class="soft">You see that the owner went on to your Stripe page. Whether they paid is in your Stripe, with the number of the sample next to it.</p></div>
+<div><h3>An opening is not a person</h3><p class="soft">If the owner forwards the link, their family counts too. We do not record who looked, from where or on what device, and the owner can read what we do record.</p></div>
+<div><h3>You can start without us</h3><p class="soft">Put the page on any web host, write “sample, not live” on it, and send that link. <a href="/pitch-page/guides/sell-a-website-to-a-local-business">The guide</a> has the messages and a checklist.</p></div>
+</div></div></section>
+</main>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/pitch-page/guides/sell-a-website-to-a-local-business">Guide: sell a website by building it first</a><a href="/kits/local-shop-pages/">Local shop pages</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. Updated December 27, 2026. The plumber and Sam are made up. Not affiliated with Anthropic, Stripe or Hatchflip.</p></div></footer>
+<script>
+// The demo tells this page what a real sample would tell its maker. Nothing of it is sent or saved.
+const $=(id)=>document.getElementById(id),line=(t)=>{const li=document.createElement("li");li.textContent=t;$("log").prepend(li);while($("log").children.length>3)$("log").lastChild.remove()};
+addEventListener("message",(e)=>{if(e.origin!==location.origin||!e.data)return;const m=e.data;
+if(m.pitch==="look"){$("time").textContent="Opened once, "+(m.seconds<60?m.seconds+" seconds":Math.floor(m.seconds/60)+" min "+m.seconds%60+" s")+" so far";$("at").textContent=m.last||"The top";$("long").textContent=m.longest?m.longest+", "+m.longest_s+" s":"The top"}
+if(m.pitch==="did")line(m.kind==="want"?"Pressed I want it":m.kind==="pay"?"Went on to your payment page":m.kind==="change"?"Wrote: “"+m.text+"”":"Tapped “"+m.text+"”");
+if(m.pitch==="down")line("Had the page taken down")});
+</script>
+</html>
