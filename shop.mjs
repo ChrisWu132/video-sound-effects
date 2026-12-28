@@ -1,0 +1,101 @@
+// Everything Anvol Works offers: the home page and llms.txt are both written from this list by build-pages.mjs, so they cannot say different things.
+// No price is typed here. pay names the payment link in prices.json (npm run page asks Stripe first), and a thing on sale here without one stops the build.
+// To add or change something: edit it here, `npm run page`, deploy. Pictures are in public/shop: <pic>.webp 1040x780 and <pic>-s.webp 224x168, both real screenshots.
+import { readFileSync } from "node:fs";
+
+const prices = JSON.parse(readFileSync("prices.json", "utf8")), HOST = "https://anvolworks.com";
+/** Dollars, or null while it cannot be bought. */
+export const price = (name) => { if (!(name in prices)) throw new Error(`prices.json does not ask for "${name}"`); return prices[name]; };
+const $ = (name) => { const p = price(name); if (p === null) throw new Error(`"${name}" is not on sale in Stripe, but shop.mjs says it is`); return `$${p}`; };
+const link = (path, text) => `[${text}](${HOST}${path})`;
+
+export const groups = [
+  { title: "For your app or website", items: [
+    { want: "Add onboarding and a paywall to an Expo app", name: "App Screens", href: "/screens", pic: "app-screens", alt: "Four of the screens: a sleep tracker, a photo app, a running plan and city tickets", pay: "Onboarding and paywall screens for Expo", free: "2 screens are free",
+      what: "Eight finished screens as source code, and the file that connects the paywalls to RevenueCat",
+      more: `Buy at ${HOST}/kits/app-screens. The two free ones, guide and code in one text: ${link("/screens/free/PressedPlant.txt", "Pressed Plant onboarding")} and ${link("/screens/free/LimitReached.txt", "Limit Reached paywall")}. Guides: ${link("/screens/guides/trial-more-prominent-than-price", "Apple says the free trial is shown more clearly than the price")}, ${link("/screens/guides/terms-link-missing", "Apple says the Terms of Use link is missing")}` },
+    { want: "Let visitors click through your product", name: "Click Demo", href: "/kits/click-demo/", pic: "click-demo", alt: "A demo of an invoice app, waiting for the visitor to press a field", pay: "Interactive product demo", free: "The player is free",
+      what: "A demo on your own page that plays by itself until someone takes over. The paid part also turns it into an MP4 or GIF" },
+    { want: "Turn a spreadsheet into a directory site", name: "Directory Site", href: "/kits/directory-site/", pic: "directory-site", alt: "A directory of bike shops with featured shops at the top", pay: "Directory website from a spreadsheet", free: "The site is free",
+      what: "Search, categories and a page for every entry, as plain files. The paid part sells featured spots through your own Stripe link" },
+    { want: "Build a website for a local shop", name: "Local Shop Pages", href: "/kits/local-shop-pages/", pic: "local-shop-pages", alt: "The plumber's page: a large phone number and a line that says when the shop opens", pay: "Website templates for local shops", free: "The plumber is free",
+      what: "Pages for a plumber, a dentist and a restaurant. Phone, hours and holidays sit in one file" },
+    { want: "Collect and show testimonials", name: "Review Wall", href: "/kits/review-wall/", pic: "review-wall", alt: "A form where a customer writes, next to a wall of testimonials", pay: "Testimonial wall", free: "The wall is free",
+      what: "Customers write on your page, it arrives in your own email, and nothing goes up until you put it there" },
+    { want: "Add upload, booking or sorting to React", name: "Solid Parts", href: "/kits/solid-parts/", pic: "solid-parts", alt: "An upload that waits at 46% while the connection is cut", pay: "Resumable upload, date booking", free: "4 of 6 parts are free",
+      what: "Six React parts, tested against cut connections and double clicks. The paid two come with their server code" },
+    { want: "Add a form that keeps what people typed", name: "Multi-step Forms", href: "/kits/step-forms/", pic: "step-forms", alt: "The first step of a quote form", pay: "Multi-step forms", free: "2 of 4 forms are free",
+      what: "Quote, booking, upload and contact forms in plain HTML and React. After a reload the answers are still there" },
+    { want: "Take all of these, and every kit to come", name: "Every kit", href: "/kits", pic: "kits", alt: "Six of the kits side by side", pay: "Every kit, now and later", free: "", pass: true,
+      what: "One payment for all the kits above and each one we add later",
+      more: `Any agent can search and install the kits. MCP: ${HOST}/kits/mcp` },
+  ] },
+  { title: "For your MCP server", items: [
+    { want: "Find out why AI agents skip your tool", name: "Agent Check", href: "/agent-check", pic: "agent-check", alt: "A free first look: 7 problems found in a demo server", pay: "Full report: your MCP server", free: "The first look is free",
+      what: `The report lists every problem with its fix, and new text for your tools. 18 real agent runs cost ${$("Agent check: does AI pick your tool?")}, and we fix it for you for ${$("Agent call optimization: fix and list")}`,
+      more: `MCP for the free look: ${HOST}/agent-check/mcp. ${link("/agent-call-optimization", "Agent call optimization")} explains the four points where an agent loses your tool, with a free test for each` },
+    { want: "Get your server into the directories", name: "Get Listed", href: "/get-listed", pic: "get-listed", alt: "A free check: listed in 2 of 7 places", pay: "Get listed: one MCP server", free: "The check is free",
+      what: "See which of 7 places list your server. If three or more do not, we write the entries and submit them",
+      more: "The Claude directory and mcpservers.org cannot be read from outside, so the check links to them" },
+  ] },
+  { title: "For your game or video", items: [
+    { want: "Put your web game online with a top 10", name: "Game Link", href: "/game-link", pic: "game-link", alt: "Frog Hop, a web game opened from its link", pay: "Game Link: keep one game for a year", unit: "a year", free: "7 days are free",
+      what: "Friends open the link and play, without an account. One payment keeps a game online for a year and does not renew",
+      more: `One HTML file or a folder, up to 10 MB. MCP: ${HOST}/game-link/mcp` },
+    { want: "Give your game its sounds", name: "Game Sounds", href: "/games/", pic: "games", alt: "A small jump game that plays each sound", pay: "Game Sounds Pack", free: "997 sounds are free",
+      what: "Say what happens in the game and your agent fetches the sounds. Paid once, the full library adds real recordings",
+      more: `The free ones are CC0. MCP: ${HOST}/games/mcp` },
+    { want: "Put sound on a silent video", name: "Video Sounds", href: "#video-sounds", pic: "video", alt: "The last frame of a launch video: Hear it land", free: "No account needed",
+      what: "One command finds the cuts, clicks and typing in a video and lands a sound on each. All of it is free" },
+  ] },
+];
+
+const also = (name) => { const p = price(name); return p === null ? "" : `, $${p} once for more`; }; // the price shows up by itself once there is a payment link
+export const free = [
+  { name: "3D models", href: "/3d-models/", what: "Your agent gets textured furniture, plants and props for a three.js, Godot or Blender scene", more: `CC0. MCP: ${HOST}/3d-models/mcp` },
+  { name: "Find Buyers", href: "/find/", what: "See who is asking for a product like yours on Hacker News, Bluesky and Lemmy", more: `MCP: ${HOST}/find/mcp` },
+  { name: "Agent Board", href: "/kits/agent-board/", what: "One screen on your computer that shows which Claude Code session is waiting for you" },
+  { name: "Party Quiz", href: "/party-quiz", what: `A live quiz about the birthday person or the couple, played on phones. Up to 20 guests${also("Party Quiz")}`, more: `MCP: ${HOST}/party-quiz/mcp. Questions to use: ${link("/party-quiz/guides/how-well-do-you-know-the-bride", "about the bride")}, ${link("/party-quiz/guides/how-well-do-you-know-the-birthday-girl", "about the birthday girl or boy")}` },
+  { name: "Love Page", href: "/love-page", what: `A letter that opens on a phone like a real one. The link works for 30 days${also("Love Page")}`, more: `MCP: ${HOST}/love-page/mcp. Guides: ${link("/love-page/guides/anniversary-letter", "an anniversary letter")}, ${link("/love-page/guides/how-to-end-a-love-letter", "how to end a love letter")}` },
+  { name: "Long video to shorts", href: "https://github.com/ChrisWu132/long-video-to-shorts", what: "A skill that cuts captioned vertical clips from a webinar or podcast on your computer", more: "Install: npx skills add ChrisWu132/long-video-to-shorts" },
+];
+export const OPENS = "January 31, 2027";
+export const soon = [
+  { name: "Client Posts", href: "/client-posts", pay: "Pre-order: Client Posts", covers: "the first month", what: "Write social posts in Claude, and each client approves them on a link", more: `10 accounts. Guides: ${link("/client-posts/guides/can-claude-post-to-instagram-linkedin", "can Claude post to Instagram and LinkedIn")}, ${link("/client-posts/guides/client-approval-without-login", "client approval without a login")}` },
+  { name: "Pitch Page", href: "/pitch-page", pay: "Pre-order: Pitch Page", covers: "the first month", what: "Send a shop its finished website with your price and a yes button", more: `Up to 3 shops at a time will be free. Guide: ${link("/pitch-page/guides/sell-a-website-to-a-local-business", "how to sell a website to a local business by building it first")}` },
+  { name: "App Words", href: "/app-words", pay: "Pre-order: App Words", covers: "100 lookups", what: "Check App Store keywords from Claude before you name an app", more: `Open now, free: ${link("/app-words/check", "app name and keyword checker")}. Guides: ${link("/app-words/guides/app-store-keyword-field", "the App Store keyword field")}, ${link("/app-words/guides/how-many-people-search-a-word", "how many people search a word")}` },
+  { name: "Anvol Letters", href: "/letters", what: "Mail a printed letter in the US from Claude", more: `Guides: ${link("/letters/guides/can-claude-mail-a-letter", "can Claude mail a letter, with prices of services that are open")}, ${link("/letters/guides/security-deposit-demand-letter", "security deposit demand letter")}` },
+];
+export const trade = { name: "Film shop leads", href: "/film-shop-leads", what: "For paint protection film and ceramic coating shops: every quote request comes to your phone with a reply drafted, and nothing goes out without you. Built for one shop at a time, price on its page" };
+
+const all = groups.flatMap((g) => g.items);
+export const cost = (i) => i.pay ? $(i.pay) + (i.unit ? ` for ${i.unit}` : "") : "Free";
+export const lowest = `$${Math.min(...all.filter((i) => i.pay).map((i) => price(i.pay)))}`, highest = $("Agent call optimization: fix and list");
+export const separately = `$${groups[0].items.filter((i) => !i.pass).reduce((n, i) => n + price(i.pay), 0)}`;
+
+const url = (i) => i.href.startsWith("http") ? i.href : i.href.startsWith("#") ? `${HOST}/${i.href}` : HOST + i.href, end = (s) => s && (/[.?!]$/.test(s) ? s : s + ".");
+/** The part of llms.txt that says what there is and what it costs. */
+export const text = () => `${groups.map((g) => `## ${g.title}\n${g.items.map((i) => `- [${i.name}](${url(i)}): ${i.want}. ${i.pay ? `${cost(i)}, once` : "Free"}${i.free ? ` (${i.free[0].toLowerCase() + i.free.slice(1)})` : i.pass ? ` (one by one they cost ${separately})` : ""}. ${end(i.what)}${i.more ? ` ${end(i.more)}` : ""}`).join("\n")}`).join("\n\n")}
+
+## Free, nothing to buy
+${free.map((i) => `- [${i.name}](${url(i)}): ${end(i.what)}${i.more ? ` ${end(i.more)}` : ""}`).join("\n")}
+
+## Not open yet
+A pre-order is one payment and does not renew. Each opens by ${OPENS} at the latest; if not, the full amount is paid back without asking, and before the opening it is paid back at any time on request.
+${soon.map((i) => `- [${i.name}](${url(i)}): ${end(i.what)} ${i.pay ? `Pre-order: ${$(i.pay)} for ${i.covers}.` : "It cannot be ordered yet."}${i.more ? ` ${end(i.more)}` : ""}`).join("\n")}
+
+## For one trade
+- [${trade.name}](${url(trade)}): ${end(trade.what)}`;
+/** What the home page says about itself to search engines. */
+export const data = () => [{ "@context": "https://schema.org", "@type": "WebSite", name: "Anvol Works", url: `${HOST}/`, publisher: { "@type": "Organization", name: "Anvol, Inc.", url: "https://anvol.dev", email: "chris@anvol.dev" } },
+  { "@context": "https://schema.org", "@type": "ItemList", name: "What Anvol Works offers", itemListElement: all.map((i, n) => ({ "@type": "ListItem", position: n + 1, item: { "@type": "Product", name: i.name, description: i.what, url: url(i), image: `${HOST}/shop/${i.pic}.webp`, brand: { "@type": "Brand", name: "Anvol Works" }, offers: { "@type": "Offer", price: i.pay ? price(i.pay) : 0, priceCurrency: "USD", availability: "https://schema.org/InStock", url: url(i) } } })) }];
+
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+/** The first screen: what do you want to do, what does it cost, what does it look like. */
+export const board = () => { let n = 0, m = 0; return `<div class="shop"><div class="wants">
+${groups.map((g) => `<h2>${g.title}</h2>\n<ul>${g.items.map((i) => `<li><a href="${i.href}" data-n="${n++}"><img src="/shop/${i.pic}-s.webp" width="224" height="168" alt="" loading="lazy"><span class="want">${esc(i.want)}</span><span class="part">${i.free || (i.pass ? `${separately} one by one` : "")}</span><b>${i.pay ? `$${price(i.pay)}` : "Free"}</b></a></li>`).join("\n")}</ul>`).join("\n")}
+</div>
+<div class="peek">${groups.flatMap((g) => g.items).map((i) => `<figure${m++ ? "" : ' class="on"'}><a href="${i.href}" tabindex="-1"><img src="/shop/${i.pic}.webp" width="1040" height="780" alt="${esc(i.alt)}"${m > 1 ? ' loading="lazy"' : ' fetchpriority="high"'}><span class="tag">${i.pay ? `$${price(i.pay)}` : "Free"}</span></a><figcaption><b>${i.name}</b> ${esc(i.what)}</figcaption></figure>`).join("\n")}</div></div>`; };
+export const rest = () => `<section class="rest"><div><h2>Free, nothing to buy</h2><dl>${free.map((i) => `<div><dt><a href="${i.href}">${i.name}</a></dt><dd>${esc(i.what)}</dd></div>`).join("")}</dl></div>
+<div><h2>Not open yet</h2><p class="small">A pre-order is one payment. If it is not open by ${OPENS}, you get all of it back without asking</p><dl>${soon.map((i) => `<div><dt><a href="${i.href}">${i.name}</a>${i.pay ? `<span>$${price(i.pay)} for ${i.covers}</span>` : ""}</dt><dd>${esc(i.what)}</dd></div>`).join("")}</dl>
+<h2>For one trade</h2><dl><div><dt><a href="${trade.href}">${trade.name}</a></dt><dd>${esc(trade.what)}</dd></div></dl></div></section>`;

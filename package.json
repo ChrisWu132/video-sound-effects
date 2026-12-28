@@ -49,7 +49,7 @@
   "scripts": {
     "test": "node --test",
     "dev": "wrangler dev",
-    "page": "node build-registry.mjs && node build-pages.mjs",
+    "page": "node prices.mjs && node build-registry.mjs && node build-pages.mjs",
     "version": "node sync-plugin.mjs && git add plugins server.json"
   },
   "types": "./src/library.d.ts"

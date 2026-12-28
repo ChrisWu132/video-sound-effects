@@ -2,6 +2,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { names, styles, takes } from "./src/library.js";
 import { MCP, MCP_DAY, checkBox } from "./guides-mcp.mjs";
+import * as shop from "./shop.mjs";
 
 const HOST = "https://anvolworks.com", REPO = "https://github.com/ChrisWu132/video-sound-effects";
 const words = (s) => s.replace(/_/g, " "), cap = (s) => s[0].toUpperCase() + s.slice(1), esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -255,41 +256,45 @@ ${checkBox}
 <p class="soft">By Anvol, Inc. We make four small MCP servers and sell the check above. ${shown(MCP_DAY)}.</p>
 ${article(title, d, `/guides/${slug}`, MCP_DAY, MCP_DAY)}`, CSS + ASK, `<nav aria-label="More"><a href="/agent-check">Agent check</a><a href="/agent-check-sample">Sample</a><a href="https://github.com/ChrisWu132/get-mcp-found">GitHub</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. Not affiliated with Anthropic or OpenAI.</p>`);
 
-// Home page links, so people and crawlers can reach every page.
+// The home page: what there is to buy and to use comes from shop.mjs, and links let people and crawlers reach every guide.
 const home = readFileSync("public/index.html", "utf8");
-writeFileSync("public/index.html", home.replace(/<!-- compare -->[\s\S]*?<!-- \/compare -->/, () => `<!-- compare -->\n${first}\n<!-- /compare -->`).replace(/<!-- links -->[\s\S]*?<!-- \/links -->/, `<!-- links -->
+const part = (html, name, text) => { const at = new RegExp(`<!-- ${name} -->[\\s\\S]*?<!-- /${name} -->`); if (!at.test(html)) throw new Error(`index.html has no place for ${name}`); return html.replace(at, () => `<!-- ${name} -->\n${text}\n<!-- /${name} -->`); };
+const about = `Source code kits for apps and sites, checks for MCP servers, and sounds for games and silent videos. Most have a free part, the rest is ${shop.lowest} to ${shop.highest}, paid once.`;
+writeFileSync("public/index.html", [["about", `<meta name="description" content="${about}">\n<script type="application/ld+json">${JSON.stringify(shop.data()).replace(/</g, "\\u003c")}</script>`], ["board", shop.board()], ["rest", shop.rest()]].reduce((html, [name, text]) => part(html, name, text), home).replace(/<!-- compare -->[\s\S]*?<!-- \/compare -->/, () => `<!-- compare -->\n${first}\n<!-- /compare -->`).replace(/<!-- links -->[\s\S]*?<!-- \/links -->/, `<!-- links -->
 <h2>Guides</h2>
 ${G.map(([s, t]) => `<p><a href="/guides/${s}">${t}</a></p>`).join("\n")}
 <p><a href="/sounds-list">All ${count} sounds, with the peak of each file</a></p>
 <h2>For people who build MCP servers</h2>
 ${MCP.map(([s, t]) => `<p><a href="/guides/${s}">${t}</a></p>`).join("\n")}
-<h2>Other things we make</h2>
-${[["/kits", "UI kits: forms, app screens, a product demo, a directory site and more, as source code"], ["/screens", "Onboarding and paywall screens for Expo"], ["/get-listed", "Which MCP directories list your server, and help to get into the others"], ["/client-posts", "Client Posts: write in Claude, the client approves on a link"], ["/pitch-page", "Pitch Page: send a shop its finished website, with a price and a yes button"], ["/app-words", "App Words: check App Store keywords from Claude"], ["/letters", "Anvol Letters: mail a printed letter from Claude"], ["/film-shop-leads", "Lead follow-up for paint protection film and ceramic coating shops"], ["/game-link", "Game Link: share a web game with a top 10 board"], ["/love-page", "Love Page: a letter that opens on a phone like a real one"], ["/party-quiz", "Party Quiz: how well do the guests know one person"]].map(([p, t]) => `<p><a href="${p}">${t}</a></p>`).join("\n")}
 <!-- /links -->`));
 // The kits keep their own sitemap. Its pages are listed here too, because this is the one the search engines were given by hand.
 const kits = [...(await (await fetch(`${HOST}/kits/sitemap.xml`)).text()).matchAll(/<loc>https:\/\/anvolworks\.com([^<]+)/g)].map((m) => m[1]);
 if (!kits.length) throw new Error("no pages in the sitemap of the kits");
 writeFileSync("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/agent-check", "/agent-call-optimization", "/agent-check-sample", "/get-listed", "/get-listed-sample", ...pages.map((p) => p.path), "/guides/mcp-free-limit-message", "/guides/aeo-vs-geo-vs-seo-vs-aco", "/game-link", "/game-link/privacy", "/love-page", "/love-page/guides/anniversary-letter", "/love-page/guides/how-to-end-a-love-letter", "/love-page/privacy", "/party-quiz", "/party-quiz/guides/how-well-do-you-know-the-bride", "/party-quiz/guides/how-well-do-you-know-the-birthday-girl", "/party-quiz/privacy", "/privacy", "/terms", "/sample-report", "/what-agents-pick/paper-search", "/client-posts", "/client-posts/guides/can-claude-post-to-instagram-linkedin", "/client-posts/guides/client-approval-without-login", "/client-posts/guides/client-account-access-without-password", "/client-posts/guides/buffer-alternatives-client-accounts", "/client-posts/guides/blotato-pricing-claude", "/letters", "/letters/sample-order", "/letters/rules", "/letters/guides/security-deposit-demand-letter", "/letters/guides/does-a-demand-letter-have-to-be-certified", "/letters/guides/who-to-send-deposit-letter-to", "/letters/guides/landlord-ignores-certified-letter", "/letters/guides/can-claude-mail-a-letter", "/screens", "/screens/guides/trial-more-prominent-than-price", "/screens/guides/terms-link-missing", "/app-words", "/app-words/check", "/app-words/guides/how-many-people-search-a-word", "/app-words/guides/keyword-too-hard-to-rank", "/app-words/guides/app-store-keyword-field", "/app-words/guides/app-name-and-subtitle", "/app-words/guides/competitor-app-keywords", "/pitch-page", "/pitch-page/guides/sell-a-website-to-a-local-business", ...kits].map((p) => `<url><loc>${HOST}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync("public/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${HOST}/sitemap.xml\nSitemap: ${HOST}/games/sitemap.xml\nSitemap: ${HOST}/3d-models/sitemap.xml\nSitemap: ${HOST}/find/sitemap.xml\nSitemap: ${HOST}/kits/sitemap.xml\n`);
-const others = readFileSync("public/llms.txt", "utf8").match(/\n## Other tools[\s\S]*/)[0]; // written by hand in the file itself
-writeFileSync("public/llms.txt", `# Video Sound Effects
+writeFileSync("public/llms.txt", `# Anvol Works
 
-> Free CC0 sound effects for videos: ${names.filter((n) => five.every((s) => takes(n, s)[0]?.style === s)).length} kinds of sound in five matching styles and ${names.filter((n) => !five.every((s) => takes(n, s)[0]?.style === s)).length} more as recordings, and one command that finds the cuts, slides, text popping in, typing and clicks in a video and puts the sounds on them. Runs locally, no model download, no account.
+> ${about} For people who build with Claude Code, Codex, Cursor and other agents. Made by Anvol, Inc.
+
+Every page can be read without a script. Prices are in US dollars. An agent can use the free parts without an account or key; paying is done by a person on the web page.
+
+${shop.text()}
+
+## Video Sounds in detail
+Free CC0 sound effects for videos: ${names.filter((n) => five.every((s) => takes(n, s)[0]?.style === s)).length} kinds of sound in five matching styles and ${names.filter((n) => !five.every((s) => takes(n, s)[0]?.style === s)).length} more as recordings, and one command that finds the cuts, slides, text popping in, typing and clicks in a video and puts the sounds on them. Runs locally, no model download, no account.
 
 Command: npx video-sound-effects score video.mp4 --style clean
 Skill: npx skills add ChrisWu132/video-sound-effects
 MCP server (streamable HTTP, no key): ${HOST}/mcp
 Every file with its length and peak: ${HOST}/library.json (files are under ${HOST}/sounds/)
 
-## Guides
+Guides:
 ${pages.filter((p) => p.path.startsWith("/guides") && !MCP.some(([s]) => p.path === `/guides/${s}`)).map((p) => `- [${p.title}](${HOST}${p.path}): ${p.description}`).join("\n")}
-
-## Sounds
 - [All ${count} sounds](${HOST}/sounds-list): play, download, length and peak of each file
 
-## For people who build MCP servers
+## Guides for people who build MCP servers
 ${MCP.map(([s, t, d]) => `- [${t}](${HOST}/guides/${s}): ${d}`).join("\n")}
 - [MCP free limit reached: what your tool should tell the agent](${HOST}/guides/mcp-free-limit-message): A message to copy for when the free plan of your MCP server or API runs out, a free check of the one you have, and what Claude Code did with it in 20 test runs.
 - [AEO vs GEO vs SEO vs ACO: what is the difference?](${HOST}/guides/aeo-vs-geo-vs-seo-vs-aco): AEO and GEO get you named in an AI answer. ACO is about an AI agent using your tool and finishing the job. A comparison table, test results, and which to do first.
-${others}`);
+`);
 console.log(`${pages.length} pages`);
