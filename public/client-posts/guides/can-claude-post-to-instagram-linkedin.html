@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.png">
+<link rel="canonical" href="https://anvolworks.com/client-posts/guides/can-claude-post-to-instagram-linkedin">
+<title>Can Claude post to Instagram and LinkedIn?</title>
+<meta name="description" content="Not by itself. Claude needs a connector to a posting tool. For up to 3 accounts there is a free one. Setup steps, limits, and what it costs for more accounts.">
+<link rel="stylesheet" href="/site.css">
+<style>main{max-width:800px;margin:0 auto;padding:12px 20px 0}h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:28px 0 12px}.by{font-size:14px;color:var(--mute);margin:0 0 22px}h2{font-size:25px;line-height:1.25;margin:44px 0 10px}p{margin:0 0 14px;max-width:64ch}ul,ol{margin:0 0 14px;padding-left:22px;max-width:64ch}li{margin-bottom:8px}
+pre{margin:0 0 16px;padding:16px 18px;background:var(--desk);color:#f0eadd;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 var(--mono)}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45;margin:14px 0 18px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:12px 16px 12px 0;border-top:1px solid var(--line);vertical-align:top;font-weight:400}thead th{color:var(--mute);font-size:14px;border:0}td:first-child{font-weight:500}
+.box{margin:48px 0 0;padding:24px;background:var(--card);border-radius:16px;box-shadow:0 0 0 1px var(--line)}.box h2{margin:0 0 8px}.box p:last-child{margin:0}.src{font-size:15px;color:var(--soft)}
+@media(max-width:640px){.cards,.cards tbody,.cards tr,.cards td{display:block}.cards thead{display:none}.cards tr{padding:14px 0;border-top:1px solid var(--line)}.cards td{border:0;padding:0 0 3px}.cards td[data-l]::before{content:attr(data-l) " ";color:var(--mute);font-size:14px}.box .btn{width:100%}}@media(max-width:760px){.top .logo{width:auto}.top{gap:18px}}</style>
+<header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="https://anvolworks.com/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="/client-posts">Client Posts</a></nav></header>
+<main>
+<h1>Can Claude post to Instagram and LinkedIn?</h1>
+<p class="by">By Anvol Works, December 27, 2026</p>
+<p>Not by itself. Claude can write the post, but it needs a connector to a tool that holds your accounts and sends the post. For up to 3 accounts, Buffer's free plan does this, with any Claude plan. From the fourth account on, you pay.</p>
+<h2>Set it up for free</h2>
+<ol><li>Make a free Buffer account and connect up to 3 accounts there. Claude cannot connect them for you.</li><li>In Claude, open Customize, then Connectors. Press Add.</li><li>Pick Buffer. If it is not in your list, choose Add custom connector and paste <code>https://mcp.buffer.com/mcp</code>.</li><li>Sign in to Buffer when it asks, and allow access.</li></ol>
+<p>A free Claude account can hold one custom connector. On Claude Team, only an owner can add one.</p>
+<p>Then start with something you can check:</p>
+<pre>Show me which social accounts you can post to.
+
+Write a LinkedIn post from the notes below. Show me the text first.
+When I say yes, schedule it for Thursday at 9:00 AM New York time,
+then tell me the exact date, time and account you used.</pre>
+<p>Asking for the account and time back is worth it. With several clients, the wrong account is the mistake that hurts.</p>
+<h2>What stops a post</h2>
+<ul><li><b>Instagram needs a professional account.</b> A personal one cannot be posted to by an app. Switching is free, but it makes a private account public.</li><li><b>Instagram takes JPEG pictures only</b> from apps. Some tools convert for you. If a PNG fails, this is the first thing to check.</li><li><b>A LinkedIn Page needs the right role.</b> The person who connects it must be a super admin or a content admin. An analyst cannot post.</li><li><b>Free Buffer holds 10 waiting posts per account.</b> When one goes out, you can add the next.</li></ul>
+<h2>What it costs for more accounts</h2>
+<table class="cards"><thead><tr><th scope="col">Tool</th><th scope="col">3 accounts</th><th scope="col">10 accounts</th></tr></thead><tbody>
+<tr><td>Buffer</td><td data-l="3 accounts:">Free</td><td data-l="10 accounts:">$60 a month</td></tr>
+<tr><td>PostEverywhere</td><td data-l="3 accounts:">$19 a month</td><td data-l="10 accounts:">$29 a month</td></tr>
+<tr><td>Blotato</td><td data-l="3 accounts:">$29 a month</td><td data-l="10 accounts:">$54 a month</td></tr></tbody></table>
+<p>These are prices for paying month by month, read on December 27, 2026. PostEverywhere also has a $9 plan for 2 accounts.</p>
+<h2>Does this work in ChatGPT?</h2>
+<p>Yes, with a ready-made one such as Buffer's. Adding your own address is a different matter: OpenAI's help page lists Business, Enterprise and Edu for that, on the web only.</p>
+<h2>When you do not need any of this</h2>
+<p>LinkedIn has its own scheduler, from 10 minutes to 3 months ahead. For one account and a few posts, let Claude write and paste the text in yourself.</p>
+<div class="box"><h2>We are building one for this</h2><p>Client Posts: you write in Claude, each client says yes on a link without a login, and only then it goes out. $19 a month for 10 accounts, with 10 posts free first and no card. It is not open yet.</p><p><a class="btn" href="/client-posts">See how it will work</a></p></div>
+<h2>Where this comes from</h2><ul class="src"><li><a href="https://buffer.com/integrations/claude">Buffer: Claude connector</a></li><li><a href="https://buffer.com/pricing.md">Buffer: plans and prices</a></li><li><a href="https://developers.buffer.com/guides/integrations/mcp.md">Buffer: what the connector can do</a></li><li><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude: add a custom connector</a></li><li><a href="https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt-beta">OpenAI: custom MCP servers in ChatGPT</a></li><li><a href="https://developers.facebook.com/docs/instagram-platform/content-publishing">Meta: publishing to Instagram through an app</a></li><li><a href="https://help.instagram.com/502981923235522">Instagram: professional accounts</a></li><li><a href="https://www.linkedin.com/help/linkedin/answer/a541981">LinkedIn: Page admin roles</a></li><li><a href="https://www.linkedin.com/help/linkedin/answer/a1347212">LinkedIn: schedule posts</a></li><li><a href="https://posteverywhere.ai/pricing">PostEverywhere: prices</a></li><li><a href="https://blotato.com/pricing">Blotato: prices and trial</a></li></ul>
+</main>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/client-posts">Client Posts</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. Not affiliated with any company named here. Prices and rules change, so check the linked page before you decide.</p></div></footer>
+</html>

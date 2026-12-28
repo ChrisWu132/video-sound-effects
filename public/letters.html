@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.png">
+<title>Mail a deposit letter to your landlord from Claude</title>
+<meta name="description" content="Opening soon. Give Claude your finished letter, see every page and pay on a link. We will print and mail it: $3.50 First-Class, $11.50 Certified, no account.">
+<link rel="canonical" href="https://anvolworks.com/letters">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/letters/letters.css">
+<p class="draft">Anvol Letters is not open yet. You cannot order or pay.</p>
+<header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="https://anvolworks.com/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="/letters" aria-current="page">Letters</a><a href="/letters/sample-order">Sample order</a><a href="/letters/rules">Rules<span> and privacy</span></a></nav></header>
+<main class="wrap">
+<div class="hero"><div>
+<h1>Mail your landlord the deposit letter, right from Claude</h1>
+<p class="lead">This is what we are building. You will give Claude your finished letter and two addresses, see every page and the price, and pay on a link. We will print it, seal it and send it by US mail.</p>
+<ul class="prices"><li><b>$3.50</b><span>First-Class Mail, the ordinary kind</span></li><li><b>$11.50</b><span>Certified Mail, with a USPS tracking number</span></li></ul>
+<div class="go"><a class="btn" href="mailto:chris@anvol.dev?subject=Tell%20me%20when%20Anvol%20Letters%20opens&amp;body=The%20kind%20of%20letter%20I%20want%20to%20mail%3A%20" onclick="navigator.sendBeacon('/letters/notify'+location.search)">Email me when it opens</a><a class="btn quiet" href="/letters/sample-order">See a sample order</a></div>
+<p class="small">Opening soon. You cannot order or pay yet. The button opens an email to us, and we write back once, on the day it opens.</p>
+<p class="small" style="margin-top:10px">The price will cover up to 12 pages, printing, envelope and postage. No account. US addresses only.</p>
+</div>
+<div><div class="paper"><address>Sam Rivera<br>18 Example Street, Apt 4<br>Fresno, CA 93701</address><address>Oak Court Rentals<br>200 Sample Avenue<br>Fresno, CA 93704</address><p>December 27, 2026</p><p>Subject: security deposit for 5 Oak Court, Apt 2</p><p>I moved out of 5 Oak Court, Apt 2 on November 30, 2026 and returned the keys that day. I paid a deposit of $1,800 when I moved in.</p><p>I have not received the deposit or a list of deductions. Please send the full $1,800 to my address above by January 15, 2027.</p><p>If we cannot settle this, I plan to file in small claims court.</p><p style="margin-top:20px">Sam Rivera</p><p class="mark">Mailed for the sender by anvolworks.com/letters. Report misuse: chris@anvol.dev</p></div><div class="bill"><span><b>Certified Mail</b>, 1 page</span><b class="sum">$11.50</b></div><p class="small" style="margin-top:10px">Sample. The people and addresses are made up, and nothing can be ordered yet.</p></div>
+</div>
+<section id="start"><div class="two"><h2>How it will work</h2><ol class="steps">
+<li><b>1. Add Anvol Letters to Claude</b><span>On the day we open, this page will show an address. You will paste it into Claude under Customize, Connectors, Add custom connector. It will need no key.</span></li>
+<li><b>2. Give Claude your letter</b><span>You will paste the text you want printed, and say who it is from and who it goes to. For example:</span><div class="code"><pre>Mail this letter with Anvol Letters, by Certified Mail.
+From: [your name and address]
+To: [landlord's name and address]
+[your letter]</pre></div></li>
+<li><b>3. Check it and pay</b><span>Claude will give you a link to the pages as they will print. There you will be able to change an address, add a PDF such as your receipts, pick the mail type and pay by card. Claude will not be able to pay for you.</span></li>
+<li><b>4. We will mail it</b><span>We plan to hand it to USPS within 2 business days. USPS then often takes 3 to 7 business days. Your order page will show each step, or you can ask Claude.</span></li>
+</ol><p class="after">Need to mail one today? See <a href="/letters/guides/can-claude-mail-a-letter">the services that are open now</a>. No letter yet? <a href="/letters/guides/security-deposit-demand-letter">Copy our plain deposit letter</a> and fill in the blanks. No Claude? The same order page will take a PDF: <a href="/letters/sample-order">see how it will look</a>.</p></div></section>
+<section><h2 style="margin-bottom:24px">Which mail to pick</h2><div class="wide"><table class="stack"><thead><tr><th scope="col">Mail</th><th scope="col">Price</th><th scope="col">What you will see afterwards</th></tr></thead><tbody>
+<tr><td>First-Class</td><td data-l="Price">$3.50</td><td>When we printed it and handed it to USPS. No record that it arrived</td></tr>
+<tr><td>Certified</td><td data-l="Price">$11.50</td><td>A USPS tracking number: when it was delivered, or that they tried</td></tr>
+<tr><td>Certified, with return receipt</td><td data-l="Price">$14.50</td><td>The same, plus a USPS record of who signed, if someone does</td></tr></tbody></table></div>
+<p class="small" style="margin-top:14px">One letter to one address, black and white, printed on both sides. The price will be the same for 1 page and for 12. These records show what happened to the envelope. They do not decide a legal question.</p></section>
+<section><div class="two"><h2>What to know first</h2><div class="plain">
+<div><h3>It is not open yet</h3><p>We have no customers and have mailed no letters. You can read how it will work and what it will cost, and nothing more.</p></div>
+<div><h3>We will mail it, not write it</h3><p>We are not a law firm. We cannot tell you what to say, whether you are owed money or which mail your state wants. If a lot is at stake, ask a lawyer or your local legal aid office.</p></div>
+<div><h3>Other letters will go the same way</h3><p>A cancellation, a form that must be on paper, a reminder to a client, a note to your grandmother. Same price. <a href="/letters/rules#no">See what we will not mail</a>.</p></div>
+<div><h3>Your letter will be deleted</h3><p>We will delete the text and pages 30 days after mailing, or after 7 days if you do not pay. The printing company may keep a copy for up to a year. <a href="/letters/rules#privacy">Details</a>.</p></div>
+<div><h3>Your money back</h3><p>You will get all of it back if we do not mail the letter or print it wrong. Once a letter is with USPS, we will not be able to call it back.</p></div>
+</div></div></section>
+<section><div class="two"><h2>Before you send it</h2><ul class="links">
+<li><a href="/letters/guides/security-deposit-demand-letter">How do I write and send a demand letter for my security deposit?</a></li>
+<li><a href="/letters/guides/does-a-demand-letter-have-to-be-certified">Does a demand letter have to be sent by Certified Mail?</a></li>
+<li><a href="/letters/guides/who-to-send-deposit-letter-to">Do I send it to the landlord or the property manager?</a></li>
+<li><a href="/letters/guides/landlord-ignores-certified-letter">What if my landlord ignores or refuses the certified letter?</a></li>
+<li><a href="/letters/guides/can-claude-mail-a-letter">Can Claude mail a letter? Ways to do it, and what they cost</a></li></ul></div></section>
+</main>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/letters">Letters</a><a href="/letters/sample-order">Sample order</a><a href="/letters/rules">Rules, privacy and refunds</a><a href="/privacy">Site privacy</a><a href="/terms">Site terms</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. We are not a law firm and give no legal advice. Not affiliated with the United States Postal Service or Anthropic. Updated December 27, 2026.</p></div></footer>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.png">
+<title>Schedule client posts from Claude, with client approval</title>
+<link rel="canonical" href="https://anvolworks.com/client-posts">
+<meta name="description" content="Write your clients' posts in Claude. Each client says yes on a link, without a login, and the post goes out on time. $19 a month for 10 accounts. Opening soon.">
+<link rel="stylesheet" href="/site.css">
+<style>.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:48px 72px;align-items:center;padding:40px 0 0}.hero .lead{margin-top:20px}.deal{font-size:20px;line-height:1.45;font-weight:500;margin:24px 0 20px}.hero .small{margin-top:14px;max-width:46ch}
+.ask{margin:0 0 14px;padding:14px 18px;border-radius:14px 14px 4px 14px;background:var(--raise);margin-left:36px;font-size:16px;line-height:1.5}.ask b,.view>b{display:block;font-weight:500;font-size:14px;color:var(--mute)}
+.view{background:var(--card);border-radius:16px;box-shadow:0 0 0 1px var(--line);padding:22px}.who{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin:6px 0 14px;font-size:16px}.who span{color:var(--soft)}
+.view svg{display:block;width:100%;height:auto;border-radius:10px}#words{display:block;width:100%;margin:14px 0 0;padding:0;border:0;background:none;resize:none;color:var(--ink);font:17px/1.5 "Instrument Sans",sans-serif;border-radius:8px;field-sizing:content}#words:not([readonly]){padding:10px 12px;box-shadow:inset 0 0 0 1px rgba(37,34,28,.3)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.acts .btn{flex:1 1 150px}#state{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-weight:500;font-size:16px;line-height:1.45;min-height:60px}
+.two{display:grid;grid-template-columns:.7fr 1.3fr;gap:32px 72px}.steps{list-style:none;margin:0;padding:0}.steps li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;padding:20px 0;border-top:1px solid var(--line)}.steps li:last-child{border-bottom:1px solid var(--line)}.steps b{font-weight:500}
+.stack{display:grid;gap:16px;align-content:start;justify-items:start}.price{font-size:56px;line-height:1;letter-spacing:-.03em}.list{margin:0;padding-left:20px;display:grid;gap:10px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:14px 20px 14px 0;border-bottom:1px solid var(--line);font-weight:400}th{color:var(--mute);font-size:14px}td:first-child{font-weight:500}
+.plain{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}.plain h3{margin-bottom:6px}.reads{list-style:none;margin:0;padding:0}.reads li{border-top:1px solid var(--line)}.reads li:last-child{border-bottom:1px solid var(--line)}.reads a{display:block;padding:15px 0;color:var(--ink)}
+@media(max-width:860px){.hero,.two,.plain{grid-template-columns:minmax(0,1fr)}.hero{padding-top:8px;gap:40px}.hero .lead{margin-top:14px}.deal{margin:18px 0 16px;font-size:18px}.hero .btn{width:100%}.ask{margin-left:20px}.steps li{grid-template-columns:1fr;gap:4px}
+.cards,.cards tbody,.cards tr,.cards td{display:block}.cards thead{display:none}.cards tr{padding:16px 0;border-bottom:1px solid var(--line)}.cards td{border:0;padding:0 0 4px}.cards td[data-l]::before{content:attr(data-l) " ";color:var(--mute);font-size:14px}}
+@media(max-width:760px){.top .logo{width:auto}.top{gap:18px}}</style>
+<header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="https://anvolworks.com/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="#price">Price</a><a href="#guides">Guides</a></nav></header>
+<main class="wrap">
+<div class="hero"><div>
+<h1>Your client says yes. Then it posts.</h1>
+<p class="lead">For freelancers who post for 3 to 5 clients. Ask Claude to write the week and set the times. Each client gets a link, reads the posts and says yes, without a login. No yes, no post.</p>
+<p class="deal">$19 a month for 10 accounts.<br>Your first 10 posts are free, no card.</p>
+<a class="btn" href="mailto:chris@anvol.dev?subject=Tell%20me%20when%20Client%20Posts%20opens&amp;body=I%20post%20for%20this%20many%20clients%3A%20%0AThe%20networks%20they%20use%3A%20" onclick="navigator.sendBeacon('/client-posts/notify'+location.search)">Email me when it opens</a>
+<p class="small">Opening soon. You cannot sign up or pay yet. The button opens an email to us, and we write back once, on the day it opens.</p>
+</div>
+<div aria-label="Example">
+<p class="ask"><b>You, in Claude</b>Write Tuesday's Instagram post for Juniper Bakery. The cinnamon buns are back. 9 in the morning.</p>
+<div class="view"><b>What your client opens. Try it, nothing is sent</b>
+<p class="who">Juniper Bakery on Instagram <span>Tue, Jan 12, 9:00 AM</span></p>
+<svg viewBox="0 0 480 210" role="img" aria-label="Drawing of three cinnamon buns on a tray"><rect width="480" height="210" fill="#f2c14e"/><rect x="38" y="150" width="404" height="22" rx="11" fill="#2a2620"/><g id="bun"><circle cx="126" cy="98" r="60" fill="#c9793a"/><path d="M126 98c0-9 14-9 14 3 0 17-29 17-29-3 0-26 45-26 45 3 0 35-61 35-61-3 0-44 78-44 78 3" fill="none" stroke="#7d3f1c" stroke-width="7" stroke-linecap="round"/><path d="M82 70c20-24 54-30 80-10" fill="none" stroke="#fcfaf5" stroke-width="9" stroke-linecap="round"/></g><use href="#bun" x="114"/><use href="#bun" x="228"/></svg>
+<textarea id="words" readonly rows="2" maxlength="300" aria-label="Words of the post">The cinnamon buns are back. Warm from 7, usually gone by 11.</textarea>
+<div class="acts"><button class="btn" id="yes" type="button">Yes, post it</button><button class="btn quiet" id="edit" type="button">Change the words</button></div>
+<p id="state" role="status">Waiting for a yes. Until then it does not go out.</p></div>
+</div></div>
+
+<section><div class="two"><h2>How a week works</h2><ol class="steps">
+<li><b>Clients connect</b><span class="soft">You send each client a link. They sign in at Instagram, LinkedIn or wherever they post, and allow it. You never see a password.</span></li>
+<li><b>You ask Claude</b><span class="soft">Add our address to Claude once. Then say what each client needs this week. Claude writes the posts and sets the times. You change what you do not like.</span></li>
+<li><b>Clients say yes</b><span class="soft">One link shows a client only their own posts. They say yes to each one or change the words. If a client trusts you with it, you say yes yourself.</span></li>
+<li><b>It goes out</b><span class="soft">Your computer can be off. You see the link to each live post. If a network turns one down, you see that too, and it does not count.</span></li>
+</ol></div></section>
+
+<section id="price"><div class="two"><div class="stack"><h2>One price</h2><p class="price">$19</p><p class="soft">a month. Stop any month. Not for you? Write within 14 days of your first payment and you get it back.</p><a class="btn" href="mailto:chris@anvol.dev?subject=Tell%20me%20when%20Client%20Posts%20opens" onclick="navigator.sendBeacon('/client-posts/notify'+location.search)">Email me when it opens</a></div>
+<div class="stack"><ul class="list"><li><b>10 accounts,</b> split over as many clients as you like</li><li><b>250 posts a month.</b> That is one for every account, every working day. The same post on three accounts counts as three</li><li><b>Client links</b> for connecting and for saying yes, at no extra cost</li><li><b>Pictures and videos</b> on Instagram, Facebook Pages, LinkedIn, TikTok, YouTube, Threads, Pinterest and Bluesky</li><li><b>10 real posts free,</b> once, to see it work with a real client. No card</li></ul>
+<p class="soft">X is not included, because X charges for every post. You also need Claude. A free Claude account can hold one added connector, and this would be it.</p></div></div></section>
+
+<section><h2>What 10 accounts cost elsewhere</h2><p class="soft" style="margin:12px 0 24px;max-width:62ch">Prices for paying month by month, read on each company's own page on December 27, 2026. The other three work with Claude today.</p>
+<table class="cards"><thead><tr><th scope="col">Tool</th><th scope="col">A month</th><th scope="col">Client approval</th></tr></thead><tbody>
+<tr><td>Client Posts, ours, not open yet</td><td data-l="A month:">$19</td><td class="soft">By link, no login. Nothing goes out without it</td></tr>
+<tr><td><a href="https://posteverywhere.ai/pricing">PostEverywhere</a> Growth</td><td data-l="A month:">$29</td><td class="soft">By link, no login. No limit on posts, and it has X, a calendar and statistics</td></tr>
+<tr><td><a href="https://metricool.com/pricing/">Metricool</a> Advanced</td><td data-l="A month:">$67</td><td class="soft">No sign-up for the client. Covers up to 15 brands, with reports for clients</td></tr>
+<tr><td><a href="https://buffer.com/pricing">Buffer</a> Team</td><td data-l="A month:">$120</td><td class="soft">Approval steps start on this plan. Without them, 10 accounts are $60, and 3 are free</td></tr>
+</tbody></table><p style="margin-top:18px"><a href="/client-posts/guides/buffer-alternatives-client-accounts">Seven tools compared for client work</a></p></section>
+
+<section><div class="two"><h2>What you should know first</h2><div class="plain">
+<div><h3>It is not open yet</h3><p class="soft">We have no customers and no reviews. Approving, sending on time and not sending twice work in tests on our own computer, not yet on real accounts. Client links and most networks are still to be built.</p></div>
+<div><h3>Your clients see another name</h3><p class="soft">When they connect an account, the permission screen will say Post for Me. That is the posting service we plan to use.</p></div>
+<div><h3>Whoever has the link can say yes</h3><p class="soft">Send it only to the person who decides. You can switch a link off at any time.</p></div>
+<div><h3>Claude first, ChatGPT for some</h3><p class="soft">OpenAI lets Business, Enterprise and Edu workspaces add a tool like this. We do not promise other ChatGPT plans.</p></div>
+<div><h3>No calendar, inbox or reports</h3><p class="soft">You plan in Claude and see a list. If you need those, PostEverywhere or Metricool suits you better.</p></div>
+<div><h3>Up to 3 accounts?</h3><p class="soft">Use Buffer's free plan. It works with Claude and costs nothing.</p></div>
+</div></div></section>
+
+<section id="guides"><div class="two"><h2>Guides for client work</h2><ul class="reads">
+<li><a href="/client-posts/guides/can-claude-post-to-instagram-linkedin">Can Claude post to Instagram and LinkedIn?</a></li>
+<li><a href="/client-posts/guides/client-approval-without-login">How clients can approve posts without a login</a></li>
+<li><a href="/client-posts/guides/client-account-access-without-password">How to get into a client's accounts without their password</a></li>
+<li><a href="/client-posts/guides/buffer-alternatives-client-accounts">Buffer alternatives for 10 client accounts</a></li>
+<li><a href="/client-posts/guides/blotato-pricing-claude">What Blotato costs if you work in Claude</a></li></ul></div></section>
+</main>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. Updated December 27, 2026. Juniper Bakery is made up. Not affiliated with Anthropic, OpenAI, Post for Me or any network or tool named here.</p></div></footer>
+<script>
+const $=(i)=>document.getElementById(i),words=$("words"),yes=$("yes"),edit=$("edit"),state=$("state");let ok=false,seen=words.value;
+const fit=()=>{words.style.height="auto";words.style.height=words.scrollHeight+"px"};fit();addEventListener("resize",fit);words.addEventListener("input",fit);
+yes.onclick=()=>{ok=!ok;yes.textContent=ok?"Take the yes back":"Yes, post it";state.textContent=ok?"Approved. It goes out Tuesday at 9:00 AM, with exactly these words.":"Waiting for a yes. Until then it does not go out."};
+edit.onclick=()=>{if(words.readOnly){seen=words.value;words.readOnly=false;yes.disabled=true;edit.textContent="Save the words";fit();words.focus();return}
+words.readOnly=true;yes.disabled=false;edit.textContent="Change the words";fit();if(words.value!==seen){const was=ok;ok=false;yes.textContent="Yes, post it";state.textContent=was?"The words changed, so the old yes no longer counts. It needs a new one.":"Words saved. Waiting for a yes."}};
+</script>
+</html>
