@@ -60,7 +60,7 @@
 </div></div></section>
 </main>
 <footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/get-listed">Get listed</a><a href="/get-listed-sample">Sample</a><a href="/agent-check">Agent check</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>A service of Anvol, Inc. Not affiliated with Anthropic, OpenAI or any of the directories. Updated December 28, 2026.</p></div></footer>
-<script src="/listed.js"></script>
+<script src="/listed.js?v=2"></script>
 <script>
 const sheet=document.getElementById("sheet"),form=document.getElementById("ask");
 form.addEventListener("submit",async(e)=>{e.preventDefault();const url=form.elements.url.value.trim(),b=form.querySelector("button"),p=document.createElement("p");b.disabled=true;b.textContent="Checking";p.className="small";p.textContent="Looking in 7 places for "+url;sheet.replaceChildren(p);
