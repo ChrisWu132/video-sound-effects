@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.png">
+<title>Free app name and keyword checker for App Store and Google Play</title>
+<meta name="description" content="Free, no account: count characters for your app name, subtitle and keywords, find repeated words and tidy the App Store keyword field.">
+<link rel="canonical" href="https://anvolworks.com/app-words/check">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/app-words/words.css">
+<p class="draft">The keyword tool is not open yet. You cannot sign up or pay. The free checker works today.</p>
+<header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="https://anvolworks.com/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="/app-words">App Words</a><a href="/app-words/check" aria-current="page">Free checker</a><a href="/app-words#guides">Guides</a></nav></header>
+<main class="wrap tool"><h1>Does your app listing fit?</h1>
+<p class="lead">Count characters, find repeated words and tidy the keyword field. Free, no account. What you type stays in your browser.</p>
+<noscript><p>This checker needs JavaScript.</p></noscript>
+<div class="review"><div>
+<div class="stores" role="group" aria-label="Store"><button type="button" data-store="apple" aria-pressed="true">App Store</button><button type="button" data-store="play" aria-pressed="false">Google Play</button></div>
+<form id="apple" autocomplete="off">
+<label class="field"><span class="lab">App name <span class="n" data-n="name" data-max="30"></span></span><input name="name"></label>
+<label class="field"><span class="lab">Subtitle <span class="n" data-n="subtitle" data-max="30"></span></span><input name="subtitle"></label>
+<label class="field"><span class="lab">Keyword field <span class="n" data-n="keywords" data-max="100" data-unit=" bytes"></span></span><textarea name="keywords" rows="3" placeholder="word,word,two words"></textarea></label>
+<label class="field"><span class="lab">Category, optional</span><select name="category"><option value="">Not chosen</option></select></label>
+</form>
+<form id="play" autocomplete="off" hidden>
+<label class="field"><span class="lab">App title <span class="n" data-n="title" data-max="30"></span></span><input name="title"></label>
+<label class="field"><span class="lab">Short description <span class="n" data-n="short" data-max="80"></span></span><textarea name="short" rows="2"></textarea></label>
+<label class="field"><span class="lab">Full description <span class="n" data-n="full" data-max="4000"></span></span><textarea name="full" rows="8"></textarea></label>
+</form>
+<button class="btn quiet" type="button" id="sample">Fill in a made-up example</button>
+</div>
+<div aria-live="polite"><h2>What to fix</h2><p class="soft" id="none">Fill in the form. Problems show up here.</p><ul class="found-list" id="issues"></ul>
+<div class="clean" id="clean" hidden><h2>Keyword field, tidied</h2><div class="code"><pre id="line"></pre><button type="button" data-copy>Copy</button></div><p class="small" id="saved" style="margin-top:8px"></p></div>
+</div></div>
+<section><div class="two"><h2>The limits</h2><div><div class="wide"><table class="stack"><thead><tr><th scope="col">Field</th><th scope="col">Limit</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><td>App Store name</td><td data-l="Limit">2 to 30 characters</td><td data-l="Source"><a href="https://developer.apple.com/help/app-store-connect/reference/app-information/app-information">App Store Connect help</a></td></tr>
+<tr><td>App Store subtitle</td><td data-l="Limit">30 characters</td><td data-l="Source"><a href="https://developer.apple.com/help/app-store-connect/reference/app-information/app-information">App Store Connect help</a></td></tr>
+<tr><td>App Store keywords</td><td data-l="Limit">100 bytes</td><td data-l="Source"><a href="https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information">App Store Connect help</a></td></tr>
+<tr><td>Google Play app name</td><td data-l="Limit">30 characters</td><td data-l="Source"><a href="https://support.google.com/googleplay/android-developer/answer/9859152">Google Play Console help</a></td></tr>
+<tr><td>Google Play short description</td><td data-l="Limit">80 characters</td><td data-l="Source"><a href="https://support.google.com/googleplay/android-developer/answer/9859152">Google Play Console help</a></td></tr>
+<tr><td>Google Play full description</td><td data-l="Limit">4,000 characters</td><td data-l="Source"><a href="https://support.google.com/googleplay/android-developer/answer/9859152">Google Play Console help</a></td></tr></tbody></table></div>
+<p class="small" style="margin-top:14px">Read on December 27, 2026. Apple's marketing pages say 100 characters for keywords; its App Store Connect help says 100 bytes. Plain English letters take one byte each, so the two differ only for accents and other scripts. The store's own form has the last word, and may count an emoji differently.</p>
+<p class="small" style="margin-top:10px">The checker does not know whether a name is taken or trademarked, or whether a store will approve it. Repeated words are found by spaces and punctuation, so it misses them in Chinese or Japanese text.</p></div></div></section>
+</main>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/app-words">App Words</a><a href="/app-words/check">Free checker</a><a href="/app-words#guides">Guides</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. Not affiliated with Apple, Google or Anthropic. App Store is a trademark of Apple Inc. Google Play is a trademark of Google LLC. Updated December 27, 2026.</p></div></footer>
+<script src="/app-words/check.js"></script>
+<script>
+const $=s=>document.querySelector(s),forms={apple:$("#apple"),play:$("#play")}
+let store="apple"
+for(const c of ["Books","Business","Developer Tools","Education","Entertainment","Finance","Food & Drink","Games","Graphics & Design","Health & Fitness","Lifestyle","Magazines & Newspapers","Medical","Music","Navigation","News","Photo & Video","Productivity","Reference","Shopping","Social Networking","Sports","Travel","Utilities","Weather"])forms.apple.category.add(new Option(c))
+function run(){
+  const values=Object.fromEntries(new FormData(forms[store])),r=StoreCheck[store](values)
+  for(const n of forms[store].querySelectorAll(".n")){const c=r.count[n.dataset.n],max=+n.dataset.max;n.textContent=c+" / "+max+(n.dataset.unit||"");n.classList.toggle("over",c>max)}
+  const typed=Object.entries(values).some(([k,v])=>k!=="category"&&v.trim())
+  $("#issues").replaceChildren(...r.issues.map(i=>{const li=document.createElement("li"),b=document.createElement("b"),s=document.createElement("span");li.className=i.level;b.textContent={over:"Too long",waste:"Wasted",check:"Check"}[i.level];s.textContent=i.text;li.append(b,s);return li}))
+  $("#none").hidden=r.issues.length>0
+  $("#none").textContent=typed?"Nothing found. Lengths fit and the checks passed.":"Fill in the form. Problems show up here."
+  const kw=store==="apple"&&values.keywords.trim()
+  $("#clean").hidden=!kw
+  if(kw){$("#line").replaceChildren(...r.cleaned.split(/(?<=,)/).flatMap(t=>[t,document.createElement("wbr")]));const d=r.count.keywords-r.cleanedBytes,left=100-r.cleanedBytes
+    $("#saved").textContent=r.cleanedBytes+" bytes"+(d>0?", "+d+" fewer than yours":"")+(left>=0?". Room left: "+left+".":". Still "+-left+" over.")}
+}
+for(const f of Object.values(forms)){f.addEventListener("input",run);f.addEventListener("submit",e=>e.preventDefault())}
+for(const b of document.querySelectorAll("[data-store]"))b.addEventListener("click",()=>{store=b.dataset.store;for(const x of document.querySelectorAll("[data-store]"))x.setAttribute("aria-pressed",x===b);for(const k in forms)forms[k].hidden=k!==store;run()})
+$("#sample").addEventListener("click",()=>{
+  const v=store==="apple"?{name:"Mossling: Plant Care Log",subtitle:"Watering reminders & journal",keywords:"plants, garden, watering, app, succulent, succulents, monstera, houseplant",category:"Lifestyle"}:{title:"BEST Plant Care App! 🌱",short:"Plant care reminders for every plant you own, with a simple plant journal.",full:""}
+  for(const k in v)forms[store].elements[k].value=v[k];run()})
+run()
+</script>
+<script>for(const b of document.querySelectorAll("[data-copy]"))b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent="Copied"}catch{getSelection().selectAllChildren(b.previousElementSibling);b.textContent="Selected"}setTimeout(()=>b.textContent="Copy",1500)})</script>
+</html>
