@@ -38,7 +38,7 @@ export const opened = (env, ctx, req, server, what, now = Date.now()) => save(en
 
 // Someone opened one of these pages. Kept: the day, the page, and one word from the fixed lists below, never the visitor's own text.
 // "mozilla" is a real browser. "browser-claim" only says it is one (real browsers also send Sec-Fetch-Dest), or loaded the page ahead of a click that may never come.
-const OPENS = /^\/(agent-check|agent-check-sample|get-listed|sound-check|sound-check\/paid|guides\/mcp-free-limit-message|what-agents-pick\/paper-search|(?:client-posts|letters|screens|app-words|pitch-page)(?:\/guides\/[\w-]+)?|letters\/(?:rules|sample-order)|app-words\/check)$/;
+const OPENS = /^\/(agent-check|agent-check-sample|get-listed|sound-check|sound-check\/paid|guides\/mcp-free-limit-message|what-agents-pick\/paper-search|(?:letters|screens|app-words|pitch-page)(?:\/guides\/[\w-]+)?|letters\/(?:rules|sample-order)|app-words\/check)$/;
 const ASSISTANT = /(claude|chatgpt|perplexity|mistralai)-user/; // opens the page because a person asked
 const CRAWLER = /googlebot|google-inspectiontool|googleother|bingbot|bingpreview|duckduckbot|yandex|baiduspider|applebot|petalbot|bytespider|amazonbot|gptbot|oai-searchbot|claudebot|claude-searchbot|perplexitybot|ccbot|meta-externalagent|facebookexternalhit|telegrambot|twitterbot|linkedinbot|slackbot|discordbot|redditbot|ahrefsbot|semrushbot|mj12bot|dotbot|dataforseobot|glama|smithery|uptimerobot|headlesschrome|lighthouse/;
 const ROBOT = /(?<!cu)bot|crawl|spider|slurp|preview|compatible; (?!msie)|^whatsapp/; // Cubot is a phone
@@ -63,8 +63,8 @@ export function read(env, ctx, req, server, res, now = Date.now()) {
 
 // How far a visitor got on one of these pages. The page's script sends it, so a program that only fetches the page is missing here even when it looks like a browser.
 // ran: the script ran. hand: first touch, key or scroll. button: a payment button was on the screen. pay: it was clicked. check: a check was started. The rest is how the check ended; offer means with a payment button.
-// On /sound-check: video or sample: one was opened. heard, heard-3: one piece of music, three pieces played on it. want: they pressed save. saved: the finished video was made.
-const STEP = /^(ran|hand|button|pay|check|offer|nothing|down|sign-in|unsure|error|video|sample|heard|heard-3|want|saved|saved-sounds|failed)$/;
+// On /app-words: screens: they went on to the app screens. On /sound-check: video or sample: one was opened. heard, heard-3: one piece of music, three pieces played on it. want: they pressed save. saved: the finished video was made.
+const STEP = /^(ran|hand|button|pay|check|offer|nothing|down|sign-in|unsure|error|video|sample|heard|heard-3|want|saved|saved-sounds|failed|screens)$/;
 export async function step(env, ctx, req, server, now = Date.now()) {
   try {
     const [path, what] = (await req.text()).slice(0, 200).split(" "), name = path.match(OPENS)?.[1];
@@ -76,7 +76,7 @@ export async function step(env, ctx, req, server, now = Date.now()) {
 // Payment links clicked on our pages say who clicked: "-us" is one of us, "-web" is anyone else. A link with neither was not clicked on a page.
 // x-ours is for numbers.mjs, which checks that our address is still right. No etag, or a browser would keep the page it got on another network.
 const STEPS = `;{const tell=(w)=>navigator.sendBeacon("/step"+(/[?&]us=1\\b/.test(location.search)?"?us=1":""),location.pathname+" "+w),hand=["pointerdown","keydown","wheel","touchmove"],moved=()=>{hand.forEach((t)=>removeEventListener(t,moved,true));tell("hand")};tell("ran");hand.forEach((t)=>addEventListener(t,moved,{capture:true,passive:true}));
-addEventListener("click",(e)=>{if(e.target.closest?.('a[href*="buy.stripe.com"]'))tell("pay")},true);const io=new IntersectionObserver((l)=>{if(l.some((e)=>e.isIntersecting)){io.disconnect();tell("button")}});document.querySelectorAll('a[href*="buy.stripe.com"]').forEach((a)=>io.observe(a))}`;
+addEventListener("click",(e)=>{if(e.target.closest?.('a[href*="buy.stripe.com"]'))tell("pay");if(e.target.closest?.('a[href^="/screens?from="]'))tell("screens")},true);const io=new IntersectionObserver((l)=>{if(l.some((e)=>e.isIntersecting)){io.disconnect();tell("button")}});document.querySelectorAll('a[href*="buy.stripe.com"]').forEach((a)=>io.observe(a))}`;
 export function page(res, req, env) {
   if (!/^text\/html/.test(res.headers.get("content-type") || "")) return res;
   const ours = mine(req, env), out = new Response(res.body, res);

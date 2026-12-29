@@ -6,9 +6,9 @@
 <title>Free app name and keyword checker for App Store and Google Play</title>
 <meta name="description" content="Free, no account: count characters for your app name, subtitle and keywords, find repeated words and tidy the App Store keyword field.">
 <link rel="canonical" href="https://anvolworks.com/app-words/check">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "App name and keyword checker", "url": "https://anvolworks.com/app-words/check", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any, in the browser", "description": "Counts an app's name, subtitle and keywords against the limits of the App Store and Google Play, finds repeated words and tidies the App Store keyword field.", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Anvol, Inc.", "url": "https://anvol.dev"}}</script>
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/app-words/words.css">
-<p class="draft">The keyword tool is not open yet. You can <a href="/app-words#price">pre-order it</a>. The free checker works today.</p>
 <header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="https://anvolworks.com/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="/app-words">App Words</a><a href="/app-words/check" aria-current="page">Free checker</a><a href="/app-words#guides">Guides</a></nav></header>
 <main class="wrap tool"><h1>Does your app listing fit?</h1>
 <p class="lead">Count characters, find repeated words and tidy the keyword field. Free, no account. What you type stays in your browser.</p>
@@ -30,6 +30,7 @@
 </div>
 <div aria-live="polite"><h2>What to fix</h2><p class="soft" id="none">Fill in the form. Problems show up here.</p><ul class="found-list" id="issues"></ul>
 <div class="clean" id="clean" hidden><h2>Keyword field, tidied</h2><div class="code"><pre id="line"></pre><button type="button" data-copy>Copy</button></div><p class="small" id="saved" style="margin-top:8px"></p></div>
+<div class="next" id="next" hidden><h2>The lengths fit. Next: the first screens people see</h2><p>After the install comes your onboarding and, if you charge, your paywall. Apple looks at the paywall too when you submit. The price has to be easy to see, and the Terms of Use need a link.</p><p>We made 8 of these screens for apps built with Expo and React Native. Two are free to try. All 8 as source code are $49, once.</p><a class="btn quiet" href="/screens?from=app-words">See the 8 screens</a></div>
 </div></div>
 <section style="padding-top:64px"><link rel="stylesheet" href="/notify/box.css"><form class="mail" method="post" action="/notify"><input type="hidden" name="product" value="version-reminder"><input type="hidden" name="kind" value="day"><p class="why">Changing these words in your next version? We can remind you to check them first</p><label>The day you plan to submit<input type="date" name="due" required value=""></label><p class="wrong" role="alert"></p><div class="row"><input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" aria-label="Your email" value=""><button class="btn">Remind me</button></div><p class="trap" aria-hidden="true"><input name="leave_empty" tabindex="-1" autocomplete="off" aria-label="Leave this empty"></p><p class="small">One email, three days before that date. Then we delete your address. We never pass it on. <a href="/privacy#email">What we keep</a></p></form><script src="/notify/box.js" defer></script></section>
 <section><div class="two"><h2>The limits</h2><div><div class="wide"><table class="stack"><thead><tr><th scope="col">Field</th><th scope="col">Limit</th><th scope="col">Source</th></tr></thead><tbody>
@@ -42,7 +43,7 @@
 <p class="small" style="margin-top:14px">Read on December 27, 2026. Apple's marketing pages say 100 characters for keywords; its App Store Connect help says 100 bytes. Plain English letters take one byte each, so the two differ only for accents and other scripts. The store's own form has the last word, and may count an emoji differently.</p>
 <p class="small" style="margin-top:10px">The checker does not know whether a name is taken or trademarked, or whether a store will approve it. Repeated words are found by spaces and punctuation, so it misses them in Chinese or Japanese text.</p></div></div></section>
 </main>
-<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/app-words">App Words</a><a href="/app-words/check">Free checker</a><a href="/app-words#guides">Guides</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. Not affiliated with Apple, Google or Anthropic. App Store is a trademark of Apple Inc. Google Play is a trademark of Google LLC. Updated December 27, 2026.</p></div></footer>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/app-words">App Words</a><a href="/app-words/check">Free checker</a><a href="/app-words#guides">Guides</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. Not affiliated with Apple, Google or Anthropic. App Store is a trademark of Apple Inc. Google Play is a trademark of Google LLC. Updated December 28, 2026.</p></div></footer>
 <script src="/app-words/check.js"></script>
 <script>
 const $=s=>document.querySelector(s),forms={apple:$("#apple"),play:$("#play")}
@@ -55,6 +56,7 @@ function run(){
   $("#issues").replaceChildren(...r.issues.map(i=>{const li=document.createElement("li"),b=document.createElement("b"),s=document.createElement("span");li.className=i.level;b.textContent={over:"Too long",waste:"Wasted",check:"Check"}[i.level];s.textContent=i.text;li.append(b,s);return li}))
   $("#none").hidden=r.issues.length>0
   $("#none").textContent=typed?"Nothing found. Lengths fit and the checks passed.":"Fill in the form. Problems show up here."
+  $("#next").hidden=!typed||r.issues.some(i=>i.level==="over")
   const kw=store==="apple"&&values.keywords.trim()
   $("#clean").hidden=!kw
   if(kw){$("#line").replaceChildren(...r.cleaned.split(/(?<=,)/).flatMap(t=>[t,document.createElement("wbr")]));const d=r.count.keywords-r.cleanedBytes,left=100-r.cleanedBytes

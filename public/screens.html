@@ -535,5 +535,7 @@ for(const b of document.querySelectorAll("[data-s]"))b.addEventListener("click",
 const copy=async(b,text)=>{const was=b.textContent;try{await navigator.clipboard.writeText(text);b.textContent="Copied"}catch{b.textContent="Could not copy"}setTimeout(()=>b.textContent=was,1600)};
 for(const b of document.querySelectorAll("[data-copy]"))b.addEventListener("click",()=>copy(b,document.getElementById("t-"+b.dataset.copy).textContent));
 for(const b of document.querySelectorAll("[data-near]"))b.addEventListener("click",()=>copy(b,b.previousElementSibling.textContent));
+// Hand on where the visitor came from (?from=app-words). The kit's page counts it and marks the payment with it.
+for(const a of document.querySelectorAll('a[href="/kits/app-screens"]')){const q=new URLSearchParams([...new URLSearchParams(location.search)].filter(([k])=>k==="from"||k==="us"));if(q.size)a.search=q}
 </script>
 </html>

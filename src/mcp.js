@@ -6,13 +6,14 @@ const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers
 export const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true };
 const BASE = "";
 const HOME = "https://anvolworks.com";
-const PAGES = /^\/(sounds-list|privacy|support|terms|agent-check|agent-check-sample|get-listed|get-listed-sample|sound-check|guides\/[\w-]+|(client-posts|letters|app-words|pitch-page)(\/guides\/[\w-]+)?|letters\/(rules|sample-order)|app-words\/check)?(\.html)?$/;
+const PAGES = /^\/(sounds-list|privacy|support|terms|agent-check|agent-check-sample|get-listed|get-listed-sample|sound-check|guides\/[\w-]+|(letters|app-words|pitch-page)(\/guides\/[\w-]+)?|letters\/(rules|sample-order)|app-words\/check)?(\.html)?$/;
 // The site lives at anvolworks.com. Pages on the old workers.dev address move there; everything programs use
 // (/mcp, sounds, JSON) keeps answering on both.
 function place(req) {
   const url = new URL(req.url);
   if (url.hostname === "www.anvolworks.com" || (url.hostname.endsWith(".workers.dev") && PAGES.test(url.pathname)))
     return { move: HOME + (url.pathname.startsWith(BASE) ? "" : BASE) + url.pathname.replace(/\.html$/, "") + url.search };
+  if (/^\/client-posts(\/|\.html$|$)/.test(url.pathname)) return { move: HOME + "/" }; // a product we no longer plan
   if (BASE && url.pathname === BASE) return { move: `${url.origin}${BASE}/` };
   const inside = BASE && url.pathname.startsWith(BASE + "/");
   if (inside) url.pathname = url.pathname.slice(BASE.length);
