@@ -7,3 +7,4 @@ Sitemap: https://anvolworks.com/3d-models/sitemap.xml
 Sitemap: https://anvolworks.com/find/sitemap.xml
 Sitemap: https://anvolworks.com/kits/sitemap.xml
 Sitemap: https://anvolworks.com/ai-picks/sitemap.xml
+Sitemap: https://anvolworks.com/zip-boundaries/sitemap.xml
