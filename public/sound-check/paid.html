@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="/icon.png">
+<title>Sound Check: your payment</title>
+<link rel="stylesheet" href="/site.css">
+<style>[hidden]{display:none!important}main{max-width:720px;padding-top:64px;padding-bottom:64px;display:grid;gap:20px;justify-items:start}form{display:flex;flex-wrap:wrap;gap:10px;width:100%}input{flex:1 1 260px;min-width:0;min-height:48px;padding:0 14px;border:1px solid rgba(37,34,28,.32);border-radius:10px;background:#fff;color:var(--ink);font:14px var(--mono)}code{overflow-wrap:anywhere;font:14px/1.5 var(--mono)}label{flex:1 0 100%;font-weight:500}</style>
+<main class="wrap"><h1 id="h">Enter your code</h1><p class="lead" id="p" role="status">It is in the address of the page you saw after paying, and starts with cs_live</p>
+<form id="f"><label for="c">Code</label><input id="c" autocomplete="off" spellcheck="false" required><button class="btn">Use it here</button></form>
+<div id="done" hidden class="lead"><p>Your code, for other browsers and computers:</p><p><code id="code"></code></p><p style="margin-top:16px"><a id="mail" href="mailto:">Email it to yourself</a>. If you lose it, write to us from the email you paid with.</p><p style="margin-top:24px"><a class="btn" href="/sound-check">Open Sound Check</a></p></div>
+<p class="small">Help or your money back within 14 days: <a href="mailto:chris@anvol.dev">chris@anvol.dev</a></p></main>
+<script type="module">const $=(i)=>document.getElementById(i),show=(h,p)=>{$("h").textContent=h;$("p").textContent=p};
+async function use(code,fresh){show("Checking your payment","This takes a few seconds");$("f").hidden=true;
+for(let i=0;i<(fresh?30:1);i++){const r=await fetch("/sound-check/code",{method:"POST",body:code}).then((r)=>r.json()).catch(()=>({}));
+if(r.paid){let kept=false;try{localStorage.setItem("sound-check-code",code);kept=localStorage.getItem("sound-check-code")===code}catch{}
+if(self.BroadcastChannel)new BroadcastChannel("sound-check-code").postMessage(code);
+show("Thank you. Go back to your video","The tab with your video hands you the file now. "+(kept?"If you closed it, open your video again and press save":"This browser does not let us remember your code. If nothing happens there, paste the code from below into it"));history.replaceState(null,"",location.pathname);$("code").textContent=code;$("mail").href="mailto:?subject="+encodeURIComponent("My Sound Check code")+"&body="+encodeURIComponent("https://anvolworks.com/sound-check/paid#code="+code);$("done").hidden=false;return}
+if(r.refunded){show("This payment was paid back","So the code does not work any more");return}
+await new Promise((d)=>setTimeout(d,2000))}
+show(fresh?"Your payment is not here yet":"We do not know this code",fresh?"Stripe has not told us about it so far. Reload this page in a minute. Still nothing? Write to us and we sort it out":"Look for one that starts with cs_live, or write to us");$("f").hidden=fresh}
+$("f").addEventListener("submit",(e)=>{e.preventDefault();use(($("c").value.match(/cs_(live|test)_[A-Za-z0-9]+/)||[""])[0]||$("c").value.trim())});
+const c=new URLSearchParams(location.search).get("code")||new URLSearchParams(location.hash.slice(1)).get("code");if(c){$("c").value=c;use(c,true)}</script>
+</html>

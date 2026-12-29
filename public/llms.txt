@@ -21,6 +21,7 @@ Every page can be read without a script. Prices are in US dollars. An agent can 
 ## For your game or video
 - [Game Link](https://anvolworks.com/game-link): Put your web game online with a top 10. $9 for a year, once (7 days are free). Friends open the link and play, without an account. One payment keeps a game online for a year and does not renew. One HTML file or a folder, up to 10 MB. MCP: https://anvolworks.com/game-link/mcp.
 - [Game Sounds](https://anvolworks.com/games/): Give your game its sounds. $19, once (997 sounds are free). Say what happens in the game and your agent fetches the sounds. Paid once, the full library adds real recordings. The free ones are CC0. MCP: https://anvolworks.com/games/mcp.
+- [Sound Check](https://anvolworks.com/sound-check): Hear music on your video, then pick it. $9, once (listening is free). Open your finished video and 39 pieces of music play on it, each cut to its length. The video stays on your computer. One payment saves this one and every later one. The music is CC0, also for ads, no credit needed.
 - [Video Sounds](https://anvolworks.com/#video-sounds): Put sound on a silent video. Free (no account needed). One command finds the cuts, clicks and typing in a video and lands a sound on each. All of it is free.
 
 ## Free to use

@@ -1,11 +1,12 @@
 // Minimal stateless MCP server over streamable HTTP. No dependencies.
 import { count, fetched, page as told, read, step } from "./usage.js";
+import { mix } from "./mix.js";
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "GET, POST, OPTIONS" };
 export const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true };
 const BASE = "";
 const HOME = "https://anvolworks.com";
-const PAGES = /^\/(sounds-list|privacy|support|terms|agent-check|agent-check-sample|get-listed|get-listed-sample|guides\/[\w-]+|(client-posts|letters|app-words|pitch-page)(\/guides\/[\w-]+)?|letters\/(rules|sample-order)|app-words\/check)?(\.html)?$/;
+const PAGES = /^\/(sounds-list|privacy|support|terms|agent-check|agent-check-sample|get-listed|get-listed-sample|sound-check|guides\/[\w-]+|(client-posts|letters|app-words|pitch-page)(\/guides\/[\w-]+)?|letters\/(rules|sample-order)|app-words\/check)?(\.html)?$/;
 // The site lives at anvolworks.com. Pages on the old workers.dev address move there; everything programs use
 // (/mcp, sounds, JSON) keeps answering on both.
 function place(req) {
@@ -54,6 +55,7 @@ export const server = ({ info, instructions, tools }) => ({
     const { url, origin, move } = place(req);
     if (move) return Response.redirect(move, 301);
     if (url.pathname === "/step" && req.method === "POST") return step(env, ctx, req, "mcp-server-check");
+    if (url.pathname.startsWith("/sound-check/")) { const answer = await mix(req, env, url); if (answer) return answer; }
     if (url.pathname !== "/mcp") {
       const page = await env.ASSETS.fetch(new Request(url, req));
       if (url.pathname.endsWith(".mp3")) fetched(env, ctx, req, "video-sound-effects", page);

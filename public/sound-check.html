@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.png">
+<title>Add music to a video and hear 39 tracks on it first</title>
+<link rel="canonical" href="https://anvolworks.com/sound-check">
+<meta name="description" content="Open your finished video and hear 39 pieces of music on it, each cut to its length, with the ending at the end. Listening is free. Saving is $9 once, for every video.">
+<link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script type="importmap">{"imports":{"mediabunny":"/sound-check/vendor/mediabunny.min.mjs","@mediabunny/aac-encoder":"/sound-check/vendor/mediabunny-aac-encoder.min.mjs"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sound Check","url":"https://anvolworks.com/sound-check","applicationCategory":"MultimediaApplication","operatingSystem":"Any browser","description":"Hear 39 pieces of music on your own video, each cut to its length, and save the one you like. The video stays on your computer.","offers":[{"@type":"Offer","name":"Listening","price":0,"priceCurrency":"USD"},{"@type":"Offer","name":"Saving, every video","price":9,"priceCurrency":"USD","url":"https://anvolworks.com/sound-check#price","availability":"https://schema.org/InStock"}],"publisher":{"@type":"Organization","name":"Anvol, Inc.","url":"https://anvol.dev"}}</script>
+<style>[hidden]{display:none!important}.head{padding:32px 0 28px;display:grid;gap:14px}.head h1{font-size:clamp(32px,4vw,48px)}.head .lead{max-width:44em}
+.desk{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:32px;align-items:start}
+.see{display:grid;gap:16px;min-width:0;position:sticky;top:16px}.screen{position:relative;background:var(--desk);border-radius:14px;overflow:hidden;display:grid;place-items:center;min-height:220px}.screen video{display:block;max-width:100%;max-height:min(46vh,520px)}
+.over .screen{outline:3px solid var(--sun);outline-offset:3px}
+.strip{display:block;width:100%;height:72px;background:var(--card);border-radius:10px;box-shadow:0 0 0 1px var(--line);cursor:pointer;touch-action:none}
+.file{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}.file .small{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}.file input{position:absolute;opacity:0;width:1px;height:1px}
+.knobs{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;font-size:15px}.knobs>*{display:grid;gap:6px;align-content:start;min-width:0}.knobs input[type=range]{width:100%;accent-color:var(--key);height:32px;margin:0}.knobs .btn{min-height:44px;font-size:15px;padding:0 14px}.knobs select{min-height:44px;font:inherit;padding:0 10px;border:1px solid rgba(37,34,28,.32);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.keep{display:grid;gap:10px;padding:20px;background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line)}.keep .row{display:flex;flex-wrap:wrap;gap:10px}.keep input{flex:1 1 180px;min-width:0;min-height:48px;padding:0 14px;border:1px solid rgba(37,34,28,.32);border-radius:10px;background:#fff;color:var(--ink);font:14px var(--mono)}.keep .now{font-weight:500}.keep .btn[disabled]{opacity:.5;cursor:default}
+.songs{max-height:min(860px,calc(100vh - 32px));overflow-y:auto;padding:1px 8px 1px 1px;scrollbar-width:thin;scrollbar-color:rgba(37,34,28,.3) transparent}.songs h2{font-size:15px;line-height:1.4;letter-spacing:0;color:var(--mute);font-weight:500;margin:20px 0 6px}.songs h2:first-child{margin-top:0}.songs ul{list-style:none;margin:0;padding:0}
+.songs button{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 10px;align-items:baseline;width:100%;min-height:48px;padding:8px 12px 8px 8px;text-align:left;font:inherit;font-size:16px;line-height:1.35;color:var(--ink);background:none;border:0;border-radius:10px;cursor:pointer;transition:background-color .15s var(--ease)}.songs button:hover{background:var(--raise)}
+.songs button::before{content:"";width:0;height:0;border:6px solid transparent;border-left:9px solid var(--mute);border-right:0;justify-self:center;align-self:center;grid-row:1/3}.songs button[aria-pressed=true]{background:var(--card);box-shadow:0 0 0 1px var(--line)}.songs button[aria-pressed=true]::before{border:0;width:10px;height:10px;background:var(--key);border-radius:2px}
+.songs i{font-style:normal;color:var(--mute);font-size:14px;grid-column:2}
+.say{min-height:24px;font-size:15px;color:var(--soft)}.say.bad{color:var(--key)}
+.two{display:grid;grid-template-columns:.7fr 1.3fr;gap:32px 72px}.price{font-size:56px;line-height:1;letter-spacing:-.03em}.stack{display:grid;gap:16px;align-content:start}.plain{display:grid;gap:24px}.plain h3{margin-bottom:6px;font-size:18px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--line);font-weight:400}th{color:var(--mute);font-size:14px}td:first-child{font-weight:500}
+@media(max-width:900px){.desk,.two{grid-template-columns:minmax(0,1fr)}.desk{gap:16px}.see{display:contents}.head{padding:8px 0 20px}.screen{min-height:140px;position:sticky;top:8px;z-index:1}.screen video{max-height:34vh}.songs{order:1;max-height:46vh;border-block:1px solid var(--line);padding:12px 4px}.knobs,.keep{order:2}}
+@media(max-width:560px){.knobs{grid-template-columns:minmax(0,1fr)}.keep .row .btn{flex:1 0 100%}.wide td,.wide th{padding-right:10px;font-size:15px}}</style>
+<header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="/#video-sounds">Video<span> sounds</span></a><a href="/sound-check" aria-current="page">Sound check</a><a href="/games/">Game<span> sounds</span></a><a href="/kits/click-demo/">Click<span> demo</span></a></nav></header>
+<main class="wrap">
+<div class="head"><h1>Hear music on your video before you pick it</h1>
+<p class="lead">Press a track and it plays on the video, cut to its length, with its own ending at the end. The video stays on your computer.</p></div>
+<div class="desk" id="desk"><div class="see">
+<div class="screen"><video id="video" playsinline controls preload="metadata" src="/screen-after.mp4#t=9"></video></div>
+<canvas class="strip" id="strip" role="slider" tabindex="0" aria-label="Place in the video" aria-valuemin="0" aria-valuenow="0" aria-valuemax="12"></canvas>
+<div class="file"><label class="btn" for="file" id="pick">Open your video</label><input type="file" id="file" accept="video/*,.mp4,.mov,.webm,.m4v"><p class="small" id="name">This one is our 12-second demo. Yours can be up to 10 minutes long</p></div>
+<div class="knobs"><label>Music level<input type="range" id="level" min="-14" max="8" step="1" value="0"></label>
+<div><span>Where the music should lift</span><button class="btn quiet" type="button" id="lift">At this moment</button></div>
+<label id="styles" hidden>Sound effects from your agent<select id="style"></select></label></div>
+<div class="keep"><p class="now" id="now">No music yet</p><p class="say" id="say" role="status">Press a track to hear it here</p>
+<div class="row"><button class="btn" type="button" id="save" disabled>Save the video</button><button class="btn quiet" type="button" id="wav" disabled>Save only the sound</button></div>
+<p class="small" id="cost">Listening is free. Saving is $9 once, for every video</p>
+<div id="pay" hidden class="stack"><p>Saving costs <b>$9 once</b>, for this video and every one after it. Pay in the new tab and leave this one open: the file comes by itself when the payment is in.</p><div class="row"><a class="btn" id="buy" target="_blank" rel="noopener" href="https://buy.stripe.com/14A28j7ib6NYeUK6KEbZe0r?client_reference_id=sound-check-save">Pay $9 and save</a></div><p class="small">Does it not work for you? Write within 14 days and you get all of it back. Paid before?</p><form class="row" id="have"><input id="code" autocomplete="off" spellcheck="false" placeholder="cs_live_" aria-label="Your code"><button class="btn quiet">Use my code</button></form></div></div>
+</div><div class="songs" id="songs" aria-label="Music"><p class="soft">Loading the music</p></div></div>
+
+<section id="price"><div class="two"><div class="stack"><h2>What it costs</h2><p class="price">$9</p><p class="soft">Once, for as many videos as you make. Listening is free, as often as you like.</p><p><b>All of it back</b> <span class="soft">within 14 days if it does not work for you. Write to <a href="mailto:chris@anvol.dev">chris@anvol.dev</a> from the email you paid with.</span></p></div>
+<div class="plain">
+<div><h3>You pay for the choosing and the cutting</h3><p class="soft">The music itself is free to use. Real people wrote and recorded it, and gave up their rights to it (CC0). You can look for the pieces, cut them and mix them yourself, or ask your agent to. What your agent cannot do is hear which one fits.</p></div>
+<div><h3>What is saved</h3><p class="soft">The same video with the music in it. The picture is copied as it is and does not lose quality. Or a WAV of all the sound, for CapCut, Premiere or Remotion. We make the file before we ask for money, so you know that it works.</p></div>
+<div><h3>When someone talks</h3><p class="soft">The music steps back while there is talking and comes up again in the gaps.</p></div>
+<div><h3>Business videos and claims</h3><p class="soft">You may use the music in ads and sell what you make, with no credit. We cannot promise that no platform ever flags it: sometimes a stranger registers free music as their own. The <a href="/sound-check/music.txt">list with every composer and source</a> is what you show them.</p></div>
+</div></div></section>
+<section><div class="two"><h2>If you post straight to TikTok or YouTube</h2><div><div class="wide"><table><thead><tr><th scope="col">Where the video goes</th><th scope="col">What to use</th></tr></thead><tbody>
+<tr><td>Your own TikTok, Reels or Shorts</td><td class="soft">The music inside the app. It is free, and you hear it on your video there too</td></tr>
+<tr><td>Your website, X, LinkedIn, an app store, an ad</td><td class="soft">Music you may use for business. The songs in those apps are mostly not cleared for this, so check their terms. That is what this page is for</td></tr>
+<tr><td>Many videos a month with many moods</td><td class="soft">A library such as Epidemic Sound or Artlist. They have tens of thousands of tracks, we have 39</td></tr></tbody></table></div></div></div></section>
+<section><div class="two"><h2>With Claude or another agent</h2><div class="stack"><p class="soft">Ask it to add <a href="/#video-sounds">sound effects</a> to your video first. That part is free. It gives you a link to this page, and if your video is still silent, the effects are already in place here and you can hear them in five styles.</p><p class="soft">Is it a demo of your own product? You can also let visitors <a href="/kits/click-demo/">click through it on your page</a>.</p></div></div></section>
+<section style="padding-top:64px"><link rel="stylesheet" href="/notify/box.css"><form class="mail" method="post" action="/notify"><input type="hidden" name="product" value="video-sounds"><input type="hidden" name="kind" value="new"><p class="why">Not today? Hear when we add music or make another tool for videos</p><p class="wrong" role="alert"></p><div class="row"><input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" aria-label="Your email" value=""><button class="btn quiet">Email me</button></div><p class="trap" aria-hidden="true"><input name="leave_empty" tabindex="-1" autocomplete="off" aria-label="Leave this empty"></p><p class="small">Only when there is something new, at most once a month. We never pass it on. <a href="/privacy#email">What we keep</a></p></form><script src="/notify/box.js" defer></script></section>
+</main>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/">Everything we make</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. Music by Kevin MacLeod, Bryan Teoh and Komiku, who are not connected with us.</p></div></footer>
+<script type="module" src="/sound-check/app.js"></script>
+</html>

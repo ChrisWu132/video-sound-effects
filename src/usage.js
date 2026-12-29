@@ -38,7 +38,7 @@ export const opened = (env, ctx, req, server, what, now = Date.now()) => save(en
 
 // Someone opened one of these pages. Kept: the day, the page, and one word from the fixed lists below, never the visitor's own text.
 // "mozilla" is a real browser. "browser-claim" only says it is one (real browsers also send Sec-Fetch-Dest), or loaded the page ahead of a click that may never come.
-const OPENS = /^\/(agent-check|agent-check-sample|get-listed|guides\/mcp-free-limit-message|what-agents-pick\/paper-search|(?:client-posts|letters|screens|app-words|pitch-page)(?:\/guides\/[\w-]+)?|letters\/(?:rules|sample-order)|app-words\/check)$/;
+const OPENS = /^\/(agent-check|agent-check-sample|get-listed|sound-check|sound-check\/paid|guides\/mcp-free-limit-message|what-agents-pick\/paper-search|(?:client-posts|letters|screens|app-words|pitch-page)(?:\/guides\/[\w-]+)?|letters\/(?:rules|sample-order)|app-words\/check)$/;
 const ASSISTANT = /(claude|chatgpt|perplexity|mistralai)-user/; // opens the page because a person asked
 const CRAWLER = /googlebot|google-inspectiontool|googleother|bingbot|bingpreview|duckduckbot|yandex|baiduspider|applebot|petalbot|bytespider|amazonbot|gptbot|oai-searchbot|claudebot|claude-searchbot|perplexitybot|ccbot|meta-externalagent|facebookexternalhit|telegrambot|twitterbot|linkedinbot|slackbot|discordbot|redditbot|ahrefsbot|semrushbot|mj12bot|dotbot|dataforseobot|glama|smithery|uptimerobot|headlesschrome|lighthouse/;
 const ROBOT = /(?<!cu)bot|crawl|spider|slurp|preview|compatible; (?!msie)|^whatsapp/; // Cubot is a phone
@@ -63,7 +63,8 @@ export function read(env, ctx, req, server, res, now = Date.now()) {
 
 // How far a visitor got on one of these pages. The page's script sends it, so a program that only fetches the page is missing here even when it looks like a browser.
 // ran: the script ran. hand: first touch, key or scroll. button: a payment button was on the screen. pay: it was clicked. check: a check was started. The rest is how the check ended; offer means with a payment button.
-const STEP = /^(ran|hand|button|pay|check|offer|nothing|down|sign-in|unsure|error)$/;
+// On /sound-check: video or sample: one was opened. heard, heard-3: one piece of music, three pieces played on it. want: they pressed save. saved: the finished video was made.
+const STEP = /^(ran|hand|button|pay|check|offer|nothing|down|sign-in|unsure|error|video|sample|heard|heard-3|want|saved|saved-sounds|failed)$/;
 export async function step(env, ctx, req, server, now = Date.now()) {
   try {
     const [path, what] = (await req.text()).slice(0, 200).split(" "), name = path.match(OPENS)?.[1];
@@ -80,7 +81,7 @@ export function page(res, req, env) {
   if (!/^text\/html/.test(res.headers.get("content-type") || "")) return res;
   const ours = mine(req, env), out = new Response(res.body, res);
   out.headers.delete("etag"); if (ours) out.headers.set("x-ours", "1");
-  // ?from=mcp: the visitor came from the link in a tool's answer, so the mark gets "-mcp" too.
-  const script = `<script>for(const t of["mousedown","click"])addEventListener(t,(e)=>{const a=e.button!==2&&e.target.closest?.('a[href*="client_reference_id="]');if(a&&/[?&]from=mcp\\b/.test(location.search)&&!/-mcp(-us|-web)?$/.test(a.href))a.href=a.href.replace(/(-us|-web)?$/,"-mcp$1");if(a&&!/-(us|web)$/.test(a.href))a.href+="${ours ? "-us" : "-web"}"},true)${OPENS.test(new URL(req.url).pathname) ? STEPS : ""}</script>`;
+  // ?from=mcp: the visitor came from the link in a tool's answer, so the mark gets "-mcp" too. The same for cli, skill and clips, the other places that link here.
+  const script = `<script>for(const t of["mousedown","click"])addEventListener(t,(e)=>{const a=e.button!==2&&e.target.closest?.('a[href*="client_reference_id="]');const f=/[?&]from=(mcp|cli|skill|clips|guide)\\b/.exec(location.search)?.[1];if(a&&f&&!a.href.includes("-"+f))a.href=a.href.replace(/(-us|-web)?$/,"-"+f+"$1");if(a&&!/-(us|web)$/.test(a.href))a.href+="${ours ? "-us" : "-web"}"},true)${OPENS.test(new URL(req.url).pathname) ? STEPS : ""}</script>`;
   return new HTMLRewriter().onDocument({ end(e) { e.append(script, { html: true }); } }).transform(out);
 }

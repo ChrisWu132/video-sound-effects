@@ -109,5 +109,5 @@ if (command === "list") {
   const inputs = ["-v", "error", "-n", "-i", video, ...timeline.flatMap((p) => ["-i", join(SOUNDS, p.file)]), "-filter_complex"];
   run("ffmpeg", [...inputs, filter(timeline, hasAudio), "-map", `0:${picture.index}`, "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", String(duration), out]);
   if (track) run("ffmpeg", [...inputs, filter(timeline, false), "-map", "[a]", "-c:a", "pcm_s24le", "-t", String(duration), track]);
-  console.log(`\nWrote ${out}${track ? `\nWrote ${track}  (the sounds alone, starts at 0:00 like the video)` : ""}`);
+  console.log(`\nWrote ${out}${track ? `\nWrote ${track}  (the sounds alone, starts at 0:00 like the video)` : ""}\n\nHear it with music: https://anvolworks.com/sound-check?from=cli  (the video stays on your computer; listening is free, saving with music is $9 once)`);
 } else stop(`Unknown command "${command}".\n\n${HELP}`);
