@@ -38,7 +38,7 @@ export const opened = (env, ctx, req, server, what, now = Date.now()) => save(en
 
 // Someone opened one of these pages. Kept: the day, the page, and one word from the fixed lists below, never the visitor's own text.
 // "mozilla" is a real browser. "browser-claim" only says it is one (real browsers also send Sec-Fetch-Dest), or loaded the page ahead of a click that may never come.
-const OPENS = /^\/(agent-check|agent-check-sample|get-listed|sound-check|sound-check\/paid|guides\/mcp-free-limit-message|what-agents-pick\/paper-search|(?:letters|screens|app-words|pitch-page)(?:\/guides\/[\w-]+)?|letters\/(?:rules|sample-order)|app-words\/check)$/;
+const OPENS = /^\/(agent-check|agent-check-sample|get-listed|sound-check|sound-check\/paid|guides\/mcp-free-limit-message|what-agents-pick\/(?:paper-search|same-question-twice)|(?:letters|screens|app-words|pitch-page)(?:\/guides\/[\w-]+)?|letters\/(?:rules|sample-order)|app-words\/check)$/;
 const ASSISTANT = /(claude|chatgpt|perplexity|mistralai)-user/; // opens the page because a person asked
 const CRAWLER = /googlebot|google-inspectiontool|googleother|bingbot|bingpreview|duckduckbot|yandex|baiduspider|applebot|petalbot|bytespider|amazonbot|gptbot|oai-searchbot|claudebot|claude-searchbot|perplexitybot|ccbot|meta-externalagent|facebookexternalhit|telegrambot|twitterbot|linkedinbot|slackbot|discordbot|redditbot|ahrefsbot|semrushbot|mj12bot|dotbot|dataforseobot|glama|smithery|uptimerobot|headlesschrome|lighthouse/;
 const ROBOT = /(?<!cu)bot|crawl|spider|slurp|preview|compatible; (?!msie)|^whatsapp/; // Cubot is a phone
