@@ -1,5 +1,6 @@
 // Everything Anvol Works offers: the home page and llms.txt are both written from this list by build-pages.mjs, so they cannot say different things.
 // No price is typed here. pay names the payment link in prices.json (npm run page asks Stripe first), and a thing on sale here without one stops the build.
+// fill: pages of kits/buy-pages where you fill the thing in and take it for free, [words, the name under /kits/for/].
 // To add or change something: edit it here, `npm run page`, deploy. Pictures are in public/shop: <pic>.webp 1040x780 and <pic>-s.webp 224x168, both real screenshots.
 import { readFileSync } from "node:fs";
 
@@ -17,15 +18,18 @@ export const groups = [
     { want: "Let visitors click through your product", name: "Click Demo", href: "/kits/click-demo/", pic: "click-demo", alt: "A demo of an invoice app, waiting for the visitor to press a field", pay: "Interactive product demo", free: "The player is free",
       what: "A demo on your own page that plays by itself until someone takes over. The paid part also turns it into an MP4 or GIF" },
     { want: "Turn a spreadsheet into a directory site", name: "Directory Site", href: "/kits/directory-site/", pic: "directory-site", alt: "A directory of bike shops with featured shops at the top", pay: "Directory website from a spreadsheet", free: "The site is free",
-      what: "Search, categories and a page for every entry, as plain files. The paid part sells featured spots through your own Stripe link" },
+      what: "Search, categories and a page for every entry, as plain files. The paid part sells featured spots through your own Stripe link",
+      fill: [["Google Sheet to website", "google-sheet-to-website"]] },
     { want: "Build a website for a local shop", name: "Local Shop Pages", href: "/kits/local-shop-pages/", pic: "local-shop-pages", alt: "The plumber's page: a large phone number and a line that says when the shop opens", pay: "Website templates for local shops", free: "The plumber is free",
-      what: "Pages for a plumber, a dentist and a restaurant. Phone, hours and holidays sit in one file" },
+      what: "Pages for a plumber, a dentist and a restaurant. Phone, hours and holidays sit in one file",
+      fill: [["Handyman website", "handyman-website-template"], ["Garage door website", "garage-door-website-template"], ["Towing website", "towing-website-template"], ["Food truck website", "food-truck-website-template"]] },
     { want: "Collect and show testimonials", name: "Review Wall", href: "/kits/review-wall/", pic: "review-wall", alt: "A form where a customer writes, next to a wall of testimonials", pay: "Testimonial wall", free: "The wall is free",
       what: "Customers write on your page, it arrives in your own email, and nothing goes up until you put it there" },
     { want: "Add upload, booking or sorting to React", name: "Solid Parts", href: "/kits/solid-parts/", pic: "solid-parts", alt: "An upload that waits at 46% while the connection is cut", pay: "Resumable upload, date booking", free: "4 of 6 parts are free",
       what: "Six React parts, tested against cut connections and double clicks. The paid two come with their server code" },
     { want: "Add a form that keeps what people typed", name: "Multi-step Forms", href: "/kits/step-forms/", pic: "step-forms", alt: "The first step of a quote form", pay: "Multi-step forms", free: "2 of 4 forms are free",
-      what: "Quote, booking, upload and contact forms in plain HTML and React. After a reload the answers are still there" },
+      what: "Quote, booking, upload and contact forms in plain HTML and React. After a reload the answers are still there",
+      fill: [["Multi-step form for Squarespace", "squarespace-multi-step-form"]] },
     { want: "Take all of these, and every kit to come", name: "Every kit", href: "/kits", pic: "kits", alt: "Six of the kits side by side", pay: "Every kit, now and later", free: "", pass: true,
       what: "One payment for all the kits above and each one we add later",
       more: `Any agent can search and install the kits. MCP: ${HOST}/kits/mcp` },
@@ -78,7 +82,7 @@ export const separately = `$${groups[0].items.filter((i) => !i.pass).reduce((n, 
 
 const url = (i) => i.href.startsWith("http") ? i.href : i.href.startsWith("#") ? `${HOST}/${i.href}` : HOST + i.href, end = (s) => s && (/[.?!]$/.test(s) ? s : s + ".");
 /** The part of llms.txt that says what there is and what it costs. */
-export const text = () => `${groups.map((g) => `## ${g.title}\n${g.items.map((i) => `- [${i.name}](${url(i)}): ${i.want}. ${i.pay ? `${cost(i)}, once` : "Free"}${i.free ? ` (${i.free[0].toLowerCase() + i.free.slice(1)})` : i.pass ? ` (one by one they cost ${separately})` : ""}. ${end(i.what)}${i.more ? ` ${end(i.more)}` : ""}`).join("\n")}`).join("\n\n")}
+export const text = () => `${groups.map((g) => `## ${g.title}\n${g.items.map((i) => `- [${i.name}](${url(i)}): ${i.want}. ${i.pay ? `${cost(i)}, once` : "Free"}${i.free ? ` (${i.free[0].toLowerCase() + i.free.slice(1)})` : i.pass ? ` (one by one they cost ${separately})` : ""}. ${end(i.what)}${i.fill ? ` Fill in on the page and take it, free: ${i.fill.map(([words, to]) => link("/kits/for/" + to, words)).join(", ")}.` : ""}${i.more ? ` ${end(i.more)}` : ""}`).join("\n")}`).join("\n\n")}
 
 ## Free to use
 ${free.map((i) => `- [${i.name}](${url(i)}): ${end(i.what)}${i.more ? ` ${end(i.more)}` : ""}`).join("\n")}
@@ -99,6 +103,6 @@ export const board = () => { let n = 0, m = 0; return `<div class="shop"><div cl
 ${groups.map((g) => `<h2>${g.title}</h2>\n<ul>${g.items.map((i) => `<li><a href="${i.href}" data-n="${n++}"><img src="/shop/${i.pic}-s.webp" width="224" height="168" alt="" loading="lazy"><span class="want">${esc(i.want)}</span><span class="part">${i.free || (i.pass ? `${separately} one by one` : "")}</span><b>${i.pay ? `$${price(i.pay)}` : "Free"}</b></a></li>`).join("\n")}</ul>`).join("\n")}
 </div>
 <div class="peek">${groups.flatMap((g) => g.items).map((i) => `<figure${m++ ? "" : ' class="on"'}><a href="${i.href}" tabindex="-1"><img src="/shop/${i.pic}.webp" width="1040" height="780" alt="${esc(i.alt)}"${m > 1 ? ' loading="lazy"' : ' fetchpriority="high"'}><span class="tag">${i.pay ? `$${price(i.pay)}` : "Free"}</span></a><figcaption><b>${i.name}</b> ${esc(i.what)}</figcaption></figure>`).join("\n")}</div></div>`; };
-export const rest = () => `<section class="rest"><div><h2>Free to use</h2><dl>${free.map((i) => `<div><dt><a href="${i.href}">${i.name}</a></dt><dd>${esc(i.what)}</dd></div>`).join("")}</dl></div>
+export const rest = () => `<section class="rest"><div><h2>Free to use</h2><dl><div><dt>Fill in on the page</dt><dd>Type your own words, see the result change, take it with you: ${all.flatMap((i) => i.fill || []).map(([words, to]) => `<a href="/kits/for/${to}">${words}</a>`).join(", ")}</dd></div>${free.map((i) => `<div><dt><a href="${i.href}">${i.name}</a></dt><dd>${esc(i.what)}</dd></div>`).join("")}</dl></div>
 <div><h2>Not open yet</h2><p class="small">A pre-order is one payment. If it is not open by ${OPENS}, you get all of it back without asking</p><dl>${soon.map((i) => `<div><dt><a href="${i.href}">${i.name}</a>${i.pay ? `<span>$${price(i.pay)} for ${i.covers}</span>` : ""}</dt><dd>${esc(i.what)}</dd></div>`).join("")}</dl>
 <h2>For one trade</h2><dl><div><dt><a href="${trade.href}">${trade.name}</a></dt><dd>${esc(trade.what)}</dd></div></dl></div></section>`;
