@@ -55,6 +55,7 @@ export const groups = [
 
 const also = (name, what) => { const p = price(name); return p === null ? "" : `, $${p} once ${what}`; }; // the price shows up by itself once there is a payment link
 export const free = [
+  { name: "AI Picks", href: "/ai-picks/", what: "Look up which product Claude Code, Codex or ChatGPT picked first for a job, how many times, and what it said. 40 kinds of jobs, tested by us", more: `Small tests from December 2026, not market share. MCP: ${HOST}/ai-picks/mcp` },
   { name: "3D models", href: "/3d-models/", what: "Your agent gets textured furniture, plants and props for a three.js, Godot or Blender scene", more: `CC0. MCP: ${HOST}/3d-models/mcp` },
   { name: "Find Buyers", href: "/find/", what: "See who is asking for a product like yours on Hacker News, Bluesky and Lemmy", more: `MCP: ${HOST}/find/mcp` },
   { name: "App name check", href: "/app-words/check", what: "See if your app's name, subtitle and keywords fit the App Store and Google Play, and which words you repeat", more: `Runs in the browser. Guides: ${link("/app-words/guides/app-store-keyword-field", "the App Store keyword field")}, ${link("/app-words/guides/app-name-and-subtitle", "a name and subtitle within 30 characters")}` },

@@ -27,6 +27,7 @@ table{width:100%;border-collapse:collapse;margin-top:40px;font-variant-numeric:t
 </tbody></table>
 <p class="small note">Tested December 24, 2026. Each count is out of the runs where that server was ready. Finished alone: picked first, no other server called, and the answer was right. Ranks 3 to 6 are 1, 0, 0 and 0 picks, too close to order, and academic-research-papers-mcp had only half the chances. The link opens a free check of that server's tool list. It shows what may stop agents, not proof of why they chose another server here.</p>
 <p class="maker">Do you make an MCP server? <a href="/agent-check?from=paper-search">See why agents skip your server</a></p>
+<p class="maker"><a href="/ai-picks/">See which tool AI picks for 39 other kinds of jobs</a></p>
 <section><h2>What happened in the runs</h2><ul>
 <li><b>Claude Code chose before it read most tool descriptions.</b> It sees server names and instructions first, then loads the tools it wants. In 19 of 20 runs it loaded tools from arxiv-mcp-server only.</li>
 <li><b>Codex switched servers after all five first-search errors.</b> It picked research-papers first five times. Each time the first search came back with an error, and Codex went on to arxiv-mcp-server. Those searches used arXiv's own syntax, such as <code>all:"MCP" AND all:"tool descriptions"</code>. When we tried it by hand after the test, that query failed again and a search in plain words worked.</li>

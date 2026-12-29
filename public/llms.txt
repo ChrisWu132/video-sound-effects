@@ -25,6 +25,7 @@ Every page can be read without a script. Prices are in US dollars. An agent can 
 - [Video Sounds](https://anvolworks.com/#video-sounds): Put sound on a silent video. Free (no account needed). One command finds the cuts, clicks and typing in a video and lands a sound on each. All of it is free.
 
 ## Free to use
+- [AI Picks](https://anvolworks.com/ai-picks/): Look up which product Claude Code, Codex or ChatGPT picked first for a job, how many times, and what it said. 40 kinds of jobs, tested by us. Small tests from December 2026, not market share. MCP: https://anvolworks.com/ai-picks/mcp.
 - [3D models](https://anvolworks.com/3d-models/): Your agent gets textured furniture, plants and props for a three.js, Godot or Blender scene. CC0. MCP: https://anvolworks.com/3d-models/mcp.
 - [Find Buyers](https://anvolworks.com/find/): See who is asking for a product like yours on Hacker News, Bluesky and Lemmy. MCP: https://anvolworks.com/find/mcp.
 - [App name check](https://anvolworks.com/app-words/check): See if your app's name, subtitle and keywords fit the App Store and Google Play, and which words you repeat. Runs in the browser. Guides: [the App Store keyword field](https://anvolworks.com/app-words/guides/app-store-keyword-field), [a name and subtitle within 30 characters](https://anvolworks.com/app-words/guides/app-name-and-subtitle).
