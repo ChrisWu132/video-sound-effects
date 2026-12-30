@@ -22,3 +22,10 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend{font-size:22px;font-weig
 .total{display:flex;justify-content:space-between;align-items:baseline;font-size:20px}.total b{font-size:34px;font-weight:500;letter-spacing:-.02em}.side .btn{width:100%}
 @media(max-width:860px){.after{grid-column:1}.hero,.two,.plain,.review{grid-template-columns:minmax(0,1fr)}.hero{padding-top:8px;gap:36px}.hero h1{font-size:36px}.hero .lead{margin-top:14px}.prices{margin-top:20px}.go{margin-top:20px}.go .btn{flex:1 1 100%}.paper{padding:26px 22px 16px}
 .stack thead{display:none}.stack,.stack tbody,.stack tr,.stack td,.stack th{display:block}.stack tr{padding:12px 0;border-top:1px solid var(--line)}.stack td,.stack th{border:0;padding:0 0 3px}.stack td[data-l]::before{content:attr(data-l) " ";color:var(--mute);font-size:14px}}
+.fill{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 20px;margin:18px 0 20px}.fill label{display:block;font-size:15px;color:var(--soft)}.fill .all{grid-column:1/-1}
+.fill input,.fill textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:11px 12px;min-height:48px;border:1px solid var(--mute);border-radius:8px;background:#fffefb;color:var(--ink);font:16px/1.4 "Instrument Sans",sans-serif}.fill textarea{resize:vertical}
+#letters .paper{overflow-wrap:anywhere}#letters .sign{margin:44px 0 4px;border-top:1px solid #25221c;width:min(260px,100%);padding-top:6px}
+.text .do{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 10px}
+@media(max-width:600px){.fill{grid-template-columns:minmax(0,1fr)}.text .do .btn{flex:1 1 100%}}
+@media print{@page{margin:22mm}body{background:#fff}body>*:not(main),main>*:not(#letters){display:none!important}main,.text{max-width:none;margin:0;padding:0}#letters .paper{box-shadow:none;margin:0;padding:0;font-size:12pt;break-after:page}#letters .paper:last-child{break-after:auto}}
+.fill .tick{display:flex;gap:12px;align-items:center;min-height:44px;color:var(--ink);font-size:16px}.fill .tick input{width:22px;height:22px;min-height:0;margin:0;flex:none;accent-color:var(--key)}
