@@ -38,7 +38,7 @@ export const opened = (env, ctx, req, server, what, now = Date.now()) => save(en
 
 // Someone opened one of these pages. Kept: the day, the page, and one word from the fixed lists below, never the visitor's own text.
 // "mozilla" is a real browser. "browser-claim" only says it is one (real browsers also send Sec-Fetch-Dest), or loaded the page ahead of a click that may never come.
-const OPENS = /^\/(agent-check|agent-check-sample|get-listed|sound-check|sound-check\/paid|guides\/mcp-free-limit-message|what-agents-pick\/(?:paper-search|same-question-twice)|(?:letters|screens|app-words|pitch-page)(?:\/guides\/[\w-]+)?|letters\/(?:rules|sample-order)|app-words\/check)$/;
+const OPENS = /^\/(agent-check|agent-check-sample|get-listed|sound-check|sound-check\/paid|guides\/mcp-free-limit-message|what-agents-pick\/(?:paper-search|same-question-twice)|(?:letters|screens|app-words|pitch-page|closed-testing)(?:\/guides\/[\w-]+)?|letters\/(?:rules|sample-order)|app-words\/check)$/;
 const ASSISTANT = /(claude|chatgpt|perplexity|mistralai)-user/; // opens the page because a person asked
 const CRAWLER = /googlebot|google-inspectiontool|googleother|bingbot|bingpreview|duckduckbot|yandex|baiduspider|applebot|petalbot|bytespider|amazonbot|gptbot|oai-searchbot|claudebot|claude-searchbot|perplexitybot|ccbot|meta-externalagent|facebookexternalhit|telegrambot|twitterbot|linkedinbot|slackbot|discordbot|redditbot|ahrefsbot|semrushbot|mj12bot|dotbot|dataforseobot|glama|smithery|uptimerobot|headlesschrome|lighthouse/;
 const ROBOT = /(?<!cu)bot|crawl|spider|slurp|preview|compatible; (?!msie)|^whatsapp/; // Cubot is a phone
@@ -53,17 +53,21 @@ function program(req) {
   const to = req.headers.get("sec-fetch-dest");
   return full.length <= 400 && !ahead && (to === "document" || (to === "empty" && req.headers.get("sec-fetch-site") === "same-origin")) ? "mozilla" : "browser-claim"; // "empty" is what our own page sends, see step()
 }
+// Which site the visitor clicked on is only compared, never kept. For the pages that were made to be found in a search.
+const SEARCH = /^https?:\/\/([\w-]+\.)*(google|bing|duckduckgo|yahoo|ecosia|brave|kagi|yandex|baidu|startpage|qwant)\.[a-z]{2,3}(\.[a-z]{2})?(\/|$)/;
 // Counting must never stop the page.
 export function read(env, ctx, req, server, res, now = Date.now()) {
   try {
     const name = new URL(req.url).pathname.match(OPENS)?.[1];
-    if (name && req.method === "GET" && res.status === 200) save(env, ctx, [[day(now), server, mine(req, env), short(program(req), 40), `page:open:${name}`]]);
+    if (!name || req.method !== "GET" || res.status !== 200) return;
+    const row = (what) => [day(now), server, mine(req, env), short(program(req), 40), what];
+    save(env, ctx, [row(`page:open:${name}`), ...(name.startsWith("closed-testing") && SEARCH.test(req.headers.get("referer") || "") ? [row(`page:search:${name}`)] : [])]);
   } catch (e) { console.error(String(e)); }
 }
 
 // How far a visitor got on one of these pages. The page's script sends it, so a program that only fetches the page is missing here even when it looks like a browser.
 // ran: the script ran. hand: first touch, key or scroll. button: a payment button was on the screen. pay: it was clicked. check: a check was started. The rest is how the check ended; offer means with a payment button.
-// On /app-words: screens: they went on to the app screens. On /sound-check: video or sample: one was opened. heard, heard-3: one piece of music, three pieces played on it. want: they pressed save. saved: the finished video was made.
+// On /closed-testing: check: they entered something of their own, offer: they are short of 12, saved: they copied something. On /app-words: screens: they went on to the app screens. On /sound-check: video or sample: one was opened. heard, heard-3: one piece of music, three pieces played on it. want: they pressed save. saved: the finished video was made.
 const STEP = /^(ran|hand|button|pay|check|offer|nothing|down|sign-in|unsure|error|video|sample|heard|heard-3|want|saved|saved-sounds|failed|screens)$/;
 export async function step(env, ctx, req, server, now = Date.now()) {
   try {
