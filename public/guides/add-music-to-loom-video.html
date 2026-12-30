@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.png">
+<link rel="canonical" href="https://anvolworks.com/guides/add-music-to-loom-video">
+<title>How to add background music to a Loom video</title>
+<meta name="description" content="Loom has no music button. Two ways that work, which Loom plans let you download the video, and a free command that turns the music down while you talk.">
+<link rel="stylesheet" href="/site.css">
+<style>main{max-width:792px;margin:0 auto;padding:12px 16px 0}h1{font-size:clamp(32px,5vw,46px);line-height:1.1;margin:28px 0 20px}
+h2{font-size:25px;line-height:1.25;margin:48px 0 10px}h3{margin:28px 0 8px}p{margin:0 0 14px;max-width:64ch}
+pre{margin:14px 0 18px;padding:15px 18px;background:var(--desk);color:#f0eadd;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 var(--mono)}code{font:.88em var(--mono)}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:14px 0 18px}th,td{text-align:left;padding:10px 16px 10px 0;border-top:1px solid var(--line);vertical-align:top}th{font-weight:500}.wide{overflow-x:auto}
+.takes{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin:12px 0 0}.takes div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:15px}.takes button{font:inherit;text-align:left;padding:8px 12px;min-height:44px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer}.takes button:hover{border-color:var(--key)}.takes button.on{background:var(--key);color:#fff}.takes small{grid-column:1/3;color:var(--soft)}
+.more{line-height:2}ul{margin:0 0 14px;padding-left:20px;max-width:64ch}li{margin-bottom:6px}.go{margin:22px 0 8px;padding:22px 24px;background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line)}.go p{margin:12px 0 0}</style>
+<header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="/#video-sounds">Video<span> sounds</span></a><a href="/find/">Find<span> buyers</span></a><a href="/games/">Game<span> sounds</span></a><a href="/3d-models/">3D<span> models</span></a><a href="/agent-check">Agent check</a></nav></header>
+<main>
+<h1>How to add background music to a Loom video</h1><p><b>Loom cannot add music to a finished recording.</b> Download the video as an MP4, put music on it somewhere else, and share the new file. Downloading needs a paid Loom plan: on Starter Free the button is missing.</p>
+<div class="go"><a class="btn" href="/sound-check?from=loom">Hear music on my recording</a><p class="small">39 tracks. Listening is free, saving is $9 once for every video you make. All of it back within 14 days if it does not work for you.</p></div>
+<p>There you open the MP4, press a track and hear it under your voice. The video stays on your computer.</p>
+<h2>Can your Loom plan download?</h2>
+<div class="wide"><table><tr><th>Loom plan</th><th>Download as MP4</th></tr>
+<tr><td>Starter Free</td><td>No</td></tr>
+<tr><td>Business, Business + AI</td><td>Yes, for admins and creators</td></tr>
+<tr><td>Enterprise</td><td>Yes, if the workspace has not turned it off</td></tr>
+<tr><td>Creator Lite, on any plan</td><td>No</td></tr></table></div>
+<p>From <a href="https://support.atlassian.com/loom/docs/download-your-loom-video/">Loom's help page</a>, read on December 30, 2026. Editing with music has been <a href="https://jira.atlassian.com/browse/LOOM-195">a feature request</a> for a while, and it is still collecting votes.</p>
+<h2>On the free plan</h2>
+<ul><li><b>Play the music while you record.</b> Turn on system audio in the Loom desktop app and start a track before you talk. It works, but voice and music are then one sound: you cannot turn the music down later. Do not use a song from Spotify for a video that customers will see.</li>
+<li><b>Record without Loom.</b> On a Mac press Shift, Command and 5. On Windows use the Snipping Tool. You get a file straight away, and any of the ways below work with it.</li></ul>
+<h2>How loud should the music be?</h2>
+<p>Quiet while you talk, louder in the pauses. We tried it on December 30, 2026 with a 27-second screen recording with a voice and one silent gap of three seconds. Both ways below do it by themselves:</p>
+<div class="wide"><table><tr><th>Way</th><th>Music while talking</th><th>Music in the gap</th><th>Voice</th></tr>
+<tr><td>Our page, track Arpent</td><td>-28 dB</td><td>-19 dB</td><td>-19 dB</td></tr>
+<tr><td>The free command below, same track</td><td>-41 dB</td><td>-27 dB</td><td>-19 dB</td></tr></table></div>
+<h2>The free way, with one command</h2>
+<p>If you have ffmpeg and a music file you are allowed to use:</p>
+<pre>ffmpeg -i loom.mp4 -stream_loop -1 -i music.mp3 -filter_complex "[0:a]asplit[v][k];[1:a]volume=0.3[m];[m][k]sidechaincompress=threshold=0.02:ratio=4:attack=50:release=800[d];[v][d]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.9[a]" -map 0:v -map "[a]" -c:v copy -shortest loom-music.mp4</pre>
+<p>We ran it with ffmpeg 9.0.2. The picture is copied and the length stayed the same. Change <code>volume=0.3</code> to make the music louder or softer. It repeats the track and stops it where the video stops, so the music ends in the middle of a phrase. Our page cuts it so that it comes to an end.</p>
+<h2>Which music fits a walkthrough</h2>
+<p>Something even, with no melody that competes with you. Of our 39 tracks, 6 are in the group for playing under a voice and 8 in the one for products and tech. For a customer video use music that is cleared for business: <a href="/guides/royalty-free-music-pay-once">what that costs when you pay once</a>.</p>
+<h2>Clicks and typing too?</h2>
+<p>A second free command <a href="/guides/add-sound-effects-to-silent-video">puts sounds on the clicks and cuts</a> of a screen recording.</p>
+<h2>More about music on videos</h2>
+<ul><li><a href="/guides/royalty-free-music-pay-once">Royalty-free music with a one-time fee: what each one costs</a></li><li><a href="/guides/business-account-music">Can a business use trending music on Instagram and TikTok?</a></li></ul>
+<p class="soft">By Anvol, Inc., who make Sound Check. December 30, 2026.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to add background music to a Loom video","description":"Loom has no music button. Two ways that work, which Loom plans let you download the video, and a free command that turns the music down while you talk.","datePublished":"2026-12-30","dateModified":"2026-12-30","author":{"@type":"Organization","name":"Anvol, Inc."},"mainEntityOfPage":"https://anvolworks.com/guides/add-music-to-loom-video"}</script>
+</main>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/sound-check">Sound Check</a><a href="/#video-sounds">Sound effects</a><a href="/products">All products</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. Not connected with Loom, Instagram, TikTok or the music sellers named here.</p></div></footer>
+</html>

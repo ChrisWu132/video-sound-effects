@@ -73,6 +73,9 @@ Guides:
 - [Remotion sound effects: which are free for commercial use](https://anvolworks.com/guides/remotion-sound-effects): 7 of the 32 sounds in @remotion/sfx are CC0. The other 25, ding included, have no free license. The list, what to use instead, and how to land them on the frame.
 - [HyperFrames sound effects: free files and the exact timing](https://anvolworks.com/guides/hyperframes-sound-effects): How to add a whoosh, pop or logo sound to a HyperFrames video, with the data-start value that makes it land on the cut.
 - [ffmpeg: add audio to a video at a specific time](https://anvolworks.com/guides/ffmpeg-add-sound-effect-at-time): Tested ffmpeg commands to start a sound, music or voice at an exact second of a video, with or without existing audio. Plus why -itsoffset with amix fails.
+- [Royalty-free music with a one-time fee: what each one costs](https://anvolworks.com/guides/royalty-free-music-pay-once): Music for videos without a subscription. Prices per track and per bundle, read on December 30, 2026, what one payment covers, and when a subscription is the better buy.
+- [How to add background music to a Loom video](https://anvolworks.com/guides/add-music-to-loom-video): Loom has no music button. Two ways that work, which Loom plans let you download the video, and a free command that turns the music down while you talk.
+- [Can a business use trending music on Instagram and TikTok?](https://anvolworks.com/guides/business-account-music): Mostly no. Instagram's licensed library is for personal use and TikTok has a separate one for brands. What each allows, and where to get music you can use everywhere.
 - [All 273 sounds](https://anvolworks.com/sounds-list): play, download, length and peak of each file
 
 ## Guides for people who build MCP servers
