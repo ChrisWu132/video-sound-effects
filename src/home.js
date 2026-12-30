@@ -1,6 +1,6 @@
-// Two products here that are not for people who make software, each at an address of its own.
+// Two products here that are not for people who make software, each at an address of its own. Until December 30, 2026 they were at anvolworks.com/<name>.
 // Every other address of one of their pages leads here with a 301, one to one. What a page loads or reports keeps its path on both. The links inside the pages are written for this address, so to move one back, revert the commit that moved it and deploy: both addresses stay connected, and links to either keep working.
-export const HOMES = { letters: "https://anvolworks.com/letters", "used-car-check": "https://anvolworks.com/used-car-check" };
+export const HOMES = { letters: "https://letters.anvolworks.com", "used-car-check": "https://cars.anvolworks.com" };
 const HOSTS = { "letters.anvolworks.com": "letters", "cars.anvolworks.com": "used-car-check" };
 const SHARED = /^\/(site\.css|icon\.png|fonts\/[\w.-]+|66cd447bc3b9d6d0b7bfccf0ece65907\.txt)$/; // the styles, the fonts, the icon and the IndexNow key
 
