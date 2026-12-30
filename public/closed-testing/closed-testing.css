@@ -30,3 +30,4 @@
 @media(max-width:560px){#tool input[type=date]{padding:8px 4px 8px 8px;letter-spacing:-.02em}.fields{grid-template-columns:minmax(0,1fr)}.card{padding:22px 20px}.acts .btn{flex:1 1 100%}
 .stack thead{display:none}.stack,.stack tbody,.stack tr,.stack td{display:block}.stack tr{padding:12px 0;border-top:1px solid var(--line)}.stack td{border:0;padding:0 0 4px}}
 .buy h3{font-size:22px;margin:0 0 6px}.buy p{margin:0 0 14px}.buy .btn{white-space:nowrap}.buy ul{margin:0 0 14px;padding:0;list-style:none}.buy li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}.buy .small{margin:0}.buy .small+ul{margin-top:16px}
+.offer{margin:16px 0 0}.offer a{display:inline-block;padding:8px 0}.buy{scroll-margin-top:16px}
