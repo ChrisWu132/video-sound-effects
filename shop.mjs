@@ -9,10 +9,11 @@ const prices = JSON.parse(readFileSync("prices.json", "utf8")), HOST = "https://
 /** Dollars, or null while it cannot be bought. */
 export const price = (name) => { if (!(name in prices)) throw new Error(`prices.json does not ask for "${name}"`); return prices[name]; };
 const $ = (name) => { const p = price(name); if (p === null) throw new Error(`"${name}" is not on sale in Stripe, but shop.mjs says it is`); return `$${p}`; };
-// A product that moved to its own address: one line here, "/love-page": "https://love.anvolworks.com", and every link in llms.txt and on /products follows.
+// A product that moved to its own address: one line here and every link in llms.txt and on /products follows.
 const MOVED = {
   "/film-shop-leads": "https://film.anvolworks.com", "/ttb-reports": "https://ttb.anvolworks.com", "/daily-spanish-email": "https://spanish.anvolworks.com",
   "/zip-boundaries": "https://zip.anvolworks.com", "/pausable": "https://pausable.anvolworks.com", "/letters": "https://letters.anvolworks.com", "/used-car-check": "https://cars.anvolworks.com",
+  "/love-page": "https://love.anvolworks.com", "/party-quiz": "https://party.anvolworks.com",
 };
 /** The full address of a page of ours. */
 export const at = (path) => { const from = Object.keys(MOVED).find((k) => path === k || path.startsWith(k + "/")); return from ? MOVED[from] + path.slice(from.length) : HOST + path; };
