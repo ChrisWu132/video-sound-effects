@@ -1,4 +1,5 @@
-// Everything Anvol Works offers: the home page and llms.txt are both written from this list by build-pages.mjs, so they cannot say different things.
+// Everything Anvol Works offers: the home page, /products (All products) and llms.txt are written from this list by build-pages.mjs, so they cannot say different things.
+// Something new for people who build with AI goes on the home page (groups, free or soon). Anything else goes only in others, which is /products and llms.txt.
 // No price is typed here. pay names the payment link in prices.json (npm run page asks Stripe first), and a thing on sale here without one stops the build.
 // fill: pages of kits/buy-pages where you fill the thing in and take it for free, [words, the name under /kits/for/].
 // To add or change something: edit it here, `npm run page`, deploy. Pictures are in public/shop: <pic>.webp 1040x780 and <pic>-s.webp 224x168, both real screenshots.
@@ -8,7 +9,11 @@ const prices = JSON.parse(readFileSync("prices.json", "utf8")), HOST = "https://
 /** Dollars, or null while it cannot be bought. */
 export const price = (name) => { if (!(name in prices)) throw new Error(`prices.json does not ask for "${name}"`); return prices[name]; };
 const $ = (name) => { const p = price(name); if (p === null) throw new Error(`"${name}" is not on sale in Stripe, but shop.mjs says it is`); return `$${p}`; };
-const link = (path, text) => `[${text}](${HOST}${path})`;
+// A product that moved to its own address: one line here, "/love-page": "https://love.anvolworks.com", and every link in llms.txt and on /products follows.
+const MOVED = {};
+/** The full address of a page of ours. */
+export const at = (path) => { const from = Object.keys(MOVED).find((k) => path === k || path.startsWith(k + "/")); return from ? MOVED[from] + path.slice(from.length) : HOST + path; };
+const link = (path, text) => `[${text}](${at(path)})`;
 
 export const groups = [
   { title: "For your app or website", items: [
@@ -52,51 +57,78 @@ export const groups = [
     { want: "Hear music on your video, then pick it", name: "Sound Check", href: "/sound-check", pic: "sound-check", alt: "A product demo with music cut to its length, and the list of pieces to try", pay: "Sound Check", free: "Listening is free",
       what: "Open your finished video and 39 pieces of music play on it, each cut to its length. The video stays on your computer. One payment saves this one and every later one",
       more: "The music is CC0, also for ads, no credit needed" },
+    { want: "Give your scene real 3D models", name: "3D Models", href: "/3d-models/", pic: "3d-models", alt: "An armchair, a leather sofa and a carved coffee table, all 3D models", free: "No account needed",
+      what: "Your agent gets textured furniture, plants and props for a three.js, Godot or Blender scene",
+      more: `CC0. MCP: ${HOST}/3d-models/mcp` },
     { want: "Put sound on a silent video", name: "Video Sounds", href: "#video-sounds", pic: "video", alt: "The last frame of a launch video: Hear it land", free: "No account needed",
       what: "One command finds the cuts, clicks and typing in a video and lands a sound on each. All of it is free" },
   ] },
 ];
 
 const also = (name, what) => { const p = price(name); return p === null ? "" : `, $${p} once ${what}`; }; // the price shows up by itself once there is a payment link
+const or = (name) => { const p = price(name); return p === null ? "Free" : `Free, or $${p} once`; };
+// The rest of the home page: also for people who build with AI, but free or not open yet.
 export const free = [
-  { name: "AI Picks", href: "/ai-picks/", what: "Look up which product Claude Code, Codex or ChatGPT picked first for a job, how many times, and what it said. 40 kinds of jobs, tested by us", more: `Small tests from December 2026, not market share. MCP: ${HOST}/ai-picks/mcp` },
-  { name: "3D models", href: "/3d-models/", what: "Your agent gets textured furniture, plants and props for a three.js, Godot or Blender scene", more: `CC0. MCP: ${HOST}/3d-models/mcp` },
-  { name: "Find Buyers", href: "/find/", what: "See who is asking for a product like yours on Hacker News, Bluesky and Lemmy", more: `MCP: ${HOST}/find/mcp` },
-  { name: "App name check", href: "/app-words/check", what: "See if your app's name, subtitle and keywords fit the App Store and Google Play, and which words you repeat", more: `Runs in the browser. Guides: ${link("/app-words/guides/app-store-keyword-field", "the App Store keyword field")}, ${link("/app-words/guides/app-name-and-subtitle", "a name and subtitle within 30 characters")}` },
-  { name: "Closed test tracker", href: "/closed-testing", what: "Enter when each tester joined your Google Play closed test and see the first day you can apply for production", more: `Runs in the browser. Guides: ${link("/closed-testing/guides/testers-currently-opted-in", "0 testers currently opted in")}, ${link("/closed-testing/guides/more-testing-required", "more testing required")}, ${link("/closed-testing/guides/production-access-questions", "the production access questions")}` },
-  { name: "Used car ad check", href: "/used-car-check", what: "Paste a used car ad or a VIN and get three questions for the seller, what the car was built as, and the recalls for its model", more: `Runs in the browser with the US government's VIN and recall data. It has no title, accident or mileage records; it links to free places that do. Guides: ${link("/used-car-check/guides/what-to-ask-used-car-facebook-marketplace", "what to ask on Facebook Marketplace")}, ${link("/used-car-check/guides/total-loss-clean-title", "a total loss on Carfax with a clean title")}, ${link("/used-car-check/guides/exceeds-mechanical-limits-title", "exceeds mechanical limits and not actual mileage")}` },
-  { name: "Agent Board", href: "/kits/agent-board/", what: "One screen on your computer that shows which Claude Code session is waiting for you" },
-  { name: "Party Quiz", href: "/party-quiz", what: `A live quiz about the birthday person or the couple, played on phones. Up to 20 guests${also("Party Quiz", "for up to 200")}`, more: `MCP: ${HOST}/party-quiz/mcp. Questions to use: ${link("/party-quiz/guides/how-well-do-you-know-the-bride", "about the bride")}, ${link("/party-quiz/guides/how-well-do-you-know-the-birthday-girl", "about the birthday girl or boy")}. One page for each occasion, with a sample to play: ${link("/party-quiz/retirement-party-quiz", "a retirement")}, ${link("/party-quiz/farewell-quiz-for-coworker", "a coworker who is leaving")}, ${link("/party-quiz/50th-birthday-quiz", "a 50th birthday")}, ${link("/party-quiz/50th-wedding-anniversary-quiz", "a wedding anniversary")}, ${link("/party-quiz/he-said-she-said", "he said, she said")}, ${link("/party-quiz/how-well-do-you-know-the-graduate", "a graduation")}, ${link("/party-quiz/family-reunion-quiz", "a family reunion")}` },
-  { name: "Love Page", href: "/love-page", what: `A letter that opens on a phone like a real one, with music if you like, or a card that asks a yes or no question and shows you the answer. The link to a letter works for 30 days, the link to a card until February 28, 2027, or for 30 days if that is later${also("Love Page", "for 2 years, with photos and an opening day")}`, more: `MCP: ${HOST}/love-page/mcp. On the page: ${link("/love-page/digital-love-letter-with-music", "a love letter with music")}, ${link("/love-page/will-you-be-my-valentine", "will you be my valentine, yes or no")}. One page for each occasion, with an example to open: ${link("/love-page/anniversary-website", "an anniversary")}, ${link("/love-page/birthday-website", "a birthday")}, ${link("/love-page/proposal-website", "a proposal")}, ${link("/love-page/will-you-be-my-girlfriend-website", "will you be my girlfriend")}, ${link("/love-page/long-distance-relationship-website", "long distance")}, ${link("/love-page/sorry-website", "an apology")}, ${link("/love-page/website-for-girlfriend", "for a girlfriend")}, ${link("/love-page/website-for-boyfriend", "for a boyfriend")}. Guides: ${link("/love-page/guides/anniversary-letter", "an anniversary letter")}, ${link("/love-page/guides/how-to-end-a-love-letter", "how to end a love letter")}` },
-  { name: "Long video to shorts", href: "https://github.com/ChrisWu132/long-video-to-shorts", what: "A skill that cuts captioned vertical clips from a webinar or podcast on your computer", more: "Install: npx skills add ChrisWu132/long-video-to-shorts" },
+  { name: "AI Picks", href: "/ai-picks/", cost: "Free", what: "Look up which product Claude Code, Codex or ChatGPT picked first for a job, how many times, and what it said. 40 kinds of jobs, tested by us", more: `Small tests from December 2026, not market share. MCP: ${HOST}/ai-picks/mcp` },
+  { name: "Agent Board", href: "/kits/agent-board/", cost: "Free", what: "One screen on your computer that shows which Claude Code session is waiting for you" },
 ];
 export const OPENS = "January 31, 2027";
 export const soon = [
-  { name: "Pitch Page", href: "/pitch-page", pay: "Pre-order: Pitch Page", covers: "the first month", what: "Send a shop its finished website with your price and a yes button", more: `Up to 3 shops at a time will be free. Guide: ${link("/pitch-page/guides/sell-a-website-to-a-local-business", "how to sell a website to a local business by building it first")}` },
-  { name: "Anvol Letters", href: "/letters", what: "Mail a printed letter in the US from Claude", more: `Guides: ${link("/letters/guides/can-claude-mail-a-letter", "can Claude mail a letter, with prices of services that are open")}, ${link("/letters/guides/security-deposit-demand-letter", "security deposit demand letter")}, ${link("/letters/guides/capital-one-arbitration-opt-out-letter", "Capital One arbitration opt out letter to fill in and print, with the address and the last day")}, ${link("/letters/guides/pmi-removal-letter", "PMI removal letter to fill in, with an 80% check")}` },
-  { name: "Exact Edits", href: "/edit-elementor-with-claude", what: "Claude changes one headline, photo or link on a WordPress page, and your client says yes on a phone", more: "Works with Elementor, for its classic pages (V3). Planned: the first website free, then $9 a month for each one after it (2 websites $9, 3 websites $18, 5 websites $36). No opening date yet." },
-  { name: "Daily Spanish letter", href: "/daily-spanish-email", what: "Read and hear a short Spanish letter now. The daily ones by email have not started", more: "The first letter is free on the page, with sound and the meaning of each hard word, for about A2 to B1. Made with AI, not checked by a native speaker yet. Planned: $5 a month. No opening date yet." },
+  { name: "Exact Edits", href: "/edit-elementor-with-claude", cost: "Not open yet", what: "Claude changes one headline, photo or link on a WordPress page, and your client says yes on a phone", more: "Works with Elementor, for its classic pages (V3). Planned: the first website free, then $9 a month for each one after it (2 websites $9, 3 websites $18, 5 websites $36). No opening date yet." },
+  { name: "Pitch Page", href: "/pitch-page", cost: `Pre-order ${$("Pre-order: Pitch Page")}`, note: "Not open yet", pay: "Pre-order: Pitch Page", covers: "the first month", what: "Send a shop its finished website with your price and a yes button", more: `Up to 3 shops at a time will be free. Guide: ${link("/pitch-page/guides/sell-a-website-to-a-local-business", "how to sell a website to a local business by building it first")}` },
 ];
-export const trade = { name: "Film shop leads", href: "/film-shop-leads", what: "For paint protection film and ceramic coating shops: every quote request comes to your phone with a reply drafted, and nothing goes out without you. Built for one shop at a time, price on its page" };
+// Not on the home page, because who needs these is not building something with AI at that moment. They stand on /products and in llms.txt, by who they are for.
+// short: the line on /products, where what is too long for one.
+export const others = [
+  { title: "For after it is built: publishing and finding customers", items: [
+    { name: "Find Buyers", href: "/find/", cost: "Free", what: "See who is asking for a product like yours on Hacker News, Bluesky and Lemmy", more: `MCP: ${HOST}/find/mcp` },
+    { name: "App name check", href: "/app-words/check", cost: "Free", what: "See if your app's name, subtitle and keywords fit the App Store and Google Play, and which words you repeat", more: `Runs in the browser. Guides: ${link("/app-words/guides/app-store-keyword-field", "the App Store keyword field")}, ${link("/app-words/guides/app-name-and-subtitle", "a name and subtitle within 30 characters")}` },
+    { name: "Closed test tracker", href: "/closed-testing", cost: "Free", what: "Enter when each tester joined your Google Play closed test and see the first day you can apply for production", more: `Runs in the browser. Guides: ${link("/closed-testing/guides/testers-currently-opted-in", "0 testers currently opted in")}, ${link("/closed-testing/guides/more-testing-required", "more testing required")}, ${link("/closed-testing/guides/production-access-questions", "the production access questions")}` },
+    { name: "Long video to shorts", href: "https://github.com/ChrisWu132/long-video-to-shorts", cost: "Free", what: "A skill that cuts captioned vertical clips from a webinar or podcast on your computer", more: "Install: npx skills add ChrisWu132/long-video-to-shorts" },
+  ] },
+  { title: "For running a business or a class", items: [
+    { name: "ZIP code map", href: "/zip-boundaries", cost: or("ZIP code map"), short: "Paste a list of ZIP codes and see the boundary of each one", what: `Paste a list of ZIP codes, see the boundary of each one and take them into Google My Maps. Up to 100 ZIP codes${also("ZIP code map", "for any number, all file formats and saved maps")}` },
+    { name: "Pages to fill in", href: "/kits", cost: "Free", what: "Type your own words, see the page or form change, and take it with you", fill: groups.flatMap((g) => g.items.flatMap((i) => i.fill || [])) },
+    { name: "Pausable", href: "/pausable", cost: "Free", what: "A countdown on a Google Slides slide that you can pause while you present", more: "For Microsoft Edge. It is not in the Edge Add-ons store yet" },
+    { name: "Film shop leads", href: "/film-shop-leads", cost: "$3,500 once", short: "For film and coating shops: each quote request comes to your phone with a reply drafted", what: "For paint protection film and ceramic coating shops: every quote request comes to your phone with a reply drafted, and nothing goes out without you. Built for one shop at a time" },
+    { name: "TTB reports", href: "/ttb-reports", cost: "Not open yet", what: "For small distilleries: two months of TTB reports, filled in from an owner's plain notes, to look at", more: "Planned: you send your notes and get the three monthly reports filled in, $99 a month. No opening date yet" },
+    { name: "Class sign-up", href: "/kits/class-signup/square-class-waitlist", cost: "Not open yet", what: "How to run a class waitlist next to Square today, and which booking tools have one", more: `Our own tool is not built. Also: ${link("/kits/class-signup/html-class-registration", "class registration with a spot limit on an HTML site")}` },
+  ] },
+  { title: "For a party or someone you love", items: [
+    { name: "Love Page", href: "/love-page", cost: or("Love Page"), short: "A letter that opens on a phone like a real one, or a card that asks a yes or no question", what: `A letter that opens on a phone like a real one, with music if you like, or a card that asks a yes or no question and shows you the answer. The link to a letter works for 30 days, the link to a card until February 28, 2027, or for 30 days if that is later${also("Love Page", "for 2 years, with photos and an opening day")}`, more: `MCP: ${at("/love-page/mcp")}. On the page: ${link("/love-page/digital-love-letter-with-music", "a love letter with music")}, ${link("/love-page/will-you-be-my-valentine", "will you be my valentine, yes or no")}. One page for each occasion, with an example to open: ${link("/love-page/anniversary-website", "an anniversary")}, ${link("/love-page/birthday-website", "a birthday")}, ${link("/love-page/proposal-website", "a proposal")}, ${link("/love-page/will-you-be-my-girlfriend-website", "will you be my girlfriend")}, ${link("/love-page/long-distance-relationship-website", "long distance")}, ${link("/love-page/sorry-website", "an apology")}, ${link("/love-page/website-for-girlfriend", "for a girlfriend")}, ${link("/love-page/website-for-boyfriend", "for a boyfriend")}. Guides: ${link("/love-page/guides/anniversary-letter", "an anniversary letter")}, ${link("/love-page/guides/how-to-end-a-love-letter", "how to end a love letter")}` },
+    { name: "Party Quiz", href: "/party-quiz", cost: or("Party Quiz"), short: "A live quiz about the birthday person or the couple, played on phones", what: `A live quiz about the birthday person or the couple, played on phones. Up to 20 guests${also("Party Quiz", "for up to 200")}`, more: `MCP: ${at("/party-quiz/mcp")}. Questions to use: ${link("/party-quiz/guides/how-well-do-you-know-the-bride", "about the bride")}, ${link("/party-quiz/guides/how-well-do-you-know-the-birthday-girl", "about the birthday girl or boy")}. One page for each occasion, with a sample to play: ${link("/party-quiz/retirement-party-quiz", "a retirement")}, ${link("/party-quiz/farewell-quiz-for-coworker", "a coworker who is leaving")}, ${link("/party-quiz/50th-birthday-quiz", "a 50th birthday")}, ${link("/party-quiz/50th-wedding-anniversary-quiz", "a wedding anniversary")}, ${link("/party-quiz/he-said-she-said", "he said, she said")}, ${link("/party-quiz/how-well-do-you-know-the-graduate", "a graduation")}, ${link("/party-quiz/family-reunion-quiz", "a family reunion")}` },
+  ] },
+  { title: "For everyday life", items: [
+    { name: "Used car ad check", href: "/used-car-check", cost: "Free", what: "Paste a used car ad or a VIN and get three questions for the seller, what the car was built as, and the recalls for its model", more: `Runs in the browser with the US government's VIN and recall data. It has no title, accident or mileage records; it links to free places that do. Guides: ${link("/used-car-check/guides/what-to-ask-used-car-facebook-marketplace", "what to ask on Facebook Marketplace")}, ${link("/used-car-check/guides/total-loss-clean-title", "a total loss on Carfax with a clean title")}, ${link("/used-car-check/guides/exceeds-mechanical-limits-title", "exceeds mechanical limits and not actual mileage")}` },
+    { name: "Anvol Letters", href: "/letters", cost: "Not open yet", what: "Mail a printed letter in the US from Claude", more: `Guides: ${link("/letters/guides/can-claude-mail-a-letter", "can Claude mail a letter, with prices of services that are open")}, ${link("/letters/guides/security-deposit-demand-letter", "security deposit demand letter")}, ${link("/letters/guides/capital-one-arbitration-opt-out-letter", "Capital One arbitration opt out letter to fill in and print, with the address and the last day")}, ${link("/letters/guides/pmi-removal-letter", "PMI removal letter to fill in, with an 80% check")}` },
+    { name: "Daily Spanish letter", href: "/daily-spanish-email", cost: "Not open yet", what: "Read and hear a short Spanish letter now. The daily ones by email have not started", more: "The first letter is free on the page, with sound and the meaning of each hard word, for about A2 to B1. Made with AI, not checked by a native speaker yet. Planned: $5 a month. No opening date yet." },
+  ] },
+];
 
 const all = groups.flatMap((g) => g.items);
 export const cost = (i) => i.pay ? $(i.pay) + (i.unit ? ` for ${i.unit}` : "") : "Free";
 export const lowest = `$${Math.min(...all.filter((i) => i.pay).map((i) => price(i.pay)))}`, highest = $("Agent call optimization: fix and list");
 export const separately = `$${groups[0].items.filter((i) => !i.pass).reduce((n, i) => n + price(i.pay), 0)}`;
 
-const url = (i) => i.href.startsWith("http") ? i.href : i.href.startsWith("#") ? `${HOST}/${i.href}` : HOST + i.href, end = (s) => s && (/[.?!]$/.test(s) ? s : s + ".");
+const url = (i) => i.href.startsWith("http") ? i.href : i.href.startsWith("#") ? `${HOST}/${i.href}` : at(i.href), end = (s) => s && (/[.?!]$/.test(s) ? s : s + ".");
+const row = (i) => `- [${i.name}](${url(i)}): ${end(i.what)} ${i.pay ? `Not open yet. Pre-order: ${$(i.pay)} for ${i.covers}.` : end(i.cost)}${i.more ? ` ${end(i.more)}` : ""}`;
+const part = (g) => `## ${g.title}\n${g.items.map(row).join("\n")}`;
 /** The part of llms.txt that says what there is and what it costs. */
 export const text = () => `${groups.map((g) => `## ${g.title}\n${g.items.map((i) => `- [${i.name}](${url(i)}): ${i.want}. ${i.pay ? `${cost(i)}, once` : "Free"}${i.free ? ` (${i.free[0].toLowerCase() + i.free.slice(1)})` : i.pass ? ` (one by one they cost ${separately})` : ""}. ${end(i.what)}${i.fill ? ` Fill in on the page and take it, free: ${i.fill.map(([words, to]) => link("/kits/for/" + to, words)).join(", ")}.` : ""}${i.more ? ` ${end(i.more)}` : ""}`).join("\n")}`).join("\n\n")}
 
-## Free to use
-${free.map((i) => `- [${i.name}](${url(i)}): ${end(i.what)}${i.more ? ` ${end(i.more)}` : ""}`).join("\n")}
+## More for people who build with AI
+${free.map(row).join("\n")}
 
-## Not open yet
+## For websites you make for clients, not open yet
 A pre-order is one payment and does not renew. Each product you can pre-order opens by ${OPENS} at the latest; if not, the full amount is paid back without asking, and before the opening it is paid back at any time on request.
-${soon.map((i) => `- [${i.name}](${url(i)}): ${end(i.what)} ${i.pay ? `Pre-order: ${$(i.pay)} for ${i.covers}.` : "It cannot be ordered yet."}${i.more ? ` ${end(i.more)}` : ""}`).join("\n")}
+${soon.map(row).join("\n")}
 
-## For one trade
-- [${trade.name}](${url(trade)}): ${end(trade.what)}`;
+${part(others[0])}
+
+# For other people
+These have nothing to do with building software. All products on one page: ${HOST}/products
+
+${others.slice(1).map(part).join("\n\n")}`;
 /** What the home page says about itself to search engines. */
 export const data = () => [{ "@context": "https://schema.org", "@type": "WebSite", name: "Anvol Works", url: `${HOST}/`, publisher: { "@type": "Organization", name: "Anvol, Inc.", url: "https://anvol.dev", email: "chris@anvol.dev" } },
   { "@context": "https://schema.org", "@type": "ItemList", name: "What Anvol Works offers", itemListElement: all.map((i, n) => ({ "@type": "ListItem", position: n + 1, item: { "@type": "Product", name: i.name, description: i.what, url: url(i), image: `${HOST}/shop/${i.pic}.webp`, brand: { "@type": "Brand", name: "Anvol Works" }, offers: { "@type": "Offer", price: i.pay ? price(i.pay) : 0, priceCurrency: "USD", availability: "https://schema.org/InStock", url: url(i) } } })) }];
@@ -107,6 +139,10 @@ export const board = () => { let n = 0, m = 0; return `<div class="shop"><div cl
 ${groups.map((g) => `<h2>${g.title}</h2>\n<ul>${g.items.map((i) => `<li><a href="${i.href}" data-n="${n++}"><img src="/shop/${i.pic}-s.webp" width="224" height="168" alt="" loading="lazy"><span class="want">${esc(i.want)}</span><span class="part">${i.free || (i.pass ? `${separately} one by one` : "")}</span><b>${i.pay ? `$${price(i.pay)}` : "Free"}</b></a></li>`).join("\n")}</ul>`).join("\n")}
 </div>
 <div class="peek">${groups.flatMap((g) => g.items).map((i) => `<figure${m++ ? "" : ' class="on"'}><a href="${i.href}" tabindex="-1"><img src="/shop/${i.pic}.webp" width="1040" height="780" alt="${esc(i.alt)}"${m > 1 ? ' loading="lazy"' : ' fetchpriority="high"'}><span class="tag">${i.pay ? `$${price(i.pay)}` : "Free"}</span></a><figcaption><b>${i.name}</b> ${esc(i.what)}</figcaption></figure>`).join("\n")}</div></div>`; };
-export const rest = () => `<section class="rest"><div><h2>Free to use</h2><dl><div><dt>Fill in on the page</dt><dd>Type your own words, see the result change, take it with you: ${all.flatMap((i) => i.fill || []).map(([words, to]) => `<a href="/kits/for/${to}">${words}</a>`).join(", ")}</dd></div>${free.map((i) => `<div><dt><a href="${i.href}">${i.name}</a></dt><dd>${esc(i.what)}</dd></div>`).join("")}</dl></div>
-<div><h2>Not open yet</h2><p class="small">A pre-order is one payment. If it is not open by ${OPENS}, you get all of it back without asking</p><dl>${soon.map((i) => `<div><dt><a href="${i.href}">${i.name}</a>${i.pay ? `<span>$${price(i.pay)} for ${i.covers}</span>` : ""}</dt><dd>${esc(i.what)}</dd></div>`).join("")}</dl>
-<h2>For one trade</h2><dl><div><dt><a href="${trade.href}">${trade.name}</a></dt><dd>${esc(trade.what)}</dd></div></dl></div></section>`;
+export const rest = () => `<section class="rest"><div><h2>Free to use</h2><dl>${free.map((i) => `<div><dt><a href="${i.href}">${i.name}</a></dt><dd>${esc(i.what)}</dd></div>`).join("")}</dl></div>
+<div><h2>Not open yet</h2><dl>${soon.map((i) => `<div><dt><a href="${i.href}">${i.name}</a>${i.pay ? `<span>Pre-order: $${price(i.pay)} for ${i.covers}</span>` : ""}</dt><dd>${esc(i.what)}</dd></div>`).join("")}</dl>
+<p class="small">A pre-order is one payment. If it is not open by ${OPENS}, you get all of it back without asking</p></div></section>`;
+/** The body of /products: one line for each thing, by who it is for. */
+export const list = () => [...groups.map((g) => ({ title: g.title, items: g.items.map((i) => ({ ...i, fill: null, cost: i.pay ? `${cost(i)}${i.unit ? "" : " once"}` : "Free", short: i.want, note: i.free })) })),
+  { title: "More for people who build with AI", items: free }, { title: "For websites you make for clients", items: soon }, ...others].map((g) => `<h2>${g.title}</h2>
+<ul class="all">${g.items.map((i) => `<li><a href="${url(i).replace(HOST + "/", "/")}">${i.name}</a><span>${esc(i.short || i.what)}${i.fill ? `: ${i.fill.map(([words, to]) => `<a href="/kits/for/${to}">${words}</a>`).join(", ")}` : ""}</span><b>${i.cost}${i.note && i.cost !== "Free" ? `<small>${i.note}</small>` : ""}</b></li>`).join("\n")}</ul>`).join("\n");

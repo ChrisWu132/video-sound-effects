@@ -31,7 +31,7 @@
 <p class="lead">The <a href="/app-words/check">free name and keyword checker</a> keeps working. Questions? Write to <a href="mailto:chris@anvol.dev">chris@anvol.dev</a> from the email you paid with.</p>
 </div>
 </div></main>
-<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/terms#pre-orders">Terms</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc.</p></div></footer>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/terms#pre-orders">Terms</a><a href="/privacy">Privacy</a><a href="/products">All products</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc.</p></div></footer>
 <script>
 // Stripe sends the buyer here with ?for=. Without it, Pitch Page stays, the only one that still takes pre-orders.
 const all=[...document.querySelectorAll("[data-for]")],mine=new URLSearchParams(location.search).get("for");if(all.some((p)=>p.dataset.for===mine))for(const p of all)p.hidden=p.dataset.for!==mine;

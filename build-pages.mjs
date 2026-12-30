@@ -52,7 +52,7 @@ table{border-collapse:collapse;width:100%;font-size:16px;margin:14px 0 18px}th,t
 const ASK = `.ask{margin:56px 0 28px;padding:24px;background:var(--card);border-radius:16px;box-shadow:0 0 0 1px var(--line)}.ask label{display:block;font-weight:500;font-size:20px;margin-bottom:12px}.ask div{display:flex;gap:10px}.ask input{flex:1;min-width:0;min-height:48px;padding:0 14px;border:0;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(37,34,28,.28);background:var(--bg);color:var(--ink);font:15px/1.4 var(--mono)}.ask p{margin:12px 0 0}@media(max-width:600px){.ask div{flex-direction:column}.ask input{flex:none}}`;
 const NAV = readFileSync("public/agent-call-optimization.html", "utf8").match(/<header class="wrap">.*<\/header>/)[0];
 const pages = [];
-const FOOT = `<nav aria-label="More"><a href="${REPO}">GitHub</a><a href="https://glama.ai/mcp/connectors/io.github.ChrisWu132/video-sound-effects">Glama</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. All our sounds are CC0: free for commercial videos, no credit needed. No account.</p>`;
+const FOOT = `<nav aria-label="More"><a href="${REPO}">GitHub</a><a href="https://glama.ai/mcp/connectors/io.github.ChrisWu132/video-sound-effects">Glama</a><a href="/products">All products</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. All our sounds are CC0: free for commercial videos, no credit needed. No account.</p>`;
 function page(path, title, description, body, css = CSS, foot = FOOT) {
   pages.push({ path, title, description });
   writeFileSync(`public${path}.html`, `<!doctype html>
@@ -256,7 +256,7 @@ ${checkBox}
 <h2>More for MCP servers</h2>
 <ul>${MCP.filter((g) => g[0] !== slug).map(([s, t]) => `<li><a href="/guides/${s}">${t}</a></li>`).join("")}<li><a href="/agent-call-optimization">Agent call optimization: the four places where a tool call is lost</a></li></ul>
 <p class="soft">By Anvol, Inc. We make four small MCP servers and sell the check above. ${shown(MCP_DAY)}.</p>
-${article(title, d, `/guides/${slug}`, MCP_DAY, MCP_DAY)}`, CSS + ASK, `<nav aria-label="More"><a href="/agent-check">Agent check</a><a href="/agent-check-sample">Sample</a><a href="https://github.com/ChrisWu132/get-mcp-found">GitHub</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. Not affiliated with Anthropic or OpenAI.</p>`);
+${article(title, d, `/guides/${slug}`, MCP_DAY, MCP_DAY)}`, CSS + ASK, `<nav aria-label="More"><a href="/agent-check">Agent check</a><a href="/agent-check-sample">Sample</a><a href="https://github.com/ChrisWu132/get-mcp-found">GitHub</a><a href="/terms">Terms</a><a href="/products">All products</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. Not affiliated with Anthropic or OpenAI.</p>`);
 
 // The page /sound-check places the effects itself, so it gets the same library.
 mkdirSync("public/sound-check/lib", { recursive: true });
@@ -265,7 +265,15 @@ for (const f of ["library.js", "sounds.js", "styles.js"]) writeFileSync(`public/
 // The home page: what there is to buy and to use comes from shop.mjs, and links let people and crawlers reach every guide.
 const home = readFileSync("public/index.html", "utf8");
 const part = (html, name, text) => { const at = new RegExp(`<!-- ${name} -->[\\s\\S]*?<!-- /${name} -->`); if (!at.test(html)) throw new Error(`index.html has no place for ${name}`); return html.replace(at, () => `<!-- ${name} -->\n${text}\n<!-- /${name} -->`); };
-const about = `Source code kits for apps and sites, checks for MCP servers, and sounds for games and silent videos. Most have a free part, the rest is ${shop.lowest} to ${shop.highest}, paid once.`;
+const about = `For people who build with Claude Code, Codex or Cursor: app screens, forms and sites as code, sounds, 3D models, and MCP server checks. ${shop.lowest} to ${shop.highest}, paid once.`;
+page("/products", "All products from Anvol Works, by who they are for", "Everything Anvol Works makes on one page, with prices: code, sounds and checks for people who build with AI, and small tools for shops, parties and everyday life.",
+  `<h1>All products</h1>
+<p>Most of what we make is for people who build with Claude Code, Codex or Cursor, and the <a href="/">home page</a> shows that part. The rest is further down, by who it is for. Prices are in US dollars.</p>
+${shop.list()}
+<p class="small end">A pre-order is one payment. If it is not open by ${shop.OPENS}, you get all of it back without asking. By Anvol, Inc., ${shown("2026-12-30")}.</p>
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: "All products", url: `${HOST}/products`, publisher: { "@type": "Organization", name: "Anvol, Inc." } })}</script>`,
+  `${CSS}.all{list-style:none;margin:0;padding:0;max-width:none}.all li{display:grid;grid-template-columns:168px minmax(0,1fr) 136px;gap:4px 20px;margin:0;padding:12px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.5}.all li>a{font-weight:500;color:var(--ink)}.all span{color:var(--soft)}.all b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}.all small{display:block;font-weight:400;font-size:14px;color:var(--mute)}.end{margin-top:32px}@media(max-width:600px){.all li{grid-template-columns:minmax(0,1fr) auto}.all span{grid-column:1/3;grid-row:2}}`,
+  `<nav aria-label="More"><a href="/">Home</a><a href="/kits">Kits</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc.</p>`);
 writeFileSync("public/index.html", [["about", `<meta name="description" content="${about}">\n<script type="application/ld+json">${JSON.stringify(shop.data()).replace(/</g, "\\u003c")}</script>`], ["board", shop.board()], ["rest", shop.rest()]].reduce((html, [name, text]) => part(html, name, text), home).replace(/<!-- compare -->[\s\S]*?<!-- \/compare -->/, () => `<!-- compare -->\n${first}\n<!-- /compare -->`).replace(/<!-- links -->[\s\S]*?<!-- \/links -->/, `<!-- links -->
 <h2>Guides</h2>
 ${G.map(([s, t]) => `<p><a href="/guides/${s}">${t}</a></p>`).join("\n")}
@@ -286,7 +294,7 @@ writeFileSync("public/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<ur
 writeFileSync("public/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${HOST}/sitemap.xml\nSitemap: ${HOST}/games/sitemap.xml\nSitemap: ${HOST}/3d-models/sitemap.xml\nSitemap: ${HOST}/find/sitemap.xml\nSitemap: ${HOST}/kits/sitemap.xml\nSitemap: ${HOST}/ai-picks/sitemap.xml\nSitemap: ${HOST}/zip-boundaries/sitemap.xml\nSitemap: ${HOST}/pausable/sitemap.xml\n`);
 writeFileSync("public/llms.txt", `# Anvol Works
 
-> ${about} For people who build with Claude Code, Codex, Cursor and other agents. Made by Anvol, Inc.
+> ${about} Most have a free part. Made by Anvol, Inc., who also make a few small tools for other people, listed under "For other people".
 
 Every page can be read without a script. Prices are in US dollars. An agent can use the free parts without an account or key; paying is done by a person on the web page.
 
