@@ -27,5 +27,5 @@
 @media(max-width:760px){.top{gap:16px}}
 @media(max-width:900px){.lede,.two,.short{grid-template-columns:minmax(0,1fr)}.lede{padding-top:8px}.lede h1{font-size:36px}.people .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 56px;padding:20px 0}.people .row .f:first-child{grid-column:1/3}.people .row .x{grid-column:3;grid-row:1}.people .row .got{line-height:1.4;align-self:center}.people .row:not(:first-child) .f span{position:static;width:auto;height:auto;clip-path:none}.people .row .how{grid-column:1/3}
 .notes .row{grid-template-columns:1fr 1fr}.notes .w3,.notes .w2.full{grid-column:1/-1}.notes .w2{grid-column:span 1}.tasks li{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}.card{padding:22px 20px}.acts .btn{flex:1 1 100%}
+@media(max-width:560px){#tool input[type=date]{padding:8px 4px 8px 8px;letter-spacing:-.02em}.fields{grid-template-columns:minmax(0,1fr)}.card{padding:22px 20px}.acts .btn{flex:1 1 100%}
 .stack thead{display:none}.stack,.stack tbody,.stack tr,.stack td{display:block}.stack tr{padding:12px 0;border-top:1px solid var(--line)}.stack td{border:0;padding:0 0 4px}}
