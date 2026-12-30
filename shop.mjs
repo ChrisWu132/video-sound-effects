@@ -73,6 +73,7 @@ export const OPENS = "January 31, 2027";
 export const soon = [
   { name: "Pitch Page", href: "/pitch-page", pay: "Pre-order: Pitch Page", covers: "the first month", what: "Send a shop its finished website with your price and a yes button", more: `Up to 3 shops at a time will be free. Guide: ${link("/pitch-page/guides/sell-a-website-to-a-local-business", "how to sell a website to a local business by building it first")}` },
   { name: "Anvol Letters", href: "/letters", what: "Mail a printed letter in the US from Claude", more: `Guides: ${link("/letters/guides/can-claude-mail-a-letter", "can Claude mail a letter, with prices of services that are open")}, ${link("/letters/guides/security-deposit-demand-letter", "security deposit demand letter")}` },
+  { name: "Edit Elementor pages with Claude", href: "/edit-elementor-with-claude", what: "Claude changes one headline, photo or link on a WordPress page, and your client says yes on a phone", more: "For classic Elementor pages (V3). Planned: the first website free, then $19 a month for up to 5. No opening date yet." },
 ];
 export const trade = { name: "Film shop leads", href: "/film-shop-leads", what: "For paint protection film and ceramic coating shops: every quote request comes to your phone with a reply drafted, and nothing goes out without you. Built for one shop at a time, price on its page" };
 
@@ -89,7 +90,7 @@ export const text = () => `${groups.map((g) => `## ${g.title}\n${g.items.map((i)
 ${free.map((i) => `- [${i.name}](${url(i)}): ${end(i.what)}${i.more ? ` ${end(i.more)}` : ""}`).join("\n")}
 
 ## Not open yet
-A pre-order is one payment and does not renew. Each opens by ${OPENS} at the latest; if not, the full amount is paid back without asking, and before the opening it is paid back at any time on request.
+A pre-order is one payment and does not renew. Each product you can pre-order opens by ${OPENS} at the latest; if not, the full amount is paid back without asking, and before the opening it is paid back at any time on request.
 ${soon.map((i) => `- [${i.name}](${url(i)}): ${end(i.what)} ${i.pay ? `Pre-order: ${$(i.pay)} for ${i.covers}.` : "It cannot be ordered yet."}${i.more ? ` ${end(i.more)}` : ""}`).join("\n")}
 
 ## For one trade
