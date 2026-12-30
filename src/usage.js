@@ -38,7 +38,7 @@ export const opened = (env, ctx, req, server, what, now = Date.now()) => save(en
 
 // Someone opened one of these pages. Kept: the day, the page, and one word from the fixed lists below, never the visitor's own text.
 // "mozilla" is a real browser. "browser-claim" only says it is one (real browsers also send Sec-Fetch-Dest), or loaded the page ahead of a click that may never come.
-const OPENS = /^\/(agent-check|agent-check-sample|get-listed|sound-check|sound-check\/paid|guides\/mcp-free-limit-message|what-agents-pick\/(?:paper-search|same-question-twice)|(?:letters|screens|app-words|closed-testing|used-car-check)(?:\/guides\/[\w-]+)?|letters\/(?:rules|sample-order)|app-words\/check)$/;
+const OPENS = /^\/(agent-check|agent-check-sample|get-listed|sound-check|sound-check\/paid|guides\/(?:mcp-free-limit-message|royalty-free-music-pay-once|add-music-to-loom-video|business-account-music)|what-agents-pick\/(?:paper-search|same-question-twice)|(?:letters|screens|app-words|closed-testing|used-car-check)(?:\/guides\/[\w-]+)?|letters\/(?:rules|sample-order)|app-words\/check)$/;
 const ASSISTANT = /(claude|chatgpt|perplexity|mistralai)-user/; // opens the page because a person asked
 const CRAWLER = /googlebot|google-inspectiontool|googleother|bingbot|bingpreview|duckduckbot|yandex|baiduspider|applebot|petalbot|bytespider|amazonbot|gptbot|oai-searchbot|claudebot|claude-searchbot|perplexitybot|ccbot|meta-externalagent|facebookexternalhit|telegrambot|twitterbot|linkedinbot|slackbot|discordbot|redditbot|ahrefsbot|semrushbot|mj12bot|dotbot|dataforseobot|glama|smithery|uptimerobot|headlesschrome|lighthouse/;
 const ROBOT = /(?<!cu)bot|crawl|spider|slurp|preview|compatible; (?!msie)|^whatsapp/; // Cubot is a phone
@@ -55,13 +55,15 @@ function program(req) {
 }
 // Which site the visitor clicked on is only compared, never kept. For the pages that were made to be found in a search.
 const SEARCH = /^https?:\/\/([\w-]+\.)*(google|bing|duckduckgo|yahoo|ecosia|brave|kagi|yandex|baidu|startpage|qwant)\.[a-z]{2,3}(\.[a-z]{2})?(\/|$)/;
+// The links that lead to a page of ours say where they are: ?from=mcp is in a tool's answer; once, loom and business are the three guides about music.
+const FROM = /[?&]from=(mcp|cli|skill|clips|guide|once|loom|business)\b/;
 // Counting must never stop the page.
 export function read(env, ctx, req, server, res, now = Date.now()) {
   try {
     const name = new URL(req.url).pathname.match(OPENS)?.[1];
     if (!name || req.method !== "GET" || res.status !== 200) return;
-    const row = (what) => [day(now), server, mine(req, env), short(program(req), 40), what];
-    save(env, ctx, [row(`page:open:${name}`), ...(/^(closed-testing|used-car-check)/.test(name) && SEARCH.test(req.headers.get("referer") || "") ? [row(`page:search:${name}`)] : [])]);
+    const row = (what) => [day(now), server, mine(req, env), short(program(req), 40), what], from = new URL(req.url).search.match(FROM)?.[1];
+    save(env, ctx, [row(`page:open:${name}`), ...(/^(closed-testing|used-car-check|guides\/(?!mcp))/.test(name) && SEARCH.test(req.headers.get("referer") || "") ? [row(`page:search:${name}`)] : []), ...(name === "sound-check" && from ? [row(`page:from:sound-check:${from}`)] : [])]);
   } catch (e) { console.error(String(e)); }
 }
 
@@ -85,7 +87,7 @@ export function page(res, req, env) {
   if (!/^text\/html/.test(res.headers.get("content-type") || "")) return res;
   const ours = mine(req, env), out = new Response(res.body, res);
   out.headers.delete("etag"); if (ours) out.headers.set("x-ours", "1");
-  // ?from=mcp: the visitor came from the link in a tool's answer, so the mark gets "-mcp" too. The same for cli, skill and clips, the other places that link here.
-  const script = `<script>for(const t of["mousedown","click"])addEventListener(t,(e)=>{const a=e.button!==2&&e.target.closest?.('a[href*="client_reference_id="]');const f=/[?&]from=(mcp|cli|skill|clips|guide)\\b/.exec(location.search)?.[1];if(a&&f&&!a.href.includes("-"+f))a.href=a.href.replace(/(-us|-web)?$/,"-"+f+"$1");if(a&&!/-(us|web)$/.test(a.href))a.href+="${ours ? "-us" : "-web"}"},true)${OPENS.test(new URL(req.url).pathname) ? STEPS : ""}</script>`;
+  // ?from=mcp: the visitor came from the link in a tool's answer, so the mark gets "-mcp" too. The same for the other words in FROM.
+  const script = `<script>for(const t of["mousedown","click"])addEventListener(t,(e)=>{const a=e.button!==2&&e.target.closest?.('a[href*="client_reference_id="]');const f=${FROM}.exec(location.search)?.[1];if(a&&f&&!a.href.includes("-"+f))a.href=a.href.replace(/(-us|-web)?$/,"-"+f+"$1");if(a&&!/-(us|web)$/.test(a.href))a.href+="${ours ? "-us" : "-web"}"},true)${OPENS.test(new URL(req.url).pathname) ? STEPS : ""}</script>`;
   return new HTMLRewriter().onDocument({ end(e) { e.append(script, { html: true }); } }).transform(out);
 }

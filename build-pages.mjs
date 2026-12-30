@@ -2,6 +2,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { names, styles, takes } from "./src/library.js";
 import { MCP, MCP_DAY, checkBox } from "./guides-mcp.mjs";
+import { GO, MUSIC, MUSIC_DAY } from "./guides-music.mjs";
 import * as shop from "./shop.mjs";
 
 const HOST = "https://anvolworks.com", REPO = "https://github.com/ChrisWu132/video-sound-effects";
@@ -258,6 +259,13 @@ ${checkBox}
 <p class="soft">By Anvol, Inc. We make four small MCP servers and sell the check above. ${shown(MCP_DAY)}.</p>
 ${article(title, d, `/guides/${slug}`, MCP_DAY, MCP_DAY)}`, CSS + ASK, `<nav aria-label="More"><a href="/agent-check">Agent check</a><a href="/agent-check-sample">Sample</a><a href="https://github.com/ChrisWu132/get-mcp-found">GitHub</a><a href="/terms">Terms</a><a href="/products">All products</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. Not affiliated with Anthropic or OpenAI.</p>`);
 
+// The guides about music lead to /sound-check, which is what they can buy.
+for (const [slug, title, d, body] of MUSIC) page(`/guides/${slug}`, title, d, `<h1>${title}</h1>${body.trim()}
+<h2>More about music on videos</h2>
+<ul>${MUSIC.filter((g) => g[0] !== slug).map(([s, t]) => `<li><a href="/guides/${s}">${t}</a></li>`).join("")}</ul>
+<p class="soft">By Anvol, Inc., who make Sound Check. ${shown(MUSIC_DAY)}.</p>
+${article(title, d, `/guides/${slug}`, MUSIC_DAY, MUSIC_DAY)}`, CSS + GO, `<nav aria-label="More"><a href="/sound-check">Sound Check</a><a href="/#video-sounds">Sound effects</a><a href="/products">All products</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. Not connected with Loom, Instagram, TikTok or the music sellers named here.</p>`);
+
 // The page /sound-check places the effects itself, so it gets the same library.
 mkdirSync("public/sound-check/lib", { recursive: true });
 for (const f of ["library.js", "sounds.js", "styles.js"]) writeFileSync(`public/sound-check/lib/${f}`, readFileSync(`src/${f}`));
@@ -276,7 +284,7 @@ ${shop.list()}
   `<nav aria-label="More"><a href="/">Home</a><a href="/kits">Kits</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc.</p>`);
 writeFileSync("public/index.html", [["about", `<meta name="description" content="${about}">\n<script type="application/ld+json">${JSON.stringify(shop.data()).replace(/</g, "\\u003c")}</script>`], ["board", shop.board()], ["rest", shop.rest()]].reduce((html, [name, text]) => part(html, name, text), home).replace(/<!-- compare -->[\s\S]*?<!-- \/compare -->/, () => `<!-- compare -->\n${first}\n<!-- /compare -->`).replace(/<!-- links -->[\s\S]*?<!-- \/links -->/, `<!-- links -->
 <h2>Guides</h2>
-${G.map(([s, t]) => `<p><a href="/guides/${s}">${t}</a></p>`).join("\n")}
+${[...G, ...MUSIC].map(([s, t]) => `<p><a href="/guides/${s}">${t}</a></p>`).join("\n")}
 <p><a href="/sounds-list">All ${count} sounds, with the peak of each file</a></p>
 <h2>For people who build MCP servers</h2>
 ${MCP.map(([s, t]) => `<p><a href="/guides/${s}">${t}</a></p>`).join("\n")}
