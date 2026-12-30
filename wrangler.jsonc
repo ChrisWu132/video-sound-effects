@@ -3,6 +3,8 @@
   "main": "src/worker.js",
   "workers_dev": true,
   "routes": [
+    { "pattern": "letters.anvolworks.com", "custom_domain": true }, // two products with an address of their own: src/home.js
+    { "pattern": "cars.anvolworks.com", "custom_domain": true },
     { "pattern": "anvolworks.com/*", "zone_name": "anvolworks.com" },
     { "pattern": "www.anvolworks.com/*", "zone_name": "anvolworks.com" }
   ],
@@ -10,6 +12,7 @@
   "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "404-page" },
   // Invocation logs hold the visitor's IP address. Our own messages and errors are still logged.
   "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
+  "services": [{ "binding": "KITS", "service": "kits" }], // the email box on those two
   "d1_databases": [{ "binding": "USAGE", "database_name": "tool-usage", "database_id": "10d5d232-0b42-4683-8913-3712e9c7bf19" }],
   // The music for /sound-check, one MP3 for each entry of public/sound-check/tracks.json.
   "r2_buckets": [{ "binding": "MUSIC", "bucket_name": "video-music" }]
