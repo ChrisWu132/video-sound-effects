@@ -6,19 +6,13 @@
 <link rel="icon" href="/icon.png">
 <title>Your pre-order</title>
 <link rel="stylesheet" href="/site.css">
-<style>.text{max-width:720px;margin:0 auto;padding-top:32px}.text h1{font-size:clamp(34px,5vw,52px)}.text .lead{margin-top:18px}.text h2{font-size:26px;margin:52px 0 16px}.steps{list-style:none;margin:0;padding:0}.steps li{padding:18px 0;border-top:1px solid var(--line)}.steps li:last-child{border-bottom:1px solid var(--line)}.steps b{display:block;font-weight:500;margin-bottom:4px}</style>
+<style>.text{max-width:720px;margin:0 auto;padding-top:32px}.text h1{font-size:clamp(34px,5vw,52px)}.text .lead{margin-top:18px}</style>
 <header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a></nav></header>
 <main class="wrap"><div class="text">
-<div data-for="pitch-page">
-<h1>Thank you. Your pre-order is in</h1>
-<p class="lead">You paid $29 for your first month of <a href="/pitch-page">Pitch Page</a>. The month starts on the day it opens. It does not renew by itself.</p>
-<h2>What happens next</h2>
-<ol class="steps">
-<li><b>Now</b><span class="soft">You do not have to do anything. It is not open yet, so there is nothing to set up.</span></li>
-<li><b>The day it opens, by January 31, 2027 at the latest</b><span class="soft">We write to the email you paid with and tell you how to start.</span></li>
-<li><b>If it is not open by then</b><span class="soft">You get all of it back, the same way you paid. You do not have to ask.</span></li>
-<li><b>If you change your mind before it opens</b><span class="soft">Write to <a href="mailto:chris@anvol.dev">chris@anvol.dev</a> from the email you paid with, and you get all of it back.</span></li>
-</ol>
+<div data-for="">
+<h1>You get your money back</h1>
+<p class="lead">We have stopped taking pre-orders. If you paid for one, all of it goes back the same way you paid. You do not have to ask.</p>
+<p class="lead">Questions? Write to <a href="mailto:chris@anvol.dev">chris@anvol.dev</a> from the email you paid with.</p>
 </div>
 <div data-for="client-posts" hidden>
 <h1>You get your $19 back</h1>
@@ -31,9 +25,9 @@
 <p class="lead">The <a href="/app-words/check">free name and keyword checker</a> keeps working. Questions? Write to <a href="mailto:chris@anvol.dev">chris@anvol.dev</a> from the email you paid with.</p>
 </div>
 </div></main>
-<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/terms#pre-orders">Terms</a><a href="/privacy">Privacy</a><a href="/products">All products</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc.</p></div></footer>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/products">All products</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc.</p></div></footer>
 <script>
-// Stripe sends the buyer here with ?for=. Without it, Pitch Page stays, the only one that still takes pre-orders.
+// Stripe sends the buyer here with ?for=. Without it, or with another name, the first text stays.
 const all=[...document.querySelectorAll("[data-for]")],mine=new URLSearchParams(location.search).get("for");if(all.some((p)=>p.dataset.for===mine))for(const p of all)p.hidden=p.dataset.for!==mine;
 </script>
 </html>

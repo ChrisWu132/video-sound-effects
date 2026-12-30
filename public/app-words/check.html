@@ -30,7 +30,6 @@
 </div>
 <div aria-live="polite"><h2>What to fix</h2><p class="soft" id="none">Fill in the form. Problems show up here.</p><ul class="found-list" id="issues"></ul>
 <div class="clean" id="clean" hidden><h2>Keyword field, tidied</h2><div class="code"><pre id="line"></pre><button type="button" data-copy>Copy</button></div><p class="small" id="saved" style="margin-top:8px"></p></div>
-<div class="next" id="next" hidden><h2>The lengths fit. Next: the first screens people see</h2><p>After the install comes your onboarding and, if you charge, your paywall. Apple looks at the paywall too when you submit. The price has to be easy to see, and the Terms of Use need a link.</p><p>We made 8 of these screens for apps built with Expo and React Native. Two are free to try. All 8 as source code are $49, once.</p><a class="btn quiet" href="/screens?from=app-words">See the 8 screens</a></div>
 </div></div>
 <section style="padding-top:64px"><link rel="stylesheet" href="/notify/box.css"><form class="mail" method="post" action="/notify"><input type="hidden" name="product" value="version-reminder"><input type="hidden" name="kind" value="day"><p class="why">Changing these words in your next version? We can remind you to check them first</p><label>The day you plan to submit<input type="date" name="due" required value=""></label><p class="wrong" role="alert"></p><div class="row"><input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" aria-label="Your email" value=""><button class="btn">Remind me</button></div><p class="trap" aria-hidden="true"><input name="leave_empty" tabindex="-1" autocomplete="off" aria-label="Leave this empty"></p><p class="small">One email, three days before that date. Then we delete your address. We never pass it on. <a href="/privacy#email">What we keep</a></p></form><script src="/notify/box.js" defer></script></section>
 <section><div class="two"><h2>The limits</h2><div><div class="wide"><table class="stack"><thead><tr><th scope="col">Field</th><th scope="col">Limit</th><th scope="col">Source</th></tr></thead><tbody>
@@ -56,7 +55,6 @@ function run(){
   $("#issues").replaceChildren(...r.issues.map(i=>{const li=document.createElement("li"),b=document.createElement("b"),s=document.createElement("span");li.className=i.level;b.textContent={over:"Too long",waste:"Wasted",check:"Check"}[i.level];s.textContent=i.text;li.append(b,s);return li}))
   $("#none").hidden=r.issues.length>0
   $("#none").textContent=typed?"Nothing found. Lengths fit and the checks passed.":"Fill in the form. Problems show up here."
-  $("#next").hidden=!typed||r.issues.some(i=>i.level==="over")
   const kw=store==="apple"&&values.keywords.trim()
   $("#clean").hidden=!kw
   if(kw){$("#line").replaceChildren(...r.cleaned.split(/(?<=,)/).flatMap(t=>[t,document.createElement("wbr")]));const d=r.count.keywords-r.cleanedBytes,left=100-r.cleanedBytes

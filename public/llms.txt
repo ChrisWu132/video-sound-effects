@@ -1,6 +1,6 @@
 # Anvol Works
 
-> For people who build with Claude Code, Codex or Cursor: app screens, forms and sites as code, sounds, 3D models, and MCP server checks. $9 to $499, paid once. Most have a free part. Made by Anvol, Inc., who also make a few small tools for other people, listed under "For other people".
+> For people who build with Claude Code, Codex or Cursor: forms, React parts and sites as code, sounds, 3D models, and MCP server checks. $9 to $499, paid once. Most have a free part. Made by Anvol, Inc., who also make a few small tools for other people, listed under "For other people".
 
 Every page can be read without a script. Prices are in US dollars. An agent can use the free parts without an account or key; paying is done by a person on the web page.
 
@@ -12,7 +12,7 @@ Every page can be read without a script. Prices are in US dollars. An agent can 
 - [Review Wall](https://anvolworks.com/kits/review-wall/): Collect and show testimonials. $29, once (the wall is free). Customers write on your page, it arrives in your own email, and nothing goes up until you put it there.
 - [Solid Parts](https://anvolworks.com/kits/solid-parts/): Add upload, booking or sorting to React. $49, once (4 of 6 parts are free). Six React parts, tested against cut connections and double clicks. The paid two come with their server code.
 - [Multi-step Forms](https://anvolworks.com/kits/step-forms/): Add a form that keeps what people typed. $19, once (2 of 4 forms are free). Quote, booking, upload and contact forms in plain HTML and React. After a reload the answers are still there. Fill in on the page and take it, free: [Multi-step form for Squarespace](https://anvolworks.com/kits/for/squarespace-multi-step-form).
-- [Every kit](https://anvolworks.com/kits): Take all of these, and every kit to come. $149, once (one by one they cost $313). One payment for all the kits above and each one we add later. Any agent can search and install the kits. MCP: https://anvolworks.com/kits/mcp.
+- [Every kit](https://anvolworks.com/kits): Take all of these, and every kit to come. $149, once (one by one they cost $313). One payment for every kit we have and each one we add later. Any agent can search and install the kits. MCP: https://anvolworks.com/kits/mcp.
 
 ## For your MCP server
 - [Agent Check](https://anvolworks.com/agent-check): Find out why AI agents skip your tool. $29, once (the first look is free). The report lists every problem with its fix, and new text for your tools. 18 real agent runs cost $199, and we fix it for you for $499. MCP for the free look: https://anvolworks.com/agent-check/mcp. [Agent call optimization](https://anvolworks.com/agent-call-optimization) explains the four points where an agent loses your tool, with a free test for each.
@@ -30,9 +30,7 @@ Every page can be read without a script. Prices are in US dollars. An agent can 
 - [Agent Board](https://anvolworks.com/kits/agent-board/): One screen on your computer that shows which Claude Code session is waiting for you. Free.
 
 ## For websites you make for clients, not open yet
-A pre-order is one payment and does not renew. Each product you can pre-order opens by January 31, 2027 at the latest; if not, the full amount is paid back without asking, and before the opening it is paid back at any time on request.
 - [Exact Edits](https://anvolworks.com/edit-elementor-with-claude): Claude changes one headline, photo or link on a WordPress page, and your client says yes on a phone. Not open yet. Works with Elementor, for its classic pages (V3). Planned: the first website free, then $9 a month for each one after it (2 websites $9, 3 websites $18, 5 websites $36). No opening date yet.
-- [Pitch Page](https://anvolworks.com/pitch-page): Send a shop its finished website with your price and a yes button. Not open yet. Pre-order: $29 for the first month. Up to 3 shops at a time will be free. Guide: [how to sell a website to a local business by building it first](https://anvolworks.com/pitch-page/guides/sell-a-website-to-a-local-business).
 
 ## For after it is built: publishing and finding customers
 - [Find Buyers](https://anvolworks.com/find/): See who is asking for a product like yours on Hacker News, Bluesky and Lemmy. Free. MCP: https://anvolworks.com/find/mcp.

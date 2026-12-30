@@ -2,6 +2,7 @@
 // Something new for people who build with AI goes on the home page (groups, free or soon). Anything else goes only in others, which is /products and llms.txt.
 // No price is typed here. pay names the payment link in prices.json (npm run page asks Stripe first), and a thing on sale here without one stops the build.
 // fill: pages of kits/buy-pages where you fill the thing in and take it for free, [words, the name under /kits/for/].
+// quiet: not on the home page, only on /products and in llms.txt.
 // To add or change something: edit it here, `npm run page`, deploy. Pictures are in public/shop: <pic>.webp 1040x780 and <pic>-s.webp 224x168, both real screenshots.
 import { readFileSync } from "node:fs";
 
@@ -21,7 +22,7 @@ const link = (path, text) => `[${text}](${at(path)})`;
 
 export const groups = [
   { title: "For your app or website", items: [
-    { want: "Add onboarding and a paywall to an Expo app", name: "App Screens", href: "/screens", pic: "app-screens", alt: "Four of the screens: a sleep tracker, a photo app, a running plan and city tickets", pay: "Onboarding and paywall screens for Expo", free: "2 screens are free",
+    { want: "Add onboarding and a paywall to an Expo app", quiet: true, name: "App Screens", href: "/screens", pic: "app-screens", alt: "Four of the screens: a sleep tracker, a photo app, a running plan and city tickets", pay: "Onboarding and paywall screens for Expo", free: "2 screens are free",
       what: "Eight finished screens as source code, and the file that connects the paywalls to RevenueCat",
       more: `Buy at ${HOST}/kits/app-screens. The two free ones, guide and code in one text: ${link("/screens/free/PressedPlant.txt", "Pressed Plant onboarding")} and ${link("/screens/free/LimitReached.txt", "Limit Reached paywall")}. Guides: ${link("/screens/guides/trial-more-prominent-than-price", "Apple says the free trial is shown more clearly than the price")}, ${link("/screens/guides/terms-link-missing", "Apple says the Terms of Use link is missing")}` },
     { want: "Let visitors click through your product", name: "Click Demo", href: "/kits/click-demo/", pic: "click-demo", alt: "A demo of an invoice app, waiting for the visitor to press a field", pay: "Interactive product demo", free: "The player is free",
@@ -40,7 +41,7 @@ export const groups = [
       what: "Quote, booking, upload and contact forms in plain HTML and React. After a reload the answers are still there",
       fill: [["Multi-step form for Squarespace", "squarespace-multi-step-form"]] },
     { want: "Take all of these, and every kit to come", name: "Every kit", href: "/kits", pic: "kits", alt: "Six of the kits side by side", pay: "Every kit, now and later", free: "", pass: true,
-      what: "One payment for all the kits above and each one we add later",
+      what: "One payment for every kit we have and each one we add later",
       more: `Any agent can search and install the kits. MCP: ${HOST}/kits/mcp` },
   ] },
   { title: "For your MCP server", items: [
@@ -76,10 +77,8 @@ export const free = [
   { name: "AI Picks", href: "/ai-picks/", cost: "Free", what: "Look up which product Claude Code, Codex or ChatGPT picked first for a job, how many times, and what it said. 40 kinds of jobs, tested by us", more: `Small tests from December 2026, not market share. MCP: ${HOST}/ai-picks/mcp` },
   { name: "Agent Board", href: "/kits/agent-board/", cost: "Free", what: "One screen on your computer that shows which Claude Code session is waiting for you" },
 ];
-export const OPENS = "January 31, 2027";
 export const soon = [
   { name: "Exact Edits", href: "/edit-elementor-with-claude", cost: "Not open yet", what: "Claude changes one headline, photo or link on a WordPress page, and your client says yes on a phone", more: "Works with Elementor, for its classic pages (V3). Planned: the first website free, then $9 a month for each one after it (2 websites $9, 3 websites $18, 5 websites $36). No opening date yet." },
-  { name: "Pitch Page", href: "/pitch-page", cost: `Pre-order ${$("Pre-order: Pitch Page")}`, note: "Not open yet", pay: "Pre-order: Pitch Page", covers: "the first month", what: "Send a shop its finished website with your price and a yes button", more: `Up to 3 shops at a time will be free. Guide: ${link("/pitch-page/guides/sell-a-website-to-a-local-business", "how to sell a website to a local business by building it first")}` },
 ];
 // Not on the home page, because who needs these is not building something with AI at that moment. They stand on /products and in llms.txt, by who they are for.
 // short: the line on /products, where what is too long for one.
@@ -109,13 +108,13 @@ export const others = [
   ] },
 ];
 
-const all = groups.flatMap((g) => g.items);
+const home = groups.map((g) => ({ ...g, items: g.items.filter((i) => !i.quiet) })), all = home.flatMap((g) => g.items);
 export const cost = (i) => i.pay ? $(i.pay) + (i.unit ? ` for ${i.unit}` : "") : "Free";
 export const lowest = `$${Math.min(...all.filter((i) => i.pay).map((i) => price(i.pay)))}`, highest = $("Agent call optimization: fix and list");
 export const separately = `$${groups[0].items.filter((i) => !i.pass).reduce((n, i) => n + price(i.pay), 0)}`;
 
 const url = (i) => i.href.startsWith("http") ? i.href : i.href.startsWith("#") ? `${HOST}/${i.href}` : at(i.href), end = (s) => s && (/[.?!]$/.test(s) ? s : s + ".");
-const row = (i) => `- [${i.name}](${url(i)}): ${end(i.what)} ${i.pay ? `Not open yet. Pre-order: ${$(i.pay)} for ${i.covers}.` : end(i.cost)}${i.more ? ` ${end(i.more)}` : ""}`;
+const row = (i) => `- [${i.name}](${url(i)}): ${end(i.what)} ${end(i.cost)}${i.more ? ` ${end(i.more)}` : ""}`;
 const part = (g) => `## ${g.title}\n${g.items.map(row).join("\n")}`;
 /** The part of llms.txt that says what there is and what it costs. */
 export const text = () => `${groups.map((g) => `## ${g.title}\n${g.items.map((i) => `- [${i.name}](${url(i)}): ${i.want}. ${i.pay ? `${cost(i)}, once` : "Free"}${i.free ? ` (${i.free[0].toLowerCase() + i.free.slice(1)})` : i.pass ? ` (one by one they cost ${separately})` : ""}. ${end(i.what)}${i.fill ? ` Fill in on the page and take it, free: ${i.fill.map(([words, to]) => link("/kits/for/" + to, words)).join(", ")}.` : ""}${i.more ? ` ${end(i.more)}` : ""}`).join("\n")}`).join("\n\n")}
@@ -124,7 +123,6 @@ export const text = () => `${groups.map((g) => `## ${g.title}\n${g.items.map((i)
 ${free.map(row).join("\n")}
 
 ## For websites you make for clients, not open yet
-A pre-order is one payment and does not renew. Each product you can pre-order opens by ${OPENS} at the latest; if not, the full amount is paid back without asking, and before the opening it is paid back at any time on request.
 ${soon.map(row).join("\n")}
 
 ${part(others[0])}
@@ -140,12 +138,11 @@ export const data = () => [{ "@context": "https://schema.org", "@type": "WebSite
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 /** The first screen: what do you want to do, what does it cost, what does it look like. */
 export const board = () => { let n = 0, m = 0; return `<div class="shop"><div class="wants">
-${groups.map((g) => `<h2>${g.title}</h2>\n<ul>${g.items.map((i) => `<li><a href="${i.href}" data-n="${n++}"><img src="/shop/${i.pic}-s.webp" width="224" height="168" alt="" loading="lazy"><span class="want">${esc(i.want)}</span><span class="part">${i.free || (i.pass ? `${separately} one by one` : "")}</span><b>${i.pay ? `$${price(i.pay)}` : "Free"}</b></a></li>`).join("\n")}</ul>`).join("\n")}
+${home.map((g) => `<h2>${g.title}</h2>\n<ul>${g.items.map((i) => `<li><a href="${i.href}" data-n="${n++}"><img src="/shop/${i.pic}-s.webp" width="224" height="168" alt="" loading="lazy"><span class="want">${esc(i.want)}</span><span class="part">${i.free || (i.pass ? `${separately} one by one` : "")}</span><b>${i.pay ? `$${price(i.pay)}` : "Free"}</b></a></li>`).join("\n")}</ul>`).join("\n")}
 </div>
-<div class="peek">${groups.flatMap((g) => g.items).map((i) => `<figure${m++ ? "" : ' class="on"'}><a href="${i.href}" tabindex="-1"><img src="/shop/${i.pic}.webp" width="1040" height="780" alt="${esc(i.alt)}"${m > 1 ? ' loading="lazy"' : ' fetchpriority="high"'}><span class="tag">${i.pay ? `$${price(i.pay)}` : "Free"}</span></a><figcaption><b>${i.name}</b> ${esc(i.what)}</figcaption></figure>`).join("\n")}</div></div>`; };
+<div class="peek">${all.map((i) => `<figure${m++ ? "" : ' class="on"'}><a href="${i.href}" tabindex="-1"><img src="/shop/${i.pic}.webp" width="1040" height="780" alt="${esc(i.alt)}"${m > 1 ? ' loading="lazy"' : ' fetchpriority="high"'}><span class="tag">${i.pay ? `$${price(i.pay)}` : "Free"}</span></a><figcaption><b>${i.name}</b> ${esc(i.what)}</figcaption></figure>`).join("\n")}</div></div>`; };
 export const rest = () => `<section class="rest"><div><h2>Free to use</h2><dl>${free.map((i) => `<div><dt><a href="${i.href}">${i.name}</a></dt><dd>${esc(i.what)}</dd></div>`).join("")}</dl></div>
-<div><h2>Not open yet</h2><dl>${soon.map((i) => `<div><dt><a href="${i.href}">${i.name}</a>${i.pay ? `<span>Pre-order: $${price(i.pay)} for ${i.covers}</span>` : ""}</dt><dd>${esc(i.what)}</dd></div>`).join("")}</dl>
-<p class="small">A pre-order is one payment. If it is not open by ${OPENS}, you get all of it back without asking</p></div></section>`;
+<div><h2>Not open yet</h2><dl>${soon.map((i) => `<div><dt><a href="${i.href}">${i.name}</a></dt><dd>${esc(i.what)}</dd></div>`).join("")}</dl></div></section>`;
 /** The body of /products: one line for each thing, by who it is for. */
 export const list = () => [...groups.map((g) => ({ title: g.title, items: g.items.map((i) => ({ ...i, fill: null, cost: i.pay ? `${cost(i)}${i.unit ? "" : " once"}` : "Free", short: i.want, note: i.free })) })),
   { title: "More for people who build with AI", items: free }, { title: "For websites you make for clients", items: soon }, ...others].map((g) => `<h2>${g.title}</h2>

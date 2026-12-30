@@ -24,7 +24,6 @@
 input,textarea,select{width:100%;font:16px/1.5 "Instrument Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid rgba(37,34,28,.25);border-radius:10px;padding:11px 14px}textarea{resize:vertical}
 .found-list{list-style:none;margin:0;padding:0}.found-list li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}.found-list li b{font-weight:600;font-size:14px;color:var(--mute);padding-top:2px}.found-list li.over b{color:var(--key)}
 .clean{margin-top:24px}
-.next{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}.next p{margin-bottom:12px;color:var(--soft)}.next .btn{margin-top:6px}
 .tell{margin-top:22px}
 [hidden]{display:none!important}
 @media(max-width:860px){.after{grid-column:1}.hero,.two,.plain,.review{grid-template-columns:minmax(0,1fr)}.hero{padding-top:8px;gap:36px}.hero h1{font-size:36px}.hero .lead{margin-top:14px}.prices{margin-top:20px}.go{margin-top:20px}.go .btn{flex:1 1 100%}.ex{padding:12px 14px}.ex .flag{margin:-12px -14px 10px;padding:6px 14px;font-size:13px}
