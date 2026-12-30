@@ -48,7 +48,8 @@ async function take(file) {
   }
 }
 
-input.addEventListener("change", () => { const [file] = input.files; input.value = ""; if (file) take(file); });
+const picked = () => { const [file] = input.files; input.value = ""; if (file) take(file); };
+input.addEventListener("change", picked); if (input.files.length) picked(); // on a slow line the file can be there before this script
 for (const k of kinds) k.addEventListener("change", total);
 $("again").addEventListener("click", () => input.click());
 // A file may be dropped anywhere, so that a miss does not open it in place of this page.
