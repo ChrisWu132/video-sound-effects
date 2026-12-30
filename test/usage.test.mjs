@@ -54,7 +54,8 @@ test("how far a visitor got is counted in our own words only", async () => {
   const send = async (body, q = "") => { saved.length = 0; await step(env, ctx, new Request("https://x.test/step" + q, { method: "POST", body, headers: { "user-agent": "Mozilla/5.0 Chrome/143", "sec-fetch-dest": "empty", "sec-fetch-site": "same-origin" } }), "s", NOW); return saved.map((r) => r.slice(2)); };
   assert.deepEqual(await send("/get-listed offer"), [[0, "mozilla", "page:step:get-listed:offer"]]);
   assert.deepEqual(await send("/agent-check ran", "?us=1"), [[1, "mozilla", "page:step:agent-check:ran"]]);
-  for (const bad of ["", "/get-listed", "/get-listed https://secret.example/mcp", "/nothing ran", "ran"]) assert.deepEqual(await send(bad), []);
+  for (const word of ["file", "price", "want", "left"]) assert.deepEqual(await send(`/letters ${word}`), [[0, "mozilla", `page:step:letters:${word}`]]);
+  for (const bad of ["", "/letters rent.pdf", "/get-listed", "/get-listed https://secret.example/mcp", "/nothing ran", "ran"]) assert.deepEqual(await send(bad), []);
 });
 
 test("a visit from a search engine is counted once more, on the closed test and used car pages only", () => {

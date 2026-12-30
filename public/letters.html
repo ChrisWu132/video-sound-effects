@@ -3,24 +3,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="/icon.png">
-<title>Mail a deposit letter to your landlord from Claude</title>
-<meta name="description" content="Opening soon. Give Claude your finished letter, see every page and pay on a link. We will print and mail it: $3.50 First-Class, $11.50 Certified, no account.">
+<title>Mail a PDF as a letter: see every page and the price</title>
+<meta name="description" content="Pick a PDF and see every page and the full price to print and mail it in the US: from $3.50 First-Class, $11.50 Certified. No account. The file stays on your device.">
 <link rel="canonical" href="https://letters.anvolworks.com">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/letters/letters.css">
-<p class="draft">Anvol Letters is not open yet. You cannot order or pay.</p>
 <header class="wrap"><nav class="top" aria-label="Main"><a class="logo" href="/"><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="5" fill="#a33a2a"/><path d="M6 5.5l7.5 5.5L6 16.500z" fill="#fcfaf5"/><path d="M15 7.500h1.500v7H15z" fill="#f2c14e"/></svg>Anvol Works</a><a href="/" aria-current="page">Letters</a><a href="/sample-order">Sample order</a><a href="/rules">Rules<span> and privacy</span></a></nav></header>
 <main class="wrap">
-<div class="hero"><div>
-<h1>Mail your landlord the deposit letter, right from Claude</h1>
-<p class="lead">This is what we are building. You will give Claude your finished letter and two addresses, see every page and the price, and pay on a link. We will print it, seal it and send it by US mail.</p>
+<div class="first" id="pick"><div>
+<h1>Mail a PDF as a real letter</h1>
+<p class="lead">Pick the file and see every page and the full price: printing, envelope and postage.</p>
+<p class="facts"><b>From $3.50</b><span>No account</span><span>US addresses</span></p>
+</div>
+<div><label class="drop"><input type="file" id="file" accept="application/pdf,.pdf"><span class="stamp" aria-hidden="true"><span>from</span>$3.50</span><span class="idle"><span class="btn">Choose a PDF</span><span class="or">or drop it here</span></span><span class="reading" role="status">Reading your PDF</span><span class="small">Up to 12 pages. From Word or Google Docs, save it as a PDF first.</span></label>
+<p class="wrong" id="wrong" role="alert"></p>
+<p class="stays"><b>The file stays on your device.</b> Your browser reads it, and we never get a copy.</p>
+<noscript><p>This part needs JavaScript. The prices are further down.</p></noscript>
+<p class="small">No letter yet? <a href="#guides">Fill in one of ours</a>.</p></div></div>
+<div class="review" id="order" hidden><div><h1 id="count" tabindex="-1"></h1><p class="small">It will print in black and white. A line at the bottom of the letter will name this site, so that misuse can be reported.</p><div class="pages" id="pages"></div></div>
+<div class="side"><fieldset><legend>How to mail it</legend>
+<label class="pick"><input type="radio" name="mail" value="3.50" data-max="12" checked><span>First-Class Mail<span>No record that it arrived</span></span><b>$3.50</b></label>
+<label class="pick"><input type="radio" name="mail" value="11.50" data-max="10"><span>Certified Mail<span>USPS tracking number. Up to 10 pages</span></span><b>$11.50</b></label>
+<label class="pick"><input type="radio" name="mail" value="14.50" data-max="10"><span>Certified, with return receipt<span>Also a record of who signed, if someone does. Up to 10 pages</span></span><b>$14.50</b></label></fieldset>
+<div class="total"><span>Total</span><b id="total">$3.50</b></div>
+<div><button type="button" class="btn" id="pay">Pay <span id="pay-price">$3.50</span></button>
+<div id="closed" hidden><h2 id="closed-title" tabindex="-1">You cannot pay yet: mailing is not open</h2><p>Nothing was charged and nothing will be mailed. Your PDF is still only on your device.</p><link rel="stylesheet" href="/notify/box.css"><form class="mail" method="post" action="/notify"><input type="hidden" name="product" value="letters"><input type="hidden" name="kind" value="opens"><p class="why">Leave your email and hear when it opens</p><p class="wrong" role="alert"></p><div class="row"><input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" aria-label="Your email" value=""><button class="btn">Email me when it opens</button></div><p class="trap" aria-hidden="true"><input name="leave_empty" tabindex="-1" autocomplete="off" aria-label="Leave this empty"></p><p class="small">One email on the day it opens. After that, only when we make something similar, at most once a month. Stop any time. We never pass it on. <a href="https://anvolworks.com/privacy#email">What we keep</a></p></form></div></div>
+<p class="small">The file stays on your device. <button type="button" class="again" id="again">Choose another PDF</button></p></div></div>
+<section><h2 style="margin-bottom:24px">Which mail to pick</h2><div class="wide"><table class="stack"><thead><tr><th scope="col">Mail</th><th scope="col">Price</th><th scope="col">What you will see afterwards</th></tr></thead><tbody>
+<tr><td>First-Class</td><td data-l="Price">$3.50</td><td>When we printed it and handed it to USPS. No record that it arrived</td></tr>
+<tr><td>Certified</td><td data-l="Price">$11.50</td><td>A USPS tracking number: when it was delivered, or that they tried</td></tr>
+<tr><td>Certified, with return receipt</td><td data-l="Price">$14.50</td><td>The same, plus a USPS record of who signed, if someone does</td></tr></tbody></table></div>
+<p class="small" style="margin-top:14px">One letter to one address, black and white, printed on both sides. The price will not change with the number of pages, up to 12 for First-Class and 10 for Certified. These records show what happened to the envelope. They do not decide a legal question.</p></section>
+<section class="claude"><div class="hero"><div>
+<h2>Mail your landlord the deposit letter, right from Claude</h2>
+<p class="lead">This is the other way in, and we are still building it. You will give Claude your finished letter and two addresses, see every page and the price, and pay on a link. We will print it, seal it and send it by US mail.</p>
 <ul class="prices"><li><b>$3.50</b><span>First-Class Mail, the ordinary kind</span></li><li><b>$11.50</b><span>Certified Mail, with a USPS tracking number</span></li></ul>
 <div style="height:22px"></div><link rel="stylesheet" href="/notify/box.css"><form class="mail" method="post" action="/notify"><input type="hidden" name="product" value="letters"><input type="hidden" name="kind" value="opens"><p class="why">This is not open yet. Leave your email and hear when it is</p><p class="wrong" role="alert"></p><div class="row"><input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" aria-label="Your email" value=""><button class="btn">Email me when it opens</button></div><p class="trap" aria-hidden="true"><input name="leave_empty" tabindex="-1" autocomplete="off" aria-label="Leave this empty"></p><p class="small">One email on the day it opens. After that, only when we make something similar, at most once a month. Stop any time. We never pass it on. <a href="https://anvolworks.com/privacy#email">What we keep</a></p></form><script src="/notify/box.js" defer></script>
 <div class="go"><a class="btn quiet" href="/sample-order">See a sample order</a></div>
 <p class="small">You cannot order or pay yet. The price will cover printing, envelope and postage, for up to 12 pages by First-Class Mail or 10 by Certified Mail. No account. US addresses only.</p>
 </div>
 <div><div class="paper"><address>Sam Rivera<br>18 Example Street, Apt 4<br>Fresno, CA 93701</address><address>Oak Court Rentals<br>200 Sample Avenue<br>Fresno, CA 93704</address><p>December 27, 2026</p><p>Subject: security deposit for 5 Oak Court, Apt 2</p><p>I moved out of 5 Oak Court, Apt 2 on November 30, 2026 and returned the keys that day. I paid a deposit of $1,800 when I moved in.</p><p>I have not received the deposit or a list of deductions. Please send the full $1,800 to my address above by January 15, 2027.</p><p>If we cannot settle this, I plan to file in small claims court.</p><p style="margin-top:20px">Sam Rivera</p><p class="mark">Mailed for the sender by letters.anvolworks.com. Report misuse: chris@anvol.dev</p></div><div class="bill"><span><b>Certified Mail</b>, 1 page</span><b class="sum">$11.50</b></div><p class="small" style="margin-top:10px">Sample. The people and addresses are made up, and nothing can be ordered yet.</p></div>
-</div>
+</div></section>
 <section id="start"><div class="two"><h2>How it will work</h2><ol class="steps">
 <li><b>1. Add Anvol Letters to Claude</b><span>On the day we open, this page will show an address. You will paste it into Claude under Customize, Connectors, Add custom connector. It will need no key.</span></li>
 <li><b>2. Give Claude your letter</b><span>You will paste the text you want printed, and say who it is from and who it goes to. For example:</span><div class="code"><pre>Mail this letter with Anvol Letters, by Certified Mail.
@@ -30,11 +53,6 @@ To: [landlord's name and address]
 <li><b>3. Check it and pay</b><span>Claude will give you a link to the pages as they will print. There you will be able to change an address, add a PDF such as your receipts, pick the mail type and pay by card. Claude will not be able to pay for you.</span></li>
 <li><b>4. We will mail it</b><span>We plan to hand it to USPS within 2 business days. USPS then often takes 3 to 7 business days. Your order page will show each step, or you can ask Claude.</span></li>
 </ol><p class="after">Need to mail one today? See <a href="/guides/can-claude-mail-a-letter">the services that are open now</a>. No letter yet? <a href="/guides/security-deposit-demand-letter">Copy our plain deposit letter</a> and fill in the blanks. No Claude? The same order page will take a PDF: <a href="/sample-order">see how it will look</a>.</p></div></section>
-<section><h2 style="margin-bottom:24px">Which mail to pick</h2><div class="wide"><table class="stack"><thead><tr><th scope="col">Mail</th><th scope="col">Price</th><th scope="col">What you will see afterwards</th></tr></thead><tbody>
-<tr><td>First-Class</td><td data-l="Price">$3.50</td><td>When we printed it and handed it to USPS. No record that it arrived</td></tr>
-<tr><td>Certified</td><td data-l="Price">$11.50</td><td>A USPS tracking number: when it was delivered, or that they tried</td></tr>
-<tr><td>Certified, with return receipt</td><td data-l="Price">$14.50</td><td>The same, plus a USPS record of who signed, if someone does</td></tr></tbody></table></div>
-<p class="small" style="margin-top:14px">One letter to one address, black and white, printed on both sides. The price will not change with the number of pages, up to 12 for First-Class and 10 for Certified. These records show what happened to the envelope. They do not decide a legal question.</p></section>
 <section><div class="two"><h2>What to know first</h2><div class="plain">
 <div><h3>It is not open yet</h3><p>We have no customers and have mailed no letters. You can read how it will work and what it will cost, and nothing more.</p></div>
 <div><h3>We will mail it, not write it</h3><p>We are not a law firm. We cannot tell you what to say, whether you are owed money or which mail your state wants. If a lot is at stake, ask a lawyer or your local legal aid office.</p></div>
@@ -42,7 +60,7 @@ To: [landlord's name and address]
 <div><h3>Your letter will be deleted</h3><p>We will delete the text and pages 30 days after mailing, or after 7 days if you do not pay. The printing company may keep a copy for up to a year. <a href="/rules#privacy">Details</a>.</p></div>
 <div><h3>Your money back</h3><p>You will get all of it back if we do not mail the letter or print it wrong. Once a letter is with USPS, we will not be able to call it back.</p></div>
 </div></div></section>
-<section><div class="two"><h2>Before you send it</h2><ul class="links">
+<section id="guides"><div class="two"><h2>Before you send it</h2><ul class="links">
 <li><a href="/guides/security-deposit-demand-letter">How do I write and send a demand letter for my security deposit?</a></li>
 <li><a href="/guides/does-a-demand-letter-have-to-be-certified">Does a demand letter have to be sent by Certified Mail?</a></li>
 <li><a href="/guides/who-to-send-deposit-letter-to">Do I send it to the landlord or the property manager?</a></li>
@@ -51,5 +69,6 @@ To: [landlord's name and address]
 <li><a href="/guides/capital-one-arbitration-opt-out-letter">Capital One arbitration opt out letter: fill in and print</a></li>
 <li><a href="/guides/can-claude-mail-a-letter">Can Claude mail a letter? Ways to do it, and what they cost</a></li></ul></div></section>
 </main>
-<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/">Letters</a><a href="/sample-order">Sample order</a><a href="/rules">Rules, privacy and refunds</a><a href="https://anvolworks.com/privacy">Site privacy</a><a href="https://anvolworks.com/terms">Site terms</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. We are not a law firm and give no legal advice. Not affiliated with the United States Postal Service or Anthropic. Updated December 27, 2026.</p></div></footer>
+<footer class="wrap"><div class="foot"><nav aria-label="More"><a href="/">Letters</a><a href="/sample-order">Sample order</a><a href="/rules">Rules, privacy and refunds</a><a href="https://anvolworks.com/privacy">Site privacy</a><a href="https://anvolworks.com/terms">Site terms</a><a href="mailto:chris@anvol.dev">chris@anvol.dev</a></nav><p>Made by Anvol, Inc. We are not a law firm and give no legal advice. Not affiliated with the United States Postal Service or Anthropic. Updated December 30, 2026.</p></div></footer>
+<script type="module" src="/letters/pick.js"></script>
 </html>
