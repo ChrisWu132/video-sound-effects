@@ -71,7 +71,7 @@ export const groups = [
 ];
 
 const also = (name, what) => { const p = price(name); return p === null ? "" : `, $${p} once ${what}`; }; // the price shows up by itself once there is a payment link
-// Not open yet, but it can be paid already. Each has a last day in kits/preorders.json; after it, change the line here.
+// Not open yet, but it can be paid already. Each has a last day in its folder, kits/pages/<name>/product.json; after it, change the line here.
 const PRE = { TTB: "Pre-order: three TTB reports", class: "Pre-order: class sign-up", Spanish: "Pre-order: 30 Spanish letters" }, pre = (name) => `Pre-order ${$(PRE[name])}`;
 const or = (name) => { const p = price(name); return p === null ? "Free" : `Free, or $${p} once`; };
 // The rest of the home page: also for people who build with AI, but free or not open yet.
