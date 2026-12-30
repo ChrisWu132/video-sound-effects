@@ -8,7 +8,7 @@ const go = (word, label) => `<div class="go"><a class="btn" href="/sound-check?f
 export const GO = `.go{margin:22px 0 8px;padding:22px 24px;background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--line)}.go p{margin:12px 0 0}`;
 
 export const MUSIC = [
-["royalty-free-music-pay-once", "Royalty-free music with a one-time fee: what each one costs", "Music for videos without a subscription. Prices per track and per bundle, read on December 30, 2026, what one payment covers, and when a subscription is the better buy.", `
+["royalty-free-music-pay-once", "Royalty-free music with a one-time fee: what each one costs", "Music for videos without a subscription. Prices read on December 30, 2026, what one payment covers, and when a subscription is better.", `
 <p><b>You can pay once per track, once per bundle, or once for good.</b> At Foximusic one track for business videos is $29 and 25 tracks are $149. On our own page it is $9 once for every video you make, but from only 39 tracks. If you publish several videos a week, a subscription with a big library is usually the better buy.</p>
 ${go("once", "Hear 39 tracks on your video")}
 <h2>What you get for one payment</h2>
