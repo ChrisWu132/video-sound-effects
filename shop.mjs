@@ -12,7 +12,7 @@ export const price = (name) => { if (!(name in prices)) throw new Error(`prices.
 const $ = (name) => { const p = price(name); if (p === null) throw new Error(`"${name}" is not on sale in Stripe, but shop.mjs says it is`); return `$${p}`; };
 // A product that moved to its own address: one line here and every link in llms.txt and on /products follows.
 const MOVED = {
-  "/film-shop-leads": "https://film.anvolworks.com", "/ttb-reports": "https://ttb.anvolworks.com", "/daily-spanish-email": "https://spanish.anvolworks.com",
+  "/film-shop-leads": "https://film.anvolworks.com", "/daily-spanish-email": "https://spanish.anvolworks.com",
   "/zip-boundaries": "https://zip.anvolworks.com", "/pausable": "https://pausable.anvolworks.com", "/letters": "https://letters.anvolworks.com", "/used-car-check": "https://cars.anvolworks.com",
   "/love-page": "https://love.anvolworks.com", "/photo-album": "https://album.anvolworks.com", "/party-quiz": "https://party.anvolworks.com",
 };
@@ -72,7 +72,7 @@ export const groups = [
 
 const also = (name, what) => { const p = price(name); return p === null ? "" : `, $${p} once ${what}`; }; // the price shows up by itself once there is a payment link
 // Not open yet, but it can be paid already. Each has a last day in its folder, kits/pages/<name>/product.json; after it, change the line here.
-const PRE = { TTB: "Pre-order: three TTB reports", class: "Pre-order: class sign-up", Spanish: "Pre-order: 30 Spanish letters" }, pre = (name) => `Pre-order ${$(PRE[name])}`;
+const PRE = { class: "Pre-order: class sign-up", Spanish: "Pre-order: 30 Spanish letters" }, pre = (name) => `Pre-order ${$(PRE[name])}`;
 const quiz = ["Party Quiz: one wedding", "Party Quiz"].map(price).every((p) => p !== null) && ["Party Quiz: one wedding", "Party Quiz"].map(price); // two prices, both or neither
 const or = (name) => { const p = price(name); return p === null ? "Free" : `Free, or $${p} once`; };
 // The rest of the home page: also for people who build with AI, but free or not open yet.
@@ -97,7 +97,6 @@ export const others = [
     { name: "Pages to fill in", href: "/kits", cost: "Free", what: "Type your own words, see the page or form change, and take it with you", fill: groups.flatMap((g) => g.items.flatMap((i) => i.fill || [])) },
     { name: "Pausable", href: "/pausable", cost: "Free", what: "A countdown on a Google Slides slide that you can pause while you present", more: "For Microsoft Edge. It is not in the Edge Add-ons store yet" },
     { name: "Film shop leads", href: "/film-shop-leads", cost: "$3,500 once", short: "For film and coating shops: each quote request comes to your phone with a reply drafted", what: "For paint protection film and ceramic coating shops: every quote request comes to your phone with a reply drafted, and nothing goes out without you. Built for one shop at a time" },
-    { name: "TTB reports", href: "/ttb-reports", cost: pre("TTB"), what: "For small distilleries: your notes for January 2027 turned into the three monthly TTB reports, filled in by February 10", more: "Paid once; if the forms are not there by February 10, 2027, all of it is paid back without asking. You check, sign and file. Not done for a real distillery yet. Two months of a made-up one, filled in, are on the page to look at" },
     { name: "Class sign-up", href: "/kits/class-signup/square-class-waitlist", cost: pre("class"), what: "Class sign-up with a spot limit, payment and a waitlist, put on your own website and tested for you", more: `Paid once, for the first month. It is not made yet; if it is not ready by February 15, 2027, all of it is paid back without asking. The page also shows how to run a class waitlist next to Square today, and which booking tools have one, from $9 a month. Also: ${link("/kits/class-signup/html-class-registration", "class registration with a spot limit on an HTML site")}` },
   ] },
   { title: "For a party or someone you love", items: [

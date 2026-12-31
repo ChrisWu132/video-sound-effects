@@ -54,6 +54,7 @@ export const server = ({ info, instructions, tools }) => ({
     }
   },
   async fetch(req, env, ctx) {
+    if (new URL(req.url).pathname.startsWith("/ttb-reports")) return new Response("We no longer offer this service.\n", { status: 410 }); // stopped on December 30, 2026
     const { url, origin, move } = place(req);
     if (move) return Response.redirect(move, 301);
     if (url.pathname === "/step" && req.method === "POST") return step(env, ctx, req, "mcp-server-check");

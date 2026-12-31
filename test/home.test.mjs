@@ -21,5 +21,6 @@ test("every page in the two site maps is there and names its new address", async
 test("the pages of a product we stopped lead to the nearest one, and no other page does", async () => {
   const worker = (await import("../src/worker.js")).default, env = { ASSETS: { fetch: async () => new Response("page") }, KITS: { fetch: async () => new Response("box") } }, to = async (url) => (await worker.fetch(new Request(url), env, { waitUntil() {} })).headers.get("location");
   for (const p of ["/pitch-page", "/pitch-page/", "/pitch-page.html", "/pitch-page/guides/sell-a-website-to-a-local-business", "/pitch-page/demo/", "/pitch-page/demo/page.html"]) assert.equal(await to(OLD + p + "?us=1"), OLD + "/kits/local-shop-pages/?us=1", p);
+  for (const p of ["/ttb-reports", "/ttb-reports/", "/ttb-reports/page.js"]) assert.equal((await worker.fetch(new Request(OLD + p + "?us=1"), env, { waitUntil() {} })).status, 410, p);
   for (const u of [OLD + "/", OLD + "/pitch-pages", OLD + "/products", OLD + "/screens", OLD + "/guides/pitch-page", OLD + "/app-words/check", L + "/", L + "/pitch-page", C + "/"]) assert.equal(await to(u), null, u);
 });
