@@ -1,5 +1,5 @@
 // Everything Anvol Works offers: the home page, /products (All products) and llms.txt are written from this list by build-pages.mjs, so they cannot say different things.
-// Something new for people who build with AI goes on the home page (groups, free or soon). Anything else goes only in others, which is /products and llms.txt.
+// Something new for people who build with AI goes on the home page (groups, free or clients). Anything else goes only in others, which is /products and llms.txt.
 // No price is typed here. pay names the payment link in prices.json (npm run page asks Stripe first), and a thing on sale here without one stops the build.
 // fill: pages of kits/buy-pages where you fill the thing in and take it for free, [words, the name under /kits/for/].
 // quiet: not on the home page, only on /products and in llms.txt.
@@ -75,13 +75,13 @@ const also = (name, what) => { const p = price(name); return p === null ? "" : `
 const PRE = { class: "Pre-order: class sign-up", Spanish: "Pre-order: 30 Spanish letters" }, pre = (name) => `Pre-order ${$(PRE[name])}`;
 const quiz = ["Party Quiz: one wedding", "Party Quiz"].map(price).every((p) => p !== null) && ["Party Quiz: one wedding", "Party Quiz"].map(price); // two prices, both or neither
 const or = (name) => { const p = price(name); return p === null ? "Free" : `Free, or $${p} once`; };
-// The rest of the home page: also for people who build with AI, but free or not open yet.
+// The rest of the home page: also for people who build with AI, but free.
 export const free = [
   { name: "AI Picks", href: "/ai-picks/", cost: "Free", what: "Look up which product Claude Code, Codex or ChatGPT picked first for a job, how many times, and what it said. 40 kinds of jobs, tested by us", more: `Small tests from December 2026, not market share. MCP: ${HOST}/ai-picks/mcp` },
   { name: "Agent Board", href: "/kits/agent-board/", cost: "Free", what: "One screen on your computer that shows which Claude Code session is waiting for you" },
 ];
-export const soon = [
-  { name: "Exact Edits", href: "/edit-elementor-with-claude", cost: "Not open yet", what: "Claude changes one headline, photo or link on a WordPress page, and your client says yes on a phone", more: "Works with Elementor, for its classic pages (V3). Planned: the first website free, then $9 a month for each one after it (2 websites $9, 3 websites $18, 5 websites $36). No opening date yet." },
+export const clients = [
+  { name: "Exact Edits", href: "/edit-elementor-with-claude", cost: "Free for the first website", what: "Claude changes one headline, photo or link on a WordPress page, and your client says yes on a phone", more: "Works with Elementor, for its classic pages (V3). More than one website is not open yet. MCP: https://edits.anvolworks.com/mcp" },
 ];
 // Not on the home page, because who needs these is not building something with AI at that moment. They stand on /products and in llms.txt, by who they are for.
 // short: the line on /products, where what is too long for one.
@@ -125,8 +125,8 @@ export const text = () => `${groups.map((g) => `## ${g.title}\n${g.items.map((i)
 ## More for people who build with AI
 ${free.map(row).join("\n")}
 
-## For websites you make for clients, not open yet
-${soon.map(row).join("\n")}
+## For websites you make for clients
+${clients.map(row).join("\n")}
 
 ${part(others[0])}
 
@@ -145,8 +145,8 @@ ${home.map((g) => `<h2>${g.title}</h2>\n<ul>${g.items.map((i) => `<li><a href="$
 </div>
 <div class="peek">${all.map((i) => `<figure${m++ ? "" : ' class="on"'}><a href="${i.href}" tabindex="-1"><img src="/shop/${i.pic}.webp" width="1040" height="780" alt="${esc(i.alt)}"${m > 1 ? ' loading="lazy"' : ' fetchpriority="high"'}><span class="tag">${i.pay ? `$${price(i.pay)}` : "Free"}</span></a><figcaption><b>${i.name}</b> ${esc(i.what)}</figcaption></figure>`).join("\n")}</div></div>`; };
 export const rest = () => `<section class="rest"><div><h2>Free to use</h2><dl>${free.map((i) => `<div><dt><a href="${i.href}">${i.name}</a></dt><dd>${esc(i.what)}</dd></div>`).join("")}</dl></div>
-<div><h2>Not open yet</h2><dl>${soon.map((i) => `<div><dt><a href="${i.href}">${i.name}</a></dt><dd>${esc(i.what)}</dd></div>`).join("")}</dl></div></section>`;
+<div><h2>For websites you make for clients</h2><dl>${clients.map((i) => `<div><dt><a href="${i.href}">${i.name}</a></dt><dd>${esc(i.what)}</dd></div>`).join("")}</dl></div></section>`;
 /** The body of /products: one line for each thing, by who it is for. */
 export const list = () => [...groups.map((g) => ({ title: g.title, items: g.items.map((i) => ({ ...i, fill: null, cost: i.pay ? `${cost(i)}${i.unit ? "" : " once"}` : "Free", short: i.want, note: i.free })) })),
-  { title: "More for people who build with AI", items: free }, { title: "For websites you make for clients", items: soon }, ...others].map((g) => `<h2>${g.title}</h2>
+  { title: "More for people who build with AI", items: free }, { title: "For websites you make for clients", items: clients }, ...others].map((g) => `<h2>${g.title}</h2>
 <ul class="all">${g.items.map((i) => `<li><a href="${url(i).replace(HOST + "/", "/")}">${i.name}</a><span>${esc(i.short || i.what)}${i.fill ? `: ${i.fill.map(([words, to]) => `<a href="/kits/for/${to}">${words}</a>`).join(", ")}` : ""}</span><b>${i.cost}${i.note && i.cost !== "Free" ? `<small>${i.note}</small>` : ""}</b></li>`).join("\n")}</ul>`).join("\n");

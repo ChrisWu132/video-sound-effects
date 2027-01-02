@@ -29,8 +29,8 @@ Every page can be read without a script. Prices are in US dollars. An agent can 
 - [AI Picks](https://anvolworks.com/ai-picks/): Look up which product Claude Code, Codex or ChatGPT picked first for a job, how many times, and what it said. 40 kinds of jobs, tested by us. Free. Small tests from December 2026, not market share. MCP: https://anvolworks.com/ai-picks/mcp.
 - [Agent Board](https://anvolworks.com/kits/agent-board/): One screen on your computer that shows which Claude Code session is waiting for you. Free.
 
-## For websites you make for clients, not open yet
-- [Exact Edits](https://anvolworks.com/edit-elementor-with-claude): Claude changes one headline, photo or link on a WordPress page, and your client says yes on a phone. Not open yet. Works with Elementor, for its classic pages (V3). Planned: the first website free, then $9 a month for each one after it (2 websites $9, 3 websites $18, 5 websites $36). No opening date yet.
+## For websites you make for clients
+- [Exact Edits](https://anvolworks.com/edit-elementor-with-claude): Claude changes one headline, photo or link on a WordPress page, and your client says yes on a phone. Free for the first website. Works with Elementor, for its classic pages (V3). More than one website is not open yet. MCP: https://edits.anvolworks.com/mcp.
 
 ## For after it is built: publishing and finding customers
 - [Find Buyers](https://anvolworks.com/find/): See who is asking for a product like yours on Hacker News, Bluesky and Lemmy. Free. MCP: https://anvolworks.com/find/mcp.
